@@ -404,6 +404,10 @@ dialog::backdrop { background:#0e24446a; backdrop-filter:blur(4px); }
 .executive-overview,.executive-evidence,.executive-evidence+.attribution {max-width:850px;margin-inline:auto}
 .executive-overview {padding-top:clamp(8px,2.25vw,34px)}
 .executive-hero {margin-bottom:clamp(15px,2.4vw,26px)}
+.executive-titlebar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brief-entry {display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;background:#48375e;color:white;border-radius:8px;text-decoration:none;font-size:.9rem;font-weight:650}
+.brief-entry:hover {background:#342643}
+.brief-entry span {font-size:.82em}
 .executive-hero h1 {font-size:clamp(1.7rem,3.1vw,2.62rem);line-height:1.12;letter-spacing:-.045em}
 .executive-hero p {margin-top:8px;font-size:clamp(.9rem,1.43vw,1.08rem);line-height:1.55;color:var(--muted)}
 .executive-matching {--executive-grid:minmax(0,1fr) 25px minmax(0,1.11fr) 24px;--executive-inset:clamp(10px,2vw,22px)}
@@ -1619,7 +1623,8 @@ function homeExecutive(content) {
       '<div class="executive-detail" aria-label="'+attr(match.title)+'"><div class="executive-clause"><h3>政策条款</h3><ul>'+clauses+'</ul></div>'+
       '<div class="executive-practice"><h3>案例证据</h3><ul>'+homeRow(example,example.label,example.summary,example.meta)+'</ul></div></div></details>';
   }).join('');
-  return '<div class="executive-overview"><header class="executive-hero"><h1>'+safe(content.title)+'</h1>'+
+  return '<div class="executive-overview"><header class="executive-hero"><div class="executive-titlebar"><h1>'+safe(content.title)+'</h1>'+
+    '<a class="brief-entry" href="./national-brief.html" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 播放全国政策与案例简报</a></div>'+
     '<p>'+safe(overview.takeaway)+'</p></header>'+
     '<section class="pane executive-matching" aria-label="政策与国内做法对照"><div class="executive-column-head" aria-hidden="true">'+
     '<span>政策要点</span><span>国内做法</span></div>'+matches+'</section>'+

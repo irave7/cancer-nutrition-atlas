@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>癌症营养管理 · 全国政策与医院实践</title>
+  <style>BRIEF_CSS</style>
+</head>
+<body>
+  <div class="deck">
+    <header class="mast">
+      <span class="brand">临床营养图谱</span>
+      <span class="edition">全国政策与医院实践</span>
+      <button class="outline" data-cmd="index" aria-haspopup="dialog" aria-controls="index-dialog">章节目录</button>
+    </header>
+    <main id="slides">BRIEF_SLIDES</main>
+    <footer class="playbar">
+      <div class="place"><b id="current-page">01</b><span>/</span><span id="page-total"></span><i></i><span id="slide-name"></span></div>
+      <div class="play-progress" aria-hidden="true"></div>
+      <nav aria-label="演示控制">
+        <button class="sources-button" data-cmd="sources" aria-haspopup="dialog" aria-controls="source-dialog">本页出处</button>
+        <button class="auto" data-cmd="auto"><svg class="play-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m4 2 9 6-9 6Z"/></svg><svg class="pause-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg><span id="auto-label">自动播放</span></button>
+        <button class="full" data-cmd="full"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="full-label">全屏</span></button>
+        <button class="circle" data-cmd="prev" aria-label="上一页" title="上一页（←）"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button class="circle next" data-cmd="next" aria-label="下一页" title="下一页（→）"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </nav>
+    </footer>
+  </div>
+  <dialog id="index-dialog" aria-labelledby="index-title">
+    <header><h2 id="index-title">章节目录</h2><button data-cmd="close" aria-label="关闭目录">×</button></header>
+    <div class="index-list">BRIEF_INDEX</div>
+  </dialog>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <header><h2 id="source-title">本页出处</h2><button data-cmd="close" aria-label="关闭出处">×</button></header>
+    <div id="source-body"></div>
+  </dialog>
+  <script>BRIEF_JS</script>
+</body>
+</html>

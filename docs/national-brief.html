@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>癌症营养管理 · 全国政策与医院实践</title>
+  <style>:root {
+  font-size: 16px;
+  color-scheme: light;
+  --paper: #f8f7fb;
+  --ink: #242432;
+  --purple: #443353;
+  --accent: #61467d;
+  --muted: #615b69;
+  --line: #d5cfdd;
+  --lilac: #d5cae9;
+  --pale: #ece6f2;
+  --white: #fff;
+  --gutter: clamp(20px, 4.3vw, 90px);
+  --nav: clamp(46px, 6vh, 62px);
+  --gap: clamp(14px, 2.15vw, 34px);
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased }
+button,a { font: inherit }
+button { border: 0; background: transparent; color: inherit; cursor: pointer }
+button:disabled { opacity: .35; cursor: default }
+a { color: #503675; text-underline-offset: .17em }
+button:focus-visible, a:focus-visible { outline: 3px solid #a07ab3; outline-offset: 3px }
+:where(h1,h2,h3,h4,p,figure,ul,ol,dl,dd) { margin: 0 }
+[hidden] { display: none !important }
+.deck { display: grid; grid-template-rows: var(--nav) minmax(0,1fr) var(--nav); height: 100vh; height: 100dvh; isolation: isolate }
+.mast,.playbar { display: flex; align-items: center; gap: 1rem; padding-inline: var(--gutter); background: var(--paper) }
+.mast { border-bottom: 1px solid var(--line) }
+.brand { font-size: .95rem; font-weight: 740; letter-spacing: .03em }
+.edition { padding-left: 1rem; border-left: 1px solid var(--line); color: var(--muted); font-size: .85rem }
+.outline { margin-left: auto; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); font-size: .85rem; color: var(--purple) }
+.outline:hover,.playbar button:hover:not(:disabled),dialog button:hover { color: var(--purple); background: var(--pale) }
+#slides { min-width: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #b9adc6 var(--paper); scroll-behavior: auto }
+.slide { display: flex; flex-direction: column; justify-content: center; width: min(100%,1920px); min-height: 100%; margin-inline: auto; padding: clamp(16px,3vh,34px) var(--gutter); overflow-wrap: anywhere }
+.slide-head { margin-bottom: clamp(14px,2.6vh,26px) }
+.slide-head :is(h1,h2) { font-size: clamp(32px,min(4.25vw,6.8vh),73px); line-height: 1.16; font-weight: 730; letter-spacing: -.045em }
+.slide h3 { font-size: clamp(22px,2vw,36px); letter-spacing: -.035em; line-height: 1.28 }
+.region-label,.insight-label { color: var(--muted); font-size: clamp(14px,1.05vw,19px); font-weight: 650; line-height: 1.4 }
+.case-mark { display: block; max-width: 100%; width: auto; object-fit: contain; object-position: left center }
+.publisher { display: inline-flex; align-items: center; align-self: start; text-align: left; border-radius: 5px; padding: .23em .55em; background: #f4f0fa; color: #4d3967; font-size: clamp(16px,1.17vw,22px); font-weight: 680; line-height: 1.45 }
+.publisher:hover { text-decoration: underline; text-underline-offset: .15em }
+.overview-band,.overview-cases,.recap-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.overview-band { overflow: hidden; border-radius: 10px; isolation: isolate }
+.overview-stage { position: relative; display: flex; flex-direction: column; align-items: start; justify-content: center; padding: clamp(12px,2.2vh,28px) var(--gap) clamp(13px,2.4vh,30px) clamp(20px,3.2vw,57px); background: var(--stage-bg); color: var(--stage-ink); min-width: 0 }
+.overview-stage:nth-child(1) { --stage-bg: #423354; --stage-ink: #fbf8ff; z-index: 3 }
+.overview-stage:nth-child(2) { --stage-bg: #d4c8e7; --stage-ink: #35293e; z-index: 2 }
+.overview-stage:nth-child(3) { --stage-bg: #e9e3ef; --stage-ink: #35293e; z-index: 1 }
+.overview-stage:not(:last-child)::after { content: ""; position: absolute; left: calc(100% - 1px); top: 0; width: clamp(14px,1.9vw,34px); height: 100%; background: var(--stage-bg); clip-path: polygon(0 0,100% 50%,0 100%); pointer-events: none }
+.stage-time { font-size: clamp(15px,1.2vw,21px); font-weight: 620; line-height: 1.35 }
+.overview-stage h2 { font-family: "Songti SC",STSong,"Noto Serif CJK SC",serif; font-size: clamp(42px,min(5.6vw,10vh),104px); line-height: 1.05; letter-spacing: .01em; margin: .06em 0; font-weight: 760 }
+.stage-goal { font-size: clamp(17px,1.63vw,31px); letter-spacing: -.025em; font-weight: 620; line-height: 1.38 }
+.overview-stage .publisher { margin-top: .45em; color: inherit; background: #ffffff4d; font-size: clamp(14px,1.15vw,21px) }
+.overview-stage:first-child .publisher { background: #5d4c71 }
+.overview-cases { column-gap: var(--gap); margin: clamp(12px,2.2vh,24px) 0 }
+.overview-case { min-width: 0 }
+.case-jump { display: grid; width: 100%; gap: .24rem; text-align: left; padding: .25rem .1rem; border-radius: 6px }
+.case-jump:hover h3,.hospital-tile:hover h3,.recap-item:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em }
+.case-jump .case-mark { height: clamp(48px,8.5vh,100px); width: min(100%,270px) }
+.case-jump h3 { font-size: clamp(19px,1.75vw,31px) }
+.case-caption { color: var(--muted); font-size: clamp(15px,1.2vw,22px); line-height: 1.4 }
+.hospital-gallery { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(10px,1.5vh,19px) var(--gap) }
+.hospital-tile { grid-column: span 2; display: flex; align-items: flex-start; flex-direction: column; gap: .22rem; text-align: left; border-top: 2px solid #b8a9ca; padding: clamp(9px,1.7vh,20px) 0 }
+.hospital-tile h3 { font-size: clamp(19px,1.65vw,30px) }
+.hospital-tile .case-mark { height: clamp(45px,8.5vh,100px); width: min(100%,250px); margin-bottom: .35rem }
+.hospital-tile p { font-size: clamp(16px,1.25vw,23px); line-height: 1.4 }
+.hospital-tile small { color: var(--muted); font-size: clamp(13px,1vw,18px); line-height: 1.4 }
+.detail-layout { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); gap: var(--gap); align-items: stretch }
+.policy-panel,.practice-panel,.policy-banner { border-radius: 10px; padding: clamp(16px,2.15vw,38px) }
+.policy-panel,.policy-banner { background: var(--purple); color: #faf6ff }
+.policy-panel .publisher,.policy-banner .publisher { color: var(--purple); background: #eae0f5 }
+.policy-panel .region-label,.policy-banner .region-label { color: #e4d8ed }
+.policy-panel .policy-item { margin-top: clamp(12px,1.8vh,26px) }
+.policy-item + .policy-item { border-top: 1px solid #8775996b; padding-top: clamp(10px,1.65vh,23px) }
+.policy-item h3,.practice-panel h3,.policy-banner h3 { margin: .27em 0 }
+.policy-item p,.policy-banner p,.practice-panel p { font-size: clamp(16px,1.35vw,24px); line-height: 1.47 }
+.policy-item small,.practice-panel small,.policy-banner small { display: block; font-size: clamp(13px,1vw,19px); line-height: 1.42 }
+.practice-panel { background: #efebf5; min-width: 0 }
+.practice-panel .case-mark { height: clamp(60px,12vh,139px); max-width: 100%; margin: .5rem 0 }
+.policy-banner { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--gap); row-gap: .5rem; padding-block: clamp(12px,1.9vh,26px); margin-bottom: var(--gap) }
+.home-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap) }
+.home-pair .case-mark { height: clamp(48px,11vh,127px) }
+.flow { display: flex; padding: 0; list-style: none; gap: .6rem; margin-top: clamp(9px,1.7vh,18px) }
+.flow li { position: relative; flex: 1; padding-top: .6rem; border-top: 2px solid #a18ab8; min-width: 0 }
+.flow strong,.flow small { display: block }
+.flow strong { font-size: clamp(16px,1.2vw,23px) }
+.flow small { margin-top: .2rem; color: var(--muted) }
+.takeaway { margin-top: clamp(12px,2vh,27px); padding-top: clamp(8px,1.5vh,18px); border-top: 1px solid var(--line); display: flex; align-items: baseline; flex-wrap: wrap; gap: .28rem .8rem }
+.recap-grid { column-gap: var(--gap) }
+.recap-item { display: flex; flex-direction: column; gap: .6rem; align-items: start; padding: clamp(14px,2vw,34px); text-align: left; background: var(--pale); border-radius: 10px }
+.recap-item h3 { color: var(--purple) }
+.recap-item:nth-child(2) { background: #e3d9ed }
+.recap-item p { color: var(--muted); font-size: clamp(16px,1.22vw,24px); line-height: 1.45 }
+.recap-item strong { font-size: clamp(20px,1.75vw,30px); color: var(--purple) }
+.playbar { border-top: 1px solid var(--line); gap: 15px; background: var(--paper) }
+.place,.playbar nav,.playbar button { display: flex; align-items: center; gap: .45rem; white-space: nowrap }
+.place { color: var(--muted); font-size: .86rem }
+.place b { color: var(--purple); font-size: 1.08rem; font-variant-numeric: tabular-nums }
+.place i { width: 18px; height: 1px; background: var(--line) }
+.playbar nav { margin-left: auto; gap: 7px }
+.playbar button { font-size: .85rem; border-radius: 6px; min-height: 36px; padding: 4px 8px }
+.playbar svg { width: 16px; height: 16px; fill: currentColor }
+.playbar button.circle { min-width: 35px; padding-inline: 9px; justify-content: center; border: 1px solid var(--line); border-radius: 50% }
+.playbar button.next { background: var(--purple); border-color: var(--purple); color: white }
+.playbar button.next:hover:not(:disabled) { background: #624c75; color: white }
+.auto .pause-icon,.is-playing .auto .play-icon { display: none }
+.is-playing .auto .pause-icon { display: block }
+.play-progress { height: 3px; width: min(11vw,128px); background: var(--line); border-radius: 2px; overflow: hidden }
+.is-playing .play-progress::after { content: ""; display: block; height: 100%; background: var(--accent); transform-origin: left center; animation: grow var(--duration) linear }
+@keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+dialog { color: var(--ink); width: min(680px,94vw); max-height: min(85dvh,860px); overflow: auto; padding: 0; background: var(--paper); border: 1px solid #978aa2; border-radius: 12px; box-shadow: 0 15px 55px #2e19303b }
+dialog::backdrop { background: #201b2aaa }
+dialog>header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 1 }
+dialog h2 { font-size: 1.28rem }dialog header button { font-size: 1.6rem; border-radius: 5px; min-width: 36px }
+.index-list,#source-body { padding: 9px 20px 17px }
+.index-list button,.source-record { display: block; width: 100%; padding: 12px 0; text-align: left; border-bottom: 1px solid var(--line) }
+.index-list button[aria-current] { font-weight: 720; color: #624183 }
+.source-record h3 { font-size: 1rem; line-height: 1.5 }
+.source-record p,.source-record small { display: block; color: var(--muted); font-size: .91rem; line-height: 1.6; margin-top: .25em }
+.source-record a { display: inline-block; margin: .3rem .75rem 0 0; line-height: 1.6 }
+:where(button,a) { -webkit-tap-highlight-color: #c8b7d644 }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.is-current { animation: reveal .28s ease-out both }
+  @keyframes reveal { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: translateY(0) } }
+  .case-jump,.publisher,.hospital-tile,.recap-item,.playbar button,.outline { transition: background-color .13s ease, color .13s ease }
+}
+@media (prefers-reduced-motion: reduce) { .is-playing .play-progress::after { animation: none; transform: scaleX(1) } }
+@media (max-width: 760px) {
+  :root { --gutter: 16px; --nav: 50px; --gap: 14px }
+  .mast,.playbar { gap: .55rem }
+  .edition { padding-left: .55rem; font-size: .76rem }
+  .outline { font-size: .79rem; padding: 5px 8px }
+  .slide { padding-block: 18px; justify-content: flex-start }
+  .slide-head { margin-bottom: 16px }
+  .slide-head :is(h1,h2) { font-size: clamp(29px,6.4vw,40px) }
+  .overview-stage { padding: 11px 5px 12px 12px }.overview-stage:first-child { padding-left: 7px }
+  .overview-stage:not(:last-child)::after { width: 9px }
+  .overview-stage h2 { font-size: clamp(34px,6vw,49px) }
+  .stage-goal { font-size: .88rem }.stage-time,.overview-stage .publisher { font-size: .76rem }
+  .overview-stage .publisher { padding: .12em .25em }
+  .overview-cases { column-gap: 9px }
+  .case-jump h3 { font-size: 1rem }.case-jump .case-mark { width: 100%; height: auto; aspect-ratio: 300/110 }.case-caption { font-size: .85rem }
+  .hospital-gallery { grid-template-columns: repeat(2,minmax(0,1fr)) }.hospital-tile { grid-column: auto }
+  .detail-layout { grid-template-columns: 1fr }.detail-layout,.home-pair { gap: 10px }
+  .policy-panel,.policy-banner,.practice-panel { padding: 14px 16px }
+  .home-pair,.recap-grid { grid-template-columns: 1fr; gap: 10px }
+  .playbar { justify-content: space-between; padding-inline: 8px }
+  .playbar nav { gap: 2px }.playbar button { font-size: .77rem; padding-inline: 4px }.playbar svg { width: 13px; height: 13px }
+  .playbar button.circle { min-width: 32px; min-height: 32px; padding: 6px }
+  .place { font-size: .78rem; gap: 2px }.place b { font-size: .95rem }
+  .place i,#slide-name,.play-progress { display: none }
+}
+@media (max-width: 380px) { .edition,.playbar .full svg { display: none }.hospital-gallery { grid-template-columns: 1fr } }
+@media (max-height: 510px) and (min-width: 761px) {
+  :root { --nav: 37px; --gutter: 21px; --gap: 13px }
+  .slide { justify-content: flex-start; padding-block: 12px }
+  .slide-head { margin-bottom: 12px }.slide-head :is(h1,h2) { font-size: 30px }
+  .overview-stage { padding-block: 8px }.overview-stage h2 { font-size: 36px }
+}
+/* Shared scale and year labels make the two observed process rates comparable. */
+.chart { display: grid; margin-top: clamp(12px,1.8vh,22px); gap: clamp(14px,2.2vh,26px) }
+.chart-group figcaption { margin-bottom: .35rem; font-weight: 660; font-size: clamp(16px,1.15vw,22px) }
+.bar-row { display: grid; grid-template-columns: 3.5em minmax(0,1fr) 5em; align-items: center; gap: .65rem; min-height: 1.8em; font-size: clamp(14px,1.15vw,21px); font-variant-numeric: tabular-nums }
+.bar-row b { text-align: right }
+.bar-track { display: block; height: .7em; border-radius: 2px; overflow: hidden; background: #ddd4e6 }
+.bar-track i { display: block; width: var(--value); height: 100%; background: #9785aa }
+.bar-row:last-child .bar-track i { background: #543967 }
+.policy-panel>.publisher + h3 { margin-top: clamp(17px,3vh,32px); font-size: clamp(26px,2.7vw,50px) }
+.policy-panel .policy-link { display: block; background: #59456e; color: white; padding: .6em .8em; border-radius: 6px; text-align: left; border: 0; line-height: 1.5; font-size: clamp(15px,1.16vw,21px) }
+.policy-link:hover { background: #67537d; text-decoration: underline }
+.practice-panel .flow li { font-size: clamp(16px,1.35vw,23px); font-weight: 610; line-height: 1.43 }
+.recap-grid { margin-top: var(--gap) }
+.slide-recap .recap-item { justify-content: center; min-height: clamp(135px,22vh,250px) }
+.slide-recap .recap-item small { color: #624e73; font-size: clamp(14px,1.09vw,21px) }
+.recap-item h3 { font-family: "Songti SC",STSong,"Noto Serif CJK SC",serif; font-size: clamp(23px,2.7vw,49px); line-height: 1.3 }
+.source-record:focus { outline: 2px solid #9784ac; outline-offset: -2px; padding-inline: 8px }
+@media(prefers-reduced-motion:no-preference) {
+  .slide.is-current .bar-track i { transform-origin: left; animation: grow .48s cubic-bezier(.22,.65,.32,1) }
+}
+.is-immersive .deck { grid-template-rows: 0 minmax(0,1fr) var(--nav) }
+.is-immersive .mast { visibility: hidden }
+.is-immersive .outline { visibility: visible; position: fixed; right: var(--gutter); top: 7px; z-index: 3; background: var(--paper) }
+.is-immersive .slide { padding-top: max(48px,4vh) }
+.practice-panel .gap-note { margin-top: .7rem; border-left: 3px solid #a48bb7; padding-left: .6rem; color: var(--purple); font-size: clamp(14px,1.17vw,22px); line-height: 1.4 }
+.overview-case .case-mark { height: clamp(78px,14.5vh,170px); width: min(95%,390px); margin-block: clamp(3px,1vh,10px) }
+@media (max-width: 600px) {
+  /* Keep a stage next to its corresponding hospital on a narrow projection. */
+  .slide-overview { display: grid; grid-template-columns: minmax(95px,.75fr) minmax(0,1.25fr); align-content: center; justify-content: unset; gap: 0 11px }
+  .slide-overview>.slide-head { grid-column: 1 / -1; grid-row: 1 }
+  .overview-band,.overview-cases { display: contents }
+  .overview-stage { border-radius: 7px; padding: 12px; margin-bottom: 10px; justify-content: center }
+  .overview-stage:first-child { padding-left: 12px }
+  .overview-stage:not(:last-child)::after { display: none }
+  .overview-stage:nth-child(1) { grid-area: 2 / 1 }
+  .overview-stage:nth-child(2) { grid-area: 3 / 1 }
+  .overview-stage:nth-child(3) { grid-area: 4 / 1 }
+  .overview-stage h2 { margin-block: .14em; font-size: clamp(34px,9vw,50px) }
+  .overview-stage .publisher { font-size: 13px }
+  .overview-case:nth-child(1) { grid-area: 2 / 2 }
+  .overview-case:nth-child(2) { grid-area: 3 / 2 }
+  .overview-case:nth-child(3) { grid-area: 4 / 2 }
+  .overview-case .case-mark { width: min(100%,172px); height: auto; aspect-ratio: 300/110 }
+  .overview-case { padding-block: .2rem .8rem; margin-bottom: .65rem; border-bottom: 1px solid var(--line) }
+}
+.slide-overview .overview-cases { margin-top: clamp(16px,3.1vh,35px) }
+.slide-summary .recap-item { min-height: clamp(150px,27vh,280px); justify-content: center }
+.slide-summary .recap-item small { font-size: clamp(16px,1.18vw,22px); color: var(--muted) }
+.slide-recap .recap-item strong { font-size: clamp(17px,1.4vw,26px); border-top: 1px solid #c9bed2; padding-top: .65rem; margin-top: .35rem }
+@media (max-width: 760px) {
+  .slide-summary .recap-item { min-height: 0 }
+}
+.summary-open { padding: .32rem .6rem; border: 1px solid #b7a7c9; border-radius: 5px; background: #f9f6fc; color: #483456; font-size: clamp(14px,1.1vw,20px); line-height: 1.45; text-align: left }
+.summary-open:hover { background: white; border-color: #6b5281 }
+.slide-recap .recap-item:first-child { background: var(--purple); color: white }
+.slide-recap .recap-item:first-child :is(h3,strong) { color: white }
+.slide-recap .recap-item:first-child :is(small,p) { color: #ebe2f1 }
+.slide-recap .recap-item:first-child strong { border-color: #867491 }
+.slide-recap .recap-grid + p { margin-top: clamp(10px,1.6vh,18px); font-size: clamp(14px,1.06vw,19px); color: var(--muted) }
+.slide-recap .recap-item { justify-content: flex-start; min-height: clamp(225px,30vh,335px) }
+.slide-recap .recap-item strong { margin-top: auto; align-self: stretch }
+.slide-recap .recap-item p { margin-bottom: .5rem }
+.slide-recap .recap-foot { margin-top: clamp(12px,2vh,22px) }
+@media(max-width:760px) {
+  .slide-recap .recap-item { min-height: 0 }.slide-recap .recap-item p { margin-bottom: 0 }
+}
+</style>
+</head>
+<body>
+  <div class="deck">
+    <header class="mast">
+      <span class="brand">临床营养图谱</span>
+      <span class="edition">全国政策与医院实践</span>
+      <button class="outline" data-cmd="index" aria-haspopup="dialog" aria-controls="index-dialog">章节目录</button>
+    </header>
+    <main id="slides"><section class="slide slide-overview" data-name="全周期总览" aria-labelledby="slide-title-1"><header class="slide-head"><h1 id="slide-title-1">癌症营养，从住院到居家</h1></header><div class="overview-band" aria-label="政策方向与发文单位"><section class="overview-stage"><span class="stage-time">住院时</span><h2>筛查</h2><p class="stage-goal">识别营养风险</p><button type="button" class="publisher" data-cmd="sources" data-source-id="clinical-department-2022" aria-label="查看国家卫生健康委办公厅发布的临床营养科建设与管理指南（试行）">国家卫生健康委办公厅</button></section><section class="overview-stage"><span class="stage-time">治疗中</span><h2>支持</h2><p class="stage-goal">把营养支持纳入诊疗</p><button type="button" class="publisher" data-cmd="sources" data-source-id="national-cancer-plan" aria-label="查看国家卫生健康委等13部门发布的健康中国行动—癌症防治行动实施方案（2023—2030年）">国家卫生健康委等13部门</button></section><section class="overview-stage"><span class="stage-time">出院后</span><h2>接续</h2><p class="stage-goal">连接医院、社区和家庭</p><button type="button" class="publisher" data-cmd="sources" data-source-id="national-nutrition-plan" aria-label="查看国务院办公厅发布的国民营养计划（2017—2030年）">国务院办公厅</button></section></div><div class="overview-cases" aria-label="医院实践"><div class="overview-case"><button type="button" class="case-jump" data-slide="3" aria-label="查看邵逸夫医院实践与条款"><h3>邵逸夫医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSI0OS44MiUg55qE5pyJ6JCl5YW76aOO6Zmp6IK/55ik5oKj6ICF5b6X5Yiw6L+b5LiA5q2l6K+E5LywIj4KICA8dGl0bGU+NDkuODIlIOeahOacieiQpeWFu+mjjumZqeiCv+eYpOaCo+iAheW+l+WIsOi/m+S4gOatpeivhOS8sDwvdGl0bGU+PGRlc2M+MjAyNCDlubTpmaLmlrnnoJTnqbbnu5/orqHjgILmqKrmnaHmu6Hplb/kuLogMTAwJe+8jOa3seiJsumDqOWIhuS4ujQ5LjgyJeOAgjwvZGVzYz4KICA8dGV4dCB4PSI4IiB5PSIzMyIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjgwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPui/m+S4gOatpeivhOS8sOeOhzwvdGV4dD48dGV4dCB4PSIyOTIiIHk9IjM5IiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzciIGZvbnQtd2VpZ2h0PSI3NDAiIGZpbGw9IiM0MDMzNTgiIHRleHQtYW5jaG9yPSJlbmQiPjQ5LjgyJTwvdGV4dD48cmVjdCB4PSI4IiB5PSI1NiIgd2lkdGg9IjI4NCIgaGVpZ2h0PSIxNiIgcng9IjMiIGZpbGw9IiNlNmRmZWYiLz48cmVjdCB4PSI4IiB5PSI1NiIgd2lkdGg9IjE0MS40ODkiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjNDAzMzU4Ii8+PHRleHQgeD0iOCIgeT0iOTgiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjU2MCIgZmlsbD0iIzU1NDc2NSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7okKXlhbvpo47pmanmgqPogIU8L3RleHQ+PHRleHQgeD0iMjkyIiB5PSI5OCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTYwIiBmaWxsPSIjNTU0NzY1IiB0ZXh0LWFuY2hvcj0iZW5kIj4xMDAlPC90ZXh0Pgo8L3N2Zz4K" alt="筛查与评估质控示意图"><p class="case-caption">2024 年肿瘤患者数据</p></button></div><div class="overview-case"><button type="button" class="case-jump" data-slide="4" aria-label="查看湖南省肿瘤医院实践与条款"><h3>湖南省肿瘤医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlkajkuIDlpI3nrZvvvIzlkajkuozkuqTnj60iPgogIDx0aXRsZT7lkajkuIDlpI3nrZvvvIzlkajkuozkuqTnj608L3RpdGxlPjxkZXNjPuaUvueWl+ekuuiMg+eXheaIv+eahOWRqOW4uOW3peS9nOWuieaOkuOAgjwvZGVzYz4KICA8cmVjdCB4PSIxMyIgeT0iMTciIHdpZHRoPSIxMjUiIGhlaWdodD0iODQiIHJ4PSI3IiBmaWxsPSIjZjZmM2Y5IiBzdHJva2U9IiM3NzYxOTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNCA0N2gxMjMiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik00MCAxMnYxMm03MS0xMnYxMiIgc3Ryb2tlPSIjNDAzMzU4IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9Ijc1LjUiIHk9IjQwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2NDAiIGZpbGw9IiM1NTQ3NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWRqOS4gDwvdGV4dD48dGV4dCB4PSI3NS41IiB5PSI4NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzIwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lpI3nrZs8L3RleHQ+PHJlY3QgeD0iMTYyIiB5PSIxNyIgd2lkdGg9IjEyNSIgaGVpZ2h0PSI4NCIgcng9IjciIGZpbGw9IiNmNmYzZjkiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE2MyA0N2gxMjMiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xODkgMTJ2MTJtNzEtMTJ2MTIiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSIyMjQuNSIgeT0iNDAiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjY0MCIgZmlsbD0iIzU1NDc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5ZGo5LqMPC90ZXh0Pjx0ZXh0IHg9IjIyNC41IiB5PSI4NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzIwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuqTnj608L3RleHQ+Cjwvc3ZnPgo=" alt="每周复筛与交班示意图"><p class="case-caption">放疗示范病房</p></button></div><div class="overview-case"><button type="button" class="case-jump" data-slide="6" aria-label="查看兰溪市人民医院实践与条款"><h3>兰溪市人民医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLokKXlhbvlpITmlrnnlLHnl4XmiL/kuqTliLDnpL7ljLoiPgogIDx0aXRsZT7okKXlhbvlpITmlrnnlLHnl4XmiL/kuqTliLDnpL7ljLo8L3RpdGxlPjxkZXNjPuWOv+Wfn+WMu+WFseS9k+eglOeptuS4reeahOeXheaIv+S4juekvuWMuuS6pOaOpeOAgjwvZGVzYz4KICA8cGF0aCBkPSJNMTYgNjJoNjNtLTU5IDhWMjdtMiAxOWg0NHE3IDAgNyA4djhtMCAwdjgiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIzMyIgY3k9IjM4IiByPSI2IiBmaWxsPSIjNzc2MTk0Ii8+PHBhdGggZD0iTTQ0IDQyaDIwIiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTIwIiB5PSI5IiB3aWR0aD0iNTQiIGhlaWdodD0iNjEiIHJ4PSI1IiBmaWxsPSIjZTZkZmVmIiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHRleHQgeD0iMTQ3IiB5PSIzNyIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lpITmlrk8L3RleHQ+PHBhdGggZD0iTTEzMiA0OGgzMG0tMzAgMTBoMjIiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTkgNDBsMjYtMjUgMjcgMjVtLTQ4LTN2MzNoNDNWMzciIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjgiIGZpbGw9IiNlNmRmZWYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzcgNzBWNTJoMTR2MTgiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik04NCA0NWgyNG0tNi01IDYgNS02IDVtODAtNWgyMm0tNi01IDYgNS02IDUiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9IjQ3IiB5PSIxMDIiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjY4MCIgZmlsbD0iIzQwMzM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+55eF5oi/PC90ZXh0Pjx0ZXh0IHg9IjI0NyIgeT0iMTAyIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2ODAiIGZpbGw9IiM0MDMzNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuekvuWMujwvdGV4dD4KPC9zdmc+Cg==" alt="营养处方交给社区示意图"><p class="case-caption">县域医共体研究</p></button></div></div><template class="sources"><section class="source-record interpretation"><h3>本页材料范围</h3><p>三项政策分别涉及住院筛查、治疗支持和长期营养管理。对应实践取自邵逸夫医院院级研究、湖南放疗示范病房研究、兰溪县域医共体研究。</p></section><p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p><article class="source-record" data-record-id="clinical-department-2022"><small>国家卫生健康委办公厅 · 2022-03-18</small><h3>临床营养科建设与管理指南（试行）</h3><p>附件《营养筛查及评估工作规范（试行）》第五至七条、第十至十一条</p><p>住院首次筛查应在入院后 24 小时内进行，首诊医师负首责。发现营养风险应及时申请评估，由临床营养专业技术人员在接到申请后 24 小时内评估。</p><small>适用于开展营养筛查及评估的各级各类医疗机构。执行筛查的医务人员须具备相关执业资质并接受培训，恶性肿瘤患者属于重点筛查对象。</small><p><a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html#:~:text=%E9%A6%96%E6%AC%A1%E8%90%A5%E5%85%BB%E7%AD%9B%E6%9F%A5%E5%BA%94%E5%BD%93%E5%9C%A8%E6%82%A3%E8%80%85%E5%85%A5%E9%99%A2%E5%90%8E24%E5%B0%8F%E6%97%B6%E5%86%85" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-cancer-plan"><small>国家卫生健康委等13部门 · 2023-10-30</small><h3>健康中国行动—癌症防治行动实施方案（2023—2030年）</h3><p>第五部分第（十四）项“加强诊疗规范化管理”，公报 PDF 第 30 页</p><p>把营养支持列入癌症规范化诊疗，与康复指导、疼痛管理、长期护理及心理支持一并开展。</p><small>面向癌症患者的国家专项行动，实施期至 2030 年。</small><p><a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf#page=30" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-nutrition-plan"><small>国务院办公厅 · 2017-06-30</small><h3>国民营养计划（2017—2030年）</h3><p>第三部分第（四）项“临床营养行动”，第 2、3 段</p><p>按筛查、评价、诊断和治疗建立住院营养路径，定期评价效果。对癌症等营养相关慢性病，推动长期管理衔接医院、社区和家庭。</p><small>国务院办公厅国家规划，实施期至 2030 年，提出慢性病营养管理模式。</small><p><a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html#:~:text=%E6%8E%A8%E5%8A%A8%E8%90%A5%E5%85%BB%E7%9B%B8%E5%85%B3%E6%85%A2%E6%80%A7%E7%97%85%E7%9A%84%E8%90%A5%E5%85%BB%E9%98%B2%E6%B2%BB%E3%80%82" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="zhejiang-quality"><small>院级质量改进研究 · 2025-09-02</small><h3>浙江大学医学院附属邵逸夫医院</h3><p>营养指导中心把筛查、评估和干预纳入信息系统，定期复盘质控数据。2024年，研究统计的33,159例肿瘤患者均完成筛查，有营养风险者中49.82%获得进一步评估。</p><p>筛查率以研究统计的肿瘤患者为分母。进一步评估率以筛出营养风险者为分母，2021年为816/4,306，2024年为2,987/5,995。两项指标反映流程执行情况。</p><p><a href="https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn111325-20241025-00902" target="_blank" rel="noopener noreferrer">《中华医院管理杂志》· 某院肿瘤患者营养指导中心建设实践</a></p></article><article class="source-record" data-record-id="hunan-radiotherapy"><small>放疗示范病房实践研究 · 2026-06</small><h3>湖南省肿瘤医院</h3><p>病房按营养风险安排评估与会诊。每周一复筛，周二交班由护理团队汇报结果。有持续风险或干预效果不佳时，医生组织多学科查房并调整方案。</p><p>研究范围为该放疗示范病房。出院第1周、第1个月和第3个月是随访安排，论文未给出各节点的完成率。</p><p><a href="https://zlyx.ijournals.cn/zlyx/article/pdf/202603014" target="_blank" rel="noopener noreferrer">《肿瘤药学》· 肿瘤专科医院放疗营养示范病房的建设与实践</a></p></article><article class="source-record" data-record-id="zj-lanxi-hch"><small>县域医共体回顾性研究 · 2023-03-15</small><h3>兰溪市人民医院</h3><p>医院与16家社区卫生服务机构组建营养管理团队。病房护士指导患者与家属，并把患者资料和营养处方传给社区卫生服务中心，医共体平台留存营养档案。</p><p>研究回顾2022年的100例晚期胃肠道肿瘤术后营养不良患者，其中50例接受医共体管理。论文发表于2023年，记录的是早于2024年通知的实践。</p><p><a href="https://e-century.us/files/ajtr/15/3/ajtr0148370.pdf#page=3" target="_blank" rel="noopener noreferrer">《American Journal of Translational Research》· 县域医共体术后营养管理研究，方法见第2076—2077页</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37056855/" target="_blank" rel="noopener noreferrer">PubMed · 研究摘要与期刊索引</a></p></article></template></section><section class="slide slide-gallery" data-name="五院实践" aria-labelledby="slide-title-2" hidden><header class="slide-head"><h2 id="slide-title-2">五家医院，各自做到了哪一步？</h2></header><div class="hospital-gallery"><button type="button" class="hospital-tile" data-slide="3" aria-label="查看邵逸夫医院实践与条款"><h3>邵逸夫医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSI0OS44MiUg55qE5pyJ6JCl5YW76aOO6Zmp6IK/55ik5oKj6ICF5b6X5Yiw6L+b5LiA5q2l6K+E5LywIj4KICA8dGl0bGU+NDkuODIlIOeahOacieiQpeWFu+mjjumZqeiCv+eYpOaCo+iAheW+l+WIsOi/m+S4gOatpeivhOS8sDwvdGl0bGU+PGRlc2M+MjAyNCDlubTpmaLmlrnnoJTnqbbnu5/orqHjgILmqKrmnaHmu6Hplb/kuLogMTAwJe+8jOa3seiJsumDqOWIhuS4ujQ5LjgyJeOAgjwvZGVzYz4KICA8dGV4dCB4PSI4IiB5PSIzMyIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjgwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPui/m+S4gOatpeivhOS8sOeOhzwvdGV4dD48dGV4dCB4PSIyOTIiIHk9IjM5IiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzciIGZvbnQtd2VpZ2h0PSI3NDAiIGZpbGw9IiM0MDMzNTgiIHRleHQtYW5jaG9yPSJlbmQiPjQ5LjgyJTwvdGV4dD48cmVjdCB4PSI4IiB5PSI1NiIgd2lkdGg9IjI4NCIgaGVpZ2h0PSIxNiIgcng9IjMiIGZpbGw9IiNlNmRmZWYiLz48cmVjdCB4PSI4IiB5PSI1NiIgd2lkdGg9IjE0MS40ODkiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSIjNDAzMzU4Ii8+PHRleHQgeD0iOCIgeT0iOTgiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjU2MCIgZmlsbD0iIzU1NDc2NSIgdGV4dC1hbmNob3I9InN0YXJ0Ij7okKXlhbvpo47pmanmgqPogIU8L3RleHQ+PHRleHQgeD0iMjkyIiB5PSI5OCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTYwIiBmaWxsPSIjNTU0NzY1IiB0ZXh0LWFuY2hvcj0iZW5kIj4xMDAlPC90ZXh0Pgo8L3N2Zz4K" alt="筛查与评估质控示意图"><p class="case-caption">筛查与评估质控</p><small>2024 年肿瘤患者数据</small></button><button type="button" class="hospital-tile" data-slide="4" aria-label="查看湖南省肿瘤医院实践与条款"><h3>湖南省肿瘤医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlkajkuIDlpI3nrZvvvIzlkajkuozkuqTnj60iPgogIDx0aXRsZT7lkajkuIDlpI3nrZvvvIzlkajkuozkuqTnj608L3RpdGxlPjxkZXNjPuaUvueWl+ekuuiMg+eXheaIv+eahOWRqOW4uOW3peS9nOWuieaOkuOAgjwvZGVzYz4KICA8cmVjdCB4PSIxMyIgeT0iMTciIHdpZHRoPSIxMjUiIGhlaWdodD0iODQiIHJ4PSI3IiBmaWxsPSIjZjZmM2Y5IiBzdHJva2U9IiM3NzYxOTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNCA0N2gxMjMiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik00MCAxMnYxMm03MS0xMnYxMiIgc3Ryb2tlPSIjNDAzMzU4IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9Ijc1LjUiIHk9IjQwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2NDAiIGZpbGw9IiM1NTQ3NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWRqOS4gDwvdGV4dD48dGV4dCB4PSI3NS41IiB5PSI4NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzIwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lpI3nrZs8L3RleHQ+PHJlY3QgeD0iMTYyIiB5PSIxNyIgd2lkdGg9IjEyNSIgaGVpZ2h0PSI4NCIgcng9IjciIGZpbGw9IiNmNmYzZjkiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE2MyA0N2gxMjMiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xODkgMTJ2MTJtNzEtMTJ2MTIiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSIyMjQuNSIgeT0iNDAiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjY0MCIgZmlsbD0iIzU1NDc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5ZGo5LqMPC90ZXh0Pjx0ZXh0IHg9IjIyNC41IiB5PSI4NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzIwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuqTnj608L3RleHQ+Cjwvc3ZnPgo=" alt="每周复筛与交班示意图"><p class="case-caption">每周复筛与交班</p><small>放疗示范病房</small></button><button type="button" class="hospital-tile" data-slide="5" aria-label="查看四川省肿瘤医院实践与条款"><h3>四川省肿瘤医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLmgqPogIXkuIrmiqXlsYXlrrbml6Xlv5fvvIzlm6LpmJ/ov5znqIvmjIflr7wiPgogIDx0aXRsZT7mgqPogIXkuIrmiqXlsYXlrrbml6Xlv5fvvIzlm6LpmJ/ov5znqIvmjIflr7w8L3RpdGxlPjxkZXNjPuaCo+iAheS4iuS8oOW6t+WkjeaXpeW/l++8jOWMu+eUn+afpeeci+WPmOWMlu+8jOiQpeWFu+mhvumXruiwg+aVtOaMh+WvvOOAgjwvZGVzYz4KICA8cmVjdCB4PSI0MCIgeT0iMTIiIHdpZHRoPSI1NSIgaGVpZ2h0PSI2MCIgcng9IjUiIGZpbGw9IiNmNmYzZjkiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48cGF0aCBkPSJNNTMgMjloMjhNNTMgNDJoMjRNNTMgNTVoMTciIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjIwNCIgeT0iMTYiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0OCIgcng9IjUiIGZpbGw9IiNlNmRmZWYiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48cGF0aCBkPSJNMjI3IDc0aDIyTTIzOCA2NXY5IiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjE0IDUxbDEwLTggOCAzIDExLTE1IDcgMyAxMC04IiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTE0IDQ0aDY1bS04LTcgOCA3LTggNyIgc3Ryb2tlPSIjNzc2MTk0IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHRleHQgeD0iNjciIHk9IjEwMyIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjgwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lsYXlrrbml6Xlv5c8L3RleHQ+PHRleHQgeD0iMjM3IiB5PSIxMDMiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjY4MCIgZmlsbD0iIzQwMzM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L+c56iL5oyH5a+8PC90ZXh0Pgo8L3N2Zz4K" alt="居家日志与远程指导示意图"><p class="case-caption">居家日志与远程指导</p><small>营养专业工作室</small></button><button type="button" class="hospital-tile" data-slide="5" aria-label="查看北京世纪坛医院实践与条款"><h3>北京世纪坛医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLmr4/lkajop4bpopHlm57orr8iPgogIDx0aXRsZT7mr4/lkajop4bpopHlm57orr88L3RpdGxlPjxkZXNjPuWNleS4reW/g+eglOeptuW5sumihOe7hOeahOWutuW6reiQpeWFu+maj+iuv+aWueW8j+OAgjwvZGVzYz4KICA8cmVjdCB4PSIxMCIgeT0iMjMiIHdpZHRoPSI5MCIgaGVpZ2h0PSI2MiIgcng9IjYiIGZpbGw9IiNlNmRmZWYiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjciLz48cGF0aCBkPSJNNTUgMjR2NjAiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iNDciIHI9IjciIGZpbGw9IiM0MDMzNTgiLz48Y2lyY2xlIGN4PSI3NyIgY3k9IjQ3IiByPSI3IiBmaWxsPSIjNzc2MTk0Ii8+PHBhdGggZD0iTTIwIDcwYy44LTE1IDI1LTE1IDI2IDAiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02NCA3MGMuOC0xNSAyNS0xNSAyNiAwIiBzdHJva2U9IiM3NzYxOTQiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSIxMTkiIHk9IjU1IiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1NTQ3NjUiIHRleHQtYW5jaG9yPSJzdGFydCI+5q+P5ZGoPC90ZXh0Pjx0ZXh0IHg9IjExNyIgeT0iODgiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcyMCIgZmlsbD0iIzQwMzM1OCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7op4bpopHlm57orr88L3RleHQ+Cjwvc3ZnPgo=" alt="术后每周视频随访示意图"><p class="case-caption">术后每周视频随访</p><small>老年胃肠肿瘤研究</small></button><button type="button" class="hospital-tile" data-slide="6" aria-label="查看兰溪市人民医院实践与条款"><h3>兰溪市人民医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLokKXlhbvlpITmlrnnlLHnl4XmiL/kuqTliLDnpL7ljLoiPgogIDx0aXRsZT7okKXlhbvlpITmlrnnlLHnl4XmiL/kuqTliLDnpL7ljLo8L3RpdGxlPjxkZXNjPuWOv+Wfn+WMu+WFseS9k+eglOeptuS4reeahOeXheaIv+S4juekvuWMuuS6pOaOpeOAgjwvZGVzYz4KICA8cGF0aCBkPSJNMTYgNjJoNjNtLTU5IDhWMjdtMiAxOWg0NHE3IDAgNyA4djhtMCAwdjgiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIzMyIgY3k9IjM4IiByPSI2IiBmaWxsPSIjNzc2MTk0Ii8+PHBhdGggZD0iTTQ0IDQyaDIwIiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTIwIiB5PSI5IiB3aWR0aD0iNTQiIGhlaWdodD0iNjEiIHJ4PSI1IiBmaWxsPSIjZTZkZmVmIiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHRleHQgeD0iMTQ3IiB5PSIzNyIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lpITmlrk8L3RleHQ+PHBhdGggZD0iTTEzMiA0OGgzMG0tMzAgMTBoMjIiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTkgNDBsMjYtMjUgMjcgMjVtLTQ4LTN2MzNoNDNWMzciIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjgiIGZpbGw9IiNlNmRmZWYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzcgNzBWNTJoMTR2MTgiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik04NCA0NWgyNG0tNi01IDYgNS02IDVtODAtNWgyMm0tNi01IDYgNS02IDUiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9IjQ3IiB5PSIxMDIiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjY4MCIgZmlsbD0iIzQwMzM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+55eF5oi/PC90ZXh0Pjx0ZXh0IHg9IjI0NyIgeT0iMTAyIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2ODAiIGZpbGw9IiM0MDMzNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuekvuWMujwvdGV4dD4KPC9zdmc+Cg==" alt="营养处方交给社区示意图"><p class="case-caption">营养处方交给社区</p><small>县域医共体研究</small></button></div><template class="sources"><section class="source-record interpretation"><h3>本页材料范围</h3><p>五项材料分别是质控研究、病房实践、院方服务介绍、单中心干预研究及县域医共体研究。每家医院的患者范围、公开年份和指标口径见下方原始材料。</p></section><p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p><article class="source-record" data-record-id="clinical-department-2022"><small>国家卫生健康委办公厅 · 2022-03-18</small><h3>临床营养科建设与管理指南（试行）</h3><p>附件《营养筛查及评估工作规范（试行）》第五至七条、第十至十一条</p><p>住院首次筛查应在入院后 24 小时内进行，首诊医师负首责。发现营养风险应及时申请评估，由临床营养专业技术人员在接到申请后 24 小时内评估。</p><small>适用于开展营养筛查及评估的各级各类医疗机构。执行筛查的医务人员须具备相关执业资质并接受培训，恶性肿瘤患者属于重点筛查对象。</small><p><a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html#:~:text=%E9%A6%96%E6%AC%A1%E8%90%A5%E5%85%BB%E7%AD%9B%E6%9F%A5%E5%BA%94%E5%BD%93%E5%9C%A8%E6%82%A3%E8%80%85%E5%85%A5%E9%99%A2%E5%90%8E24%E5%B0%8F%E6%97%B6%E5%86%85" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="quality-2026"><small>国家卫生健康委办公厅 · 2026-02-14</small><h3>2026年各专业质控工作改进目标</h3><p>附件 2，第 14 项临床营养专业，PIT-2026-17，PDF 第 9 页</p><p>医疗机构要提高住院患者营养评估率，定期监测、分析和反馈本院数据，推动评估报告进入病历系统。</p><small>2026 年度临床营养专业改进目标，面向住院患者。机构据本院情况制定实施方案。</small><p><a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf#page=9" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-cancer-plan"><small>国家卫生健康委等13部门 · 2023-10-30</small><h3>健康中国行动—癌症防治行动实施方案（2023—2030年）</h3><p>第五部分第（十四）项“加强诊疗规范化管理”，公报 PDF 第 30 页</p><p>把营养支持列入癌症规范化诊疗，与康复指导、疼痛管理、长期护理及心理支持一并开展。</p><small>面向癌症患者的国家专项行动，实施期至 2030 年。</small><p><a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf#page=30" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-nutrition-plan"><small>国务院办公厅 · 2017-06-30</small><h3>国民营养计划（2017—2030年）</h3><p>第三部分第（四）项“临床营养行动”，第 2、3 段</p><p>按筛查、评价、诊断和治疗建立住院营养路径，定期评价效果。对癌症等营养相关慢性病，推动长期管理衔接医院、社区和家庭。</p><small>国务院办公厅国家规划，实施期至 2030 年，提出慢性病营养管理模式。</small><p><a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html#:~:text=%E6%8E%A8%E5%8A%A8%E8%90%A5%E5%85%BB%E7%9B%B8%E5%85%B3%E6%85%A2%E6%80%A7%E7%97%85%E7%9A%84%E8%90%A5%E5%85%BB%E9%98%B2%E6%B2%BB%E3%80%82" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="clinical-nutrition-2024"><small>国家卫生健康委办公厅 · 2024-09-10</small><h3>国家卫生健康委办公厅关于进一步推进临床营养工作的通知</h3><p>第二部分“提高临床营养服务水平”末句、第三部分“强化临床营养质量管理”</p><p>各地要把临床营养纳入医联体建设，提高下级医院接续治疗能力。医院临床营养科要加强肿瘤等重点人群的营养筛查和评估。</p><small>面向各地卫生健康行政部门和医疗机构，部署医联体上下衔接与重点人群质量管理。</small><p><a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html#:~:text=%E5%90%84%E5%9C%B0%E8%A6%81%E5%B0%86%E4%B8%B4%E5%BA%8A%E8%90%A5%E5%85%BB%E5%B7%A5%E4%BD%9C%E7%BA%B3%E5%85%A5%E5%8C%BB%E8%81%94%E4%BD%93%E5%BB%BA%E8%AE%BE%E7%BB%9F%E7%AD%B9%E6%8E%A8%E8%BF%9B" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="zhejiang-quality"><small>院级质量改进研究 · 2025-09-02</small><h3>浙江大学医学院附属邵逸夫医院</h3><p>营养指导中心把筛查、评估和干预纳入信息系统，定期复盘质控数据。2024年，研究统计的33,159例肿瘤患者均完成筛查，有营养风险者中49.82%获得进一步评估。</p><p>筛查率以研究统计的肿瘤患者为分母。进一步评估率以筛出营养风险者为分母，2021年为816/4,306，2024年为2,987/5,995。两项指标反映流程执行情况。</p><p><a href="https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn111325-20241025-00902" target="_blank" rel="noopener noreferrer">《中华医院管理杂志》· 某院肿瘤患者营养指导中心建设实践</a></p></article><article class="source-record" data-record-id="hunan-radiotherapy"><small>放疗示范病房实践研究 · 2026-06</small><h3>湖南省肿瘤医院</h3><p>病房按营养风险安排评估与会诊。每周一复筛，周二交班由护理团队汇报结果。有持续风险或干预效果不佳时，医生组织多学科查房并调整方案。</p><p>研究范围为该放疗示范病房。出院第1周、第1个月和第3个月是随访安排，论文未给出各节点的完成率。</p><p><a href="https://zlyx.ijournals.cn/zlyx/article/pdf/202603014" target="_blank" rel="noopener noreferrer">《肿瘤药学》· 肿瘤专科医院放疗营养示范病房的建设与实践</a></p></article><article class="source-record" data-record-id="sichuan-remote-monitor"><small>医院服务介绍 · 2023-05-05</small><h3>四川省肿瘤医院</h3><p>工作室在病房开展筛查、评估和分阶梯治疗。回家后，患者通过“营养百家”平台提交康复日志，医生查看变化，营养顾问据此调整指导。</p><p>院方公开了工作室的服务流程。材料未披露居家患者持续提交日志的比例及对照研究结果。</p><p><a href="https://staff.sichuancancer.org/info/1116/9353.htm" target="_blank" rel="noopener noreferrer">四川省肿瘤医院 · 营养专业工作室</a></p></article><article class="source-record" data-record-id="bj-shijitan-h2h"><small>单中心随机对照研究 · 2026-02-09</small><h3>首都医科大学附属北京世纪坛医院</h3><p>研究纳入152例老年胃肠道肿瘤手术患者。干预组76例在出院前获得家庭膳食计划，出院后由团队每周视频回访，核查体重和饮食日志。</p><p>研究对象为老年胃肠道肿瘤手术患者，两组均进行量化训练。营养指标在干预后第2周和第4周评估。</p><p><a href="https://www.ejmnc.com/CN/10.16689/j.cnki.cn11-9349/r.2026.01.012" target="_blank" rel="noopener noreferrer">《肿瘤代谢与营养电子杂志》· “H2H”营养支持联合量化训练在老年胃肠道肿瘤中的应用</a>　<a href="https://www.ejmnc.com/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=1346" target="_blank" rel="noopener noreferrer">研究全文 · 干预方法见第85—86页</a></p></article><article class="source-record" data-record-id="zj-lanxi-hch"><small>县域医共体回顾性研究 · 2023-03-15</small><h3>兰溪市人民医院</h3><p>医院与16家社区卫生服务机构组建营养管理团队。病房护士指导患者与家属，并把患者资料和营养处方传给社区卫生服务中心，医共体平台留存营养档案。</p><p>研究回顾2022年的100例晚期胃肠道肿瘤术后营养不良患者，其中50例接受医共体管理。论文发表于2023年，记录的是早于2024年通知的实践。</p><p><a href="https://e-century.us/files/ajtr/15/3/ajtr0148370.pdf#page=3" target="_blank" rel="noopener noreferrer">《American Journal of Translational Research》· 县域医共体术后营养管理研究，方法见第2076—2077页</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37056855/" target="_blank" rel="noopener noreferrer">PubMed · 研究摘要与期刊索引</a></p></article></template></section><section class="slide slide-screening" data-name="住院筛评" aria-labelledby="slide-title-3" hidden><header class="slide-head"><h2 id="slide-title-3">筛出风险，谁得到进一步评估？</h2></header><div class="detail-layout"><section class="policy-panel"><button type="button" class="publisher" data-cmd="sources" data-source-id="clinical-department-2022" aria-label="查看国家卫生健康委办公厅发布的临床营养科建设与管理指南（试行）">国家卫生健康委办公厅</button><h3>入院 24 小时内首筛</h3><p class="policy-item">筛出风险，及时申请评估。</p><button type="button" class="policy-item policy-link" data-cmd="sources" data-source-id="quality-2026">2026 年质控目标 · 提高住院患者营养评估率</button></section><section class="practice-panel"><span class="region-label">2021—2024 年肿瘤患者数据</span><h3>邵逸夫医院</h3><div class="chart"><figure class="chart-group"><figcaption>肿瘤患者营养筛查率</figcaption><div class="bar-row"><time>2021</time><span class="bar-track" aria-hidden="true"><i style="--value:64.31%"></i></span><b>64.31%</b></div><div class="bar-row"><time>2024</time><span class="bar-track" aria-hidden="true"><i style="--value:100%"></i></span><b>100%</b></div></figure><figure class="chart-group"><figcaption>有营养风险者进一步评估率</figcaption><div class="bar-row"><time>2021</time><span class="bar-track" aria-hidden="true"><i style="--value:18.94%"></i></span><b>18.94%</b></div><div class="bar-row"><time>2024</time><span class="bar-track" aria-hidden="true"><i style="--value:49.82%"></i></span><b>49.82%</b></div></figure></div><p class="gap-note">2024 年，2,987 / 5,995 名风险患者得到进一步评估。</p></section></div><template class="sources"><section class="source-record interpretation"><h3>本页材料范围</h3><p>研究报告的是 2021 年和 2024 年的筛查覆盖率及风险者进一步评估率。2024 年筛查覆盖率为 33,159/33,159，风险者进一步评估率为 2,987/5,995。入院 24 小时的时限来自国家规范。</p></section><p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p><article class="source-record" data-record-id="clinical-department-2022"><small>国家卫生健康委办公厅 · 2022-03-18</small><h3>临床营养科建设与管理指南（试行）</h3><p>附件《营养筛查及评估工作规范（试行）》第五至七条、第十至十一条</p><p>住院首次筛查应在入院后 24 小时内进行，首诊医师负首责。发现营养风险应及时申请评估，由临床营养专业技术人员在接到申请后 24 小时内评估。</p><small>适用于开展营养筛查及评估的各级各类医疗机构。执行筛查的医务人员须具备相关执业资质并接受培训，恶性肿瘤患者属于重点筛查对象。</small><p><a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html#:~:text=%E9%A6%96%E6%AC%A1%E8%90%A5%E5%85%BB%E7%AD%9B%E6%9F%A5%E5%BA%94%E5%BD%93%E5%9C%A8%E6%82%A3%E8%80%85%E5%85%A5%E9%99%A2%E5%90%8E24%E5%B0%8F%E6%97%B6%E5%86%85" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="quality-2026"><small>国家卫生健康委办公厅 · 2026-02-14</small><h3>2026年各专业质控工作改进目标</h3><p>附件 2，第 14 项临床营养专业，PIT-2026-17，PDF 第 9 页</p><p>医疗机构要提高住院患者营养评估率，定期监测、分析和反馈本院数据，推动评估报告进入病历系统。</p><small>2026 年度临床营养专业改进目标，面向住院患者。机构据本院情况制定实施方案。</small><p><a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf#page=9" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="zhejiang-quality"><small>院级质量改进研究 · 2025-09-02</small><h3>浙江大学医学院附属邵逸夫医院</h3><p>营养指导中心把筛查、评估和干预纳入信息系统，定期复盘质控数据。2024年，研究统计的33,159例肿瘤患者均完成筛查，有营养风险者中49.82%获得进一步评估。</p><p>筛查率以研究统计的肿瘤患者为分母。进一步评估率以筛出营养风险者为分母，2021年为816/4,306，2024年为2,987/5,995。两项指标反映流程执行情况。</p><p><a href="https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn111325-20241025-00902" target="_blank" rel="noopener noreferrer">《中华医院管理杂志》· 某院肿瘤患者营养指导中心建设实践</a></p></article></template></section><section class="slide slide-therapy" data-name="治疗中复评" aria-labelledby="slide-title-4" hidden><header class="slide-head"><h2 id="slide-title-4">放疗期间，如何跟进营养变化？</h2></header><div class="detail-layout"><section class="policy-panel"><button type="button" class="publisher" data-cmd="sources" data-source-id="national-cancer-plan" aria-label="查看国家卫生健康委等13部门发布的健康中国行动—癌症防治行动实施方案（2023—2030年）">国家卫生健康委等13部门</button><h3>规范诊疗包含营养支持</h3><p class="policy-item">癌症防治行动实施方案，第十四项</p></section><section class="practice-panel"><span class="region-label">放疗示范病房</span><h3>湖南省肿瘤医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlkajkuIDlpI3nrZvvvIzlkajkuozkuqTnj60iPgogIDx0aXRsZT7lkajkuIDlpI3nrZvvvIzlkajkuozkuqTnj608L3RpdGxlPjxkZXNjPuaUvueWl+ekuuiMg+eXheaIv+eahOWRqOW4uOW3peS9nOWuieaOkuOAgjwvZGVzYz4KICA8cmVjdCB4PSIxMyIgeT0iMTciIHdpZHRoPSIxMjUiIGhlaWdodD0iODQiIHJ4PSI3IiBmaWxsPSIjZjZmM2Y5IiBzdHJva2U9IiM3NzYxOTQiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0xNCA0N2gxMjMiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik00MCAxMnYxMm03MS0xMnYxMiIgc3Ryb2tlPSIjNDAzMzU4IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9Ijc1LjUiIHk9IjQwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2NDAiIGZpbGw9IiM1NTQ3NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWRqOS4gDwvdGV4dD48dGV4dCB4PSI3NS41IiB5PSI4NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzIwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lpI3nrZs8L3RleHQ+PHJlY3QgeD0iMTYyIiB5PSIxNyIgd2lkdGg9IjEyNSIgaGVpZ2h0PSI4NCIgcng9IjciIGZpbGw9IiNmNmYzZjkiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE2MyA0N2gxMjMiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xODkgMTJ2MTJtNzEtMTJ2MTIiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSIyMjQuNSIgeT0iNDAiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjY0MCIgZmlsbD0iIzU1NDc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5ZGo5LqMPC90ZXh0Pjx0ZXh0IHg9IjIyNC41IiB5PSI4NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzIwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuqTnj608L3RleHQ+Cjwvc3ZnPgo=" alt="每周复筛与交班示意图"><ol class="flow"><li>按风险分层</li><li>复筛结果交班</li><li>必要时会诊调整</li></ol></section></div><template class="sources"><section class="source-record interpretation"><h3>本页材料范围</h3><p>研究记录了放疗营养示范病房固定复筛、护理交班与医生组织多学科查房等工作安排。</p></section><p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p><article class="source-record" data-record-id="national-cancer-plan"><small>国家卫生健康委等13部门 · 2023-10-30</small><h3>健康中国行动—癌症防治行动实施方案（2023—2030年）</h3><p>第五部分第（十四）项“加强诊疗规范化管理”，公报 PDF 第 30 页</p><p>把营养支持列入癌症规范化诊疗，与康复指导、疼痛管理、长期护理及心理支持一并开展。</p><small>面向癌症患者的国家专项行动，实施期至 2030 年。</small><p><a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf#page=30" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="hunan-radiotherapy"><small>放疗示范病房实践研究 · 2026-06</small><h3>湖南省肿瘤医院</h3><p>病房按营养风险安排评估与会诊。每周一复筛，周二交班由护理团队汇报结果。有持续风险或干预效果不佳时，医生组织多学科查房并调整方案。</p><p>研究范围为该放疗示范病房。出院第1周、第1个月和第3个月是随访安排，论文未给出各节点的完成率。</p><p><a href="https://zlyx.ijournals.cn/zlyx/article/pdf/202603014" target="_blank" rel="noopener noreferrer">《肿瘤药学》· 肿瘤专科医院放疗营养示范病房的建设与实践</a></p></article></template></section><section class="slide slide-home" data-name="院外随访" aria-labelledby="slide-title-5" hidden><header class="slide-head"><h2 id="slide-title-5">回家后，营养指导怎样继续？</h2></header><section class="policy-banner"><button type="button" class="publisher" data-cmd="sources" data-source-id="national-nutrition-plan" aria-label="查看国务院办公厅发布的国民营养计划（2017—2030年）">国务院办公厅</button><h3>推动癌症患者长期营养管理</h3><p class="policy-item">医院、社区、家庭共同参与</p></section><div class="home-pair"><section class="practice-panel"><span class="region-label">营养专业工作室</span><h3>四川省肿瘤医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLmgqPogIXkuIrmiqXlsYXlrrbml6Xlv5fvvIzlm6LpmJ/ov5znqIvmjIflr7wiPgogIDx0aXRsZT7mgqPogIXkuIrmiqXlsYXlrrbml6Xlv5fvvIzlm6LpmJ/ov5znqIvmjIflr7w8L3RpdGxlPjxkZXNjPuaCo+iAheS4iuS8oOW6t+WkjeaXpeW/l++8jOWMu+eUn+afpeeci+WPmOWMlu+8jOiQpeWFu+mhvumXruiwg+aVtOaMh+WvvOOAgjwvZGVzYz4KICA8cmVjdCB4PSI0MCIgeT0iMTIiIHdpZHRoPSI1NSIgaGVpZ2h0PSI2MCIgcng9IjUiIGZpbGw9IiNmNmYzZjkiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48cGF0aCBkPSJNNTMgMjloMjhNNTMgNDJoMjRNNTMgNTVoMTciIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjIwNCIgeT0iMTYiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0OCIgcng9IjUiIGZpbGw9IiNlNmRmZWYiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48cGF0aCBkPSJNMjI3IDc0aDIyTTIzOCA2NXY5IiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMi43IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjE0IDUxbDEwLTggOCAzIDExLTE1IDcgMyAxMC04IiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTE0IDQ0aDY1bS04LTcgOCA3LTggNyIgc3Ryb2tlPSIjNzc2MTk0IiBzdHJva2Utd2lkdGg9IjIuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHRleHQgeD0iNjciIHk9IjEwMyIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjgwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lsYXlrrbml6Xlv5c8L3RleHQ+PHRleHQgeD0iMjM3IiB5PSIxMDMiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjY4MCIgZmlsbD0iIzQwMzM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L+c56iL5oyH5a+8PC90ZXh0Pgo8L3N2Zz4K" alt="居家日志与远程指导示意图"><p class="policy-item">营养顾问根据日志调整指导</p></section><section class="practice-panel"><span class="region-label">老年胃肠肿瘤研究</span><h3>北京世纪坛医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLmr4/lkajop4bpopHlm57orr8iPgogIDx0aXRsZT7mr4/lkajop4bpopHlm57orr88L3RpdGxlPjxkZXNjPuWNleS4reW/g+eglOeptuW5sumihOe7hOeahOWutuW6reiQpeWFu+maj+iuv+aWueW8j+OAgjwvZGVzYz4KICA8cmVjdCB4PSIxMCIgeT0iMjMiIHdpZHRoPSI5MCIgaGVpZ2h0PSI2MiIgcng9IjYiIGZpbGw9IiNlNmRmZWYiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjciLz48cGF0aCBkPSJNNTUgMjR2NjAiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIxLjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMzIiBjeT0iNDciIHI9IjciIGZpbGw9IiM0MDMzNTgiLz48Y2lyY2xlIGN4PSI3NyIgY3k9IjQ3IiByPSI3IiBmaWxsPSIjNzc2MTk0Ii8+PHBhdGggZD0iTTIwIDcwYy44LTE1IDI1LTE1IDI2IDAiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik02NCA3MGMuOC0xNSAyNS0xNSAyNiAwIiBzdHJva2U9IiM3NzYxOTQiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSIxMTkiIHk9IjU1IiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1NTQ3NjUiIHRleHQtYW5jaG9yPSJzdGFydCI+5q+P5ZGoPC90ZXh0Pjx0ZXh0IHg9IjExNyIgeT0iODgiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjcyMCIgZmlsbD0iIzQwMzM1OCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7op4bpopHlm57orr88L3RleHQ+Cjwvc3ZnPgo=" alt="术后每周视频随访示意图"><p class="policy-item">干预组 76 人获家庭方案</p></section></div><template class="sources"><section class="source-record interpretation"><h3>本页材料范围</h3><p>四川公开的是营养工作室服务流程。北京的家庭膳食计划和每周视频回访是特定研究中 76 名干预组患者的安排。</p></section><p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p><article class="source-record" data-record-id="national-nutrition-plan"><small>国务院办公厅 · 2017-06-30</small><h3>国民营养计划（2017—2030年）</h3><p>第三部分第（四）项“临床营养行动”，第 2、3 段</p><p>按筛查、评价、诊断和治疗建立住院营养路径，定期评价效果。对癌症等营养相关慢性病，推动长期管理衔接医院、社区和家庭。</p><small>国务院办公厅国家规划，实施期至 2030 年，提出慢性病营养管理模式。</small><p><a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html#:~:text=%E6%8E%A8%E5%8A%A8%E8%90%A5%E5%85%BB%E7%9B%B8%E5%85%B3%E6%85%A2%E6%80%A7%E7%97%85%E7%9A%84%E8%90%A5%E5%85%BB%E9%98%B2%E6%B2%BB%E3%80%82" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="sichuan-remote-monitor"><small>医院服务介绍 · 2023-05-05</small><h3>四川省肿瘤医院</h3><p>工作室在病房开展筛查、评估和分阶梯治疗。回家后，患者通过“营养百家”平台提交康复日志，医生查看变化，营养顾问据此调整指导。</p><p>院方公开了工作室的服务流程。材料未披露居家患者持续提交日志的比例及对照研究结果。</p><p><a href="https://staff.sichuancancer.org/info/1116/9353.htm" target="_blank" rel="noopener noreferrer">四川省肿瘤医院 · 营养专业工作室</a></p></article><article class="source-record" data-record-id="bj-shijitan-h2h"><small>单中心随机对照研究 · 2026-02-09</small><h3>首都医科大学附属北京世纪坛医院</h3><p>研究纳入152例老年胃肠道肿瘤手术患者。干预组76例在出院前获得家庭膳食计划，出院后由团队每周视频回访，核查体重和饮食日志。</p><p>研究对象为老年胃肠道肿瘤手术患者，两组均进行量化训练。营养指标在干预后第2周和第4周评估。</p><p><a href="https://www.ejmnc.com/CN/10.16689/j.cnki.cn11-9349/r.2026.01.012" target="_blank" rel="noopener noreferrer">《肿瘤代谢与营养电子杂志》· “H2H”营养支持联合量化训练在老年胃肠道肿瘤中的应用</a>　<a href="https://www.ejmnc.com/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=1346" target="_blank" rel="noopener noreferrer">研究全文 · 干预方法见第85—86页</a></p></article></template></section><section class="slide slide-handoff" data-name="基层交接" aria-labelledby="slide-title-6" hidden><header class="slide-head"><h2 id="slide-title-6">出了医院，社区怎么接得住？</h2></header><div class="detail-layout"><section class="policy-panel"><button type="button" class="publisher" data-cmd="sources" data-source-id="clinical-nutrition-2024" aria-label="查看国家卫生健康委办公厅发布的国家卫生健康委办公厅关于进一步推进临床营养工作的通知">国家卫生健康委办公厅</button><h3>临床营养纳入医联体建设</h3><p class="policy-item">提高下级医院接续治疗能力</p></section><section class="practice-panel"><span class="region-label">县域医共体研究</span><h3>兰溪市人民医院</h3><img class="case-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTE0IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjExNCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLokKXlhbvlpITmlrnnlLHnl4XmiL/kuqTliLDnpL7ljLoiPgogIDx0aXRsZT7okKXlhbvlpITmlrnnlLHnl4XmiL/kuqTliLDnpL7ljLo8L3RpdGxlPjxkZXNjPuWOv+Wfn+WMu+WFseS9k+eglOeptuS4reeahOeXheaIv+S4juekvuWMuuS6pOaOpeOAgjwvZGVzYz4KICA8cGF0aCBkPSJNMTYgNjJoNjNtLTU5IDhWMjdtMiAxOWg0NHE3IDAgNyA4djhtMCAwdjgiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIzMyIgY3k9IjM4IiByPSI2IiBmaWxsPSIjNzc2MTk0Ii8+PHBhdGggZD0iTTQ0IDQyaDIwIiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTIwIiB5PSI5IiB3aWR0aD0iNTQiIGhlaWdodD0iNjEiIHJ4PSI1IiBmaWxsPSIjZTZkZmVmIiBzdHJva2U9IiM0MDMzNTgiIHN0cm9rZS13aWR0aD0iMi42Ii8+PHRleHQgeD0iMTQ3IiB5PSIzNyIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNDAzMzU4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lpITmlrk8L3RleHQ+PHBhdGggZD0iTTEzMiA0OGgzMG0tMzAgMTBoMjIiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTkgNDBsMjYtMjUgMjcgMjVtLTQ4LTN2MzNoNDNWMzciIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjgiIGZpbGw9IiNlNmRmZWYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzcgNzBWNTJoMTR2MTgiIHN0cm9rZT0iIzQwMzM1OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik04NCA0NWgyNG0tNi01IDYgNS02IDVtODAtNWgyMm0tNi01IDYgNS02IDUiIHN0cm9rZT0iIzc3NjE5NCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjx0ZXh0IHg9IjQ3IiB5PSIxMDIiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjY4MCIgZmlsbD0iIzQwMzM1OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+55eF5oi/PC90ZXh0Pjx0ZXh0IHg9IjI0NyIgeT0iMTAyIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsUGluZ0ZhbmcgU0MsTWljcm9zb2Z0IFlhSGVpLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2ODAiIGZpbGw9IiM0MDMzNTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuekvuWMujwvdGV4dD4KPC9zdmc+Cg==" alt="营养处方交给社区示意图"><ol class="flow"><li>医共体建档</li><li>病房交出处方</li><li>社区接收资料</li></ol></section></div><template class="sources"><section class="source-record interpretation"><h3>本页材料范围</h3><p>兰溪研究记录了处方与患者资料从病房转给社区，研究所回顾的病例来自 2022 年。2024 年国家通知随后提出推进临床营养医联体上下接续。</p></section><p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p><article class="source-record" data-record-id="clinical-nutrition-2024"><small>国家卫生健康委办公厅 · 2024-09-10</small><h3>国家卫生健康委办公厅关于进一步推进临床营养工作的通知</h3><p>第二部分“提高临床营养服务水平”末句、第三部分“强化临床营养质量管理”</p><p>各地要把临床营养纳入医联体建设，提高下级医院接续治疗能力。医院临床营养科要加强肿瘤等重点人群的营养筛查和评估。</p><small>面向各地卫生健康行政部门和医疗机构，部署医联体上下衔接与重点人群质量管理。</small><p><a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html#:~:text=%E5%90%84%E5%9C%B0%E8%A6%81%E5%B0%86%E4%B8%B4%E5%BA%8A%E8%90%A5%E5%85%BB%E5%B7%A5%E4%BD%9C%E7%BA%B3%E5%85%A5%E5%8C%BB%E8%81%94%E4%BD%93%E5%BB%BA%E8%AE%BE%E7%BB%9F%E7%AD%B9%E6%8E%A8%E8%BF%9B" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="zj-lanxi-hch"><small>县域医共体回顾性研究 · 2023-03-15</small><h3>兰溪市人民医院</h3><p>医院与16家社区卫生服务机构组建营养管理团队。病房护士指导患者与家属，并把患者资料和营养处方传给社区卫生服务中心，医共体平台留存营养档案。</p><p>研究回顾2022年的100例晚期胃肠道肿瘤术后营养不良患者，其中50例接受医共体管理。论文发表于2023年，记录的是早于2024年通知的实践。</p><p><a href="https://e-century.us/files/ajtr/15/3/ajtr0148370.pdf#page=3" target="_blank" rel="noopener noreferrer">《American Journal of Translational Research》· 县域医共体术后营养管理研究，方法见第2076—2077页</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37056855/" target="_blank" rel="noopener noreferrer">PubMed · 研究摘要与期刊索引</a></p></article></template></section><section class="slide slide-summary" data-name="政策与实践对照" aria-labelledby="slide-title-7" hidden><header class="slide-head"><h2 id="slide-title-7">五份政策，如何对应五家医院？</h2></header><div class="recap-grid"><section class="recap-item"><small>住院时</small><h3>筛查与评估</h3><p>2022 筛查规范<br>2026 评估质控目标</p><button type="button" class="summary-open" data-slide="3">邵逸夫 · 追踪完成率</button></section><section class="recap-item"><small>治疗中</small><h3>营养支持</h3><p>癌症防治行动实施方案</p><button type="button" class="summary-open" data-slide="4">湖南 · 每周复筛交班</button></section><section class="recap-item"><small>出院后</small><h3>长期接续</h3><p>国民营养计划<br>推进临床营养工作通知</p><button type="button" class="summary-open" data-slide="5">四川与北京 · 居家随访</button><button type="button" class="summary-open" data-slide="6">兰溪 · 向社区交出处方</button></section></div><template class="sources"><section class="source-record interpretation"><h3>本页材料范围</h3><p>对应关系按政策涉及的服务环节整理。医院研究、服务介绍的发表时间和适用人群各有不同，部分实践早于相应政策。</p></section><p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p><article class="source-record" data-record-id="clinical-department-2022"><small>国家卫生健康委办公厅 · 2022-03-18</small><h3>临床营养科建设与管理指南（试行）</h3><p>附件《营养筛查及评估工作规范（试行）》第五至七条、第十至十一条</p><p>住院首次筛查应在入院后 24 小时内进行，首诊医师负首责。发现营养风险应及时申请评估，由临床营养专业技术人员在接到申请后 24 小时内评估。</p><small>适用于开展营养筛查及评估的各级各类医疗机构。执行筛查的医务人员须具备相关执业资质并接受培训，恶性肿瘤患者属于重点筛查对象。</small><p><a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html#:~:text=%E9%A6%96%E6%AC%A1%E8%90%A5%E5%85%BB%E7%AD%9B%E6%9F%A5%E5%BA%94%E5%BD%93%E5%9C%A8%E6%82%A3%E8%80%85%E5%85%A5%E9%99%A2%E5%90%8E24%E5%B0%8F%E6%97%B6%E5%86%85" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="quality-2026"><small>国家卫生健康委办公厅 · 2026-02-14</small><h3>2026年各专业质控工作改进目标</h3><p>附件 2，第 14 项临床营养专业，PIT-2026-17，PDF 第 9 页</p><p>医疗机构要提高住院患者营养评估率，定期监测、分析和反馈本院数据，推动评估报告进入病历系统。</p><small>2026 年度临床营养专业改进目标，面向住院患者。机构据本院情况制定实施方案。</small><p><a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf#page=9" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-cancer-plan"><small>国家卫生健康委等13部门 · 2023-10-30</small><h3>健康中国行动—癌症防治行动实施方案（2023—2030年）</h3><p>第五部分第（十四）项“加强诊疗规范化管理”，公报 PDF 第 30 页</p><p>把营养支持列入癌症规范化诊疗，与康复指导、疼痛管理、长期护理及心理支持一并开展。</p><small>面向癌症患者的国家专项行动，实施期至 2030 年。</small><p><a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf#page=30" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-nutrition-plan"><small>国务院办公厅 · 2017-06-30</small><h3>国民营养计划（2017—2030年）</h3><p>第三部分第（四）项“临床营养行动”，第 2、3 段</p><p>按筛查、评价、诊断和治疗建立住院营养路径，定期评价效果。对癌症等营养相关慢性病，推动长期管理衔接医院、社区和家庭。</p><small>国务院办公厅国家规划，实施期至 2030 年，提出慢性病营养管理模式。</small><p><a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html#:~:text=%E6%8E%A8%E5%8A%A8%E8%90%A5%E5%85%BB%E7%9B%B8%E5%85%B3%E6%85%A2%E6%80%A7%E7%97%85%E7%9A%84%E8%90%A5%E5%85%BB%E9%98%B2%E6%B2%BB%E3%80%82" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="clinical-nutrition-2024"><small>国家卫生健康委办公厅 · 2024-09-10</small><h3>国家卫生健康委办公厅关于进一步推进临床营养工作的通知</h3><p>第二部分“提高临床营养服务水平”末句、第三部分“强化临床营养质量管理”</p><p>各地要把临床营养纳入医联体建设，提高下级医院接续治疗能力。医院临床营养科要加强肿瘤等重点人群的营养筛查和评估。</p><small>面向各地卫生健康行政部门和医疗机构，部署医联体上下衔接与重点人群质量管理。</small><p><a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html#:~:text=%E5%90%84%E5%9C%B0%E8%A6%81%E5%B0%86%E4%B8%B4%E5%BA%8A%E8%90%A5%E5%85%BB%E5%B7%A5%E4%BD%9C%E7%BA%B3%E5%85%A5%E5%8C%BB%E8%81%94%E4%BD%93%E5%BB%BA%E8%AE%BE%E7%BB%9F%E7%AD%B9%E6%8E%A8%E8%BF%9B" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="zhejiang-quality"><small>院级质量改进研究 · 2025-09-02</small><h3>浙江大学医学院附属邵逸夫医院</h3><p>营养指导中心把筛查、评估和干预纳入信息系统，定期复盘质控数据。2024年，研究统计的33,159例肿瘤患者均完成筛查，有营养风险者中49.82%获得进一步评估。</p><p>筛查率以研究统计的肿瘤患者为分母。进一步评估率以筛出营养风险者为分母，2021年为816/4,306，2024年为2,987/5,995。两项指标反映流程执行情况。</p><p><a href="https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn111325-20241025-00902" target="_blank" rel="noopener noreferrer">《中华医院管理杂志》· 某院肿瘤患者营养指导中心建设实践</a></p></article><article class="source-record" data-record-id="hunan-radiotherapy"><small>放疗示范病房实践研究 · 2026-06</small><h3>湖南省肿瘤医院</h3><p>病房按营养风险安排评估与会诊。每周一复筛，周二交班由护理团队汇报结果。有持续风险或干预效果不佳时，医生组织多学科查房并调整方案。</p><p>研究范围为该放疗示范病房。出院第1周、第1个月和第3个月是随访安排，论文未给出各节点的完成率。</p><p><a href="https://zlyx.ijournals.cn/zlyx/article/pdf/202603014" target="_blank" rel="noopener noreferrer">《肿瘤药学》· 肿瘤专科医院放疗营养示范病房的建设与实践</a></p></article><article class="source-record" data-record-id="sichuan-remote-monitor"><small>医院服务介绍 · 2023-05-05</small><h3>四川省肿瘤医院</h3><p>工作室在病房开展筛查、评估和分阶梯治疗。回家后，患者通过“营养百家”平台提交康复日志，医生查看变化，营养顾问据此调整指导。</p><p>院方公开了工作室的服务流程。材料未披露居家患者持续提交日志的比例及对照研究结果。</p><p><a href="https://staff.sichuancancer.org/info/1116/9353.htm" target="_blank" rel="noopener noreferrer">四川省肿瘤医院 · 营养专业工作室</a></p></article><article class="source-record" data-record-id="bj-shijitan-h2h"><small>单中心随机对照研究 · 2026-02-09</small><h3>首都医科大学附属北京世纪坛医院</h3><p>研究纳入152例老年胃肠道肿瘤手术患者。干预组76例在出院前获得家庭膳食计划，出院后由团队每周视频回访，核查体重和饮食日志。</p><p>研究对象为老年胃肠道肿瘤手术患者，两组均进行量化训练。营养指标在干预后第2周和第4周评估。</p><p><a href="https://www.ejmnc.com/CN/10.16689/j.cnki.cn11-9349/r.2026.01.012" target="_blank" rel="noopener noreferrer">《肿瘤代谢与营养电子杂志》· “H2H”营养支持联合量化训练在老年胃肠道肿瘤中的应用</a>　<a href="https://www.ejmnc.com/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=1346" target="_blank" rel="noopener noreferrer">研究全文 · 干预方法见第85—86页</a></p></article><article class="source-record" data-record-id="zj-lanxi-hch"><small>县域医共体回顾性研究 · 2023-03-15</small><h3>兰溪市人民医院</h3><p>医院与16家社区卫生服务机构组建营养管理团队。病房护士指导患者与家属，并把患者资料和营养处方传给社区卫生服务中心，医共体平台留存营养档案。</p><p>研究回顾2022年的100例晚期胃肠道肿瘤术后营养不良患者，其中50例接受医共体管理。论文发表于2023年，记录的是早于2024年通知的实践。</p><p><a href="https://e-century.us/files/ajtr/15/3/ajtr0148370.pdf#page=3" target="_blank" rel="noopener noreferrer">《American Journal of Translational Research》· 县域医共体术后营养管理研究，方法见第2076—2077页</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37056855/" target="_blank" rel="noopener noreferrer">PubMed · 研究摘要与期刊索引</a></p></article></template></section><section class="slide slide-recap" data-name="我的看法" aria-labelledby="slide-title-8" hidden><header class="slide-head"><h2 id="slide-title-8">我的看法：先从院内待评患者做起</h2></header><div class="recap-grid"><button type="button" class="recap-item" data-slide="3"><small>第一优先 · 入院</small><h3>待评名单与提醒</h3><p>邵逸夫医院 2024 年样本中，约半数风险患者未计入进一步评估。先核实原因。</p><strong>看进一步评估完成率</strong></button><button type="button" class="recap-item" data-slide="4"><small>下一步 · 治疗</small><h3>异常任务跟踪</h3><p>病房已有复筛交班；异常处置及时率待核实。</p><strong>看异常按时处理率</strong></button><button type="button" class="recap-item" data-slide="6"><small>下一步 · 院外</small><h3>交接回执与随访</h3><p>已有处方交接、日志和随访；签收、首访及异常响应待核实。</p><strong>看签收率与首访率</strong></button></div><p class="recap-foot">拟议试点 · 医院需求、系统接入和付费意愿均待验证。</p><template class="sources"><section class="source-record interpretation"><h3>我的商业判断与验证条件</h3><p>第一优先是入院待评名单。2024 年邵逸夫医院样本中，5,995 名风险患者有 2,987 人得到进一步评估，根据已报告数字，约 50.18% 未计入已评估。其原因和拟合作医院基线应先核对。湖南示范病房的异常处置及时率、四川服务中持续记录率和异常响应率、北京医院常规服务按期随访率，以及兰溪社区签收和首访率均待核实。以上属于公司的判断和试点假设。需先验证院方需求、数据接入条件和付费意愿。评估完成率分母为有营养风险的患者；异常按时处理率分母为应跟进的异常任务；签收率分母为已发交接单；首访率分母为应首次联系的患者。试点前由双方约定时限和记录方式。</p></section><article class="source-record" data-record-id="clinical-department-2022"><small>国家卫生健康委办公厅 · 2022-03-18</small><h3>临床营养科建设与管理指南（试行）</h3><p>附件《营养筛查及评估工作规范（试行）》第五至七条、第十至十一条</p><p>住院首次筛查应在入院后 24 小时内进行，首诊医师负首责。发现营养风险应及时申请评估，由临床营养专业技术人员在接到申请后 24 小时内评估。</p><small>适用于开展营养筛查及评估的各级各类医疗机构。执行筛查的医务人员须具备相关执业资质并接受培训，恶性肿瘤患者属于重点筛查对象。</small><p><a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.hunan.gov.cn/zqt/zcsd/202204/t20220413_22735524.html#:~:text=%E9%A6%96%E6%AC%A1%E8%90%A5%E5%85%BB%E7%AD%9B%E6%9F%A5%E5%BA%94%E5%BD%93%E5%9C%A8%E6%82%A3%E8%80%85%E5%85%A5%E9%99%A2%E5%90%8E24%E5%B0%8F%E6%97%B6%E5%86%85" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="quality-2026"><small>国家卫生健康委办公厅 · 2026-02-14</small><h3>2026年各专业质控工作改进目标</h3><p>附件 2，第 14 项临床营养专业，PIT-2026-17，PDF 第 9 页</p><p>医疗机构要提高住院患者营养评估率，定期监测、分析和反馈本院数据，推动评估报告进入病历系统。</p><small>2026 年度临床营养专业改进目标，面向住院患者。机构据本院情况制定实施方案。</small><p><a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/yzygj/c100068/202603/9f642951b99c447f8cff9da8abb74dc3/files/2.2026%E5%B9%B4%E5%90%84%E4%B8%93%E4%B8%9A%E8%B4%A8%E6%8E%A7%E5%B7%A5%E4%BD%9C%E6%94%B9%E8%BF%9B%E7%9B%AE%E6%A0%87.pdf#page=9" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-cancer-plan"><small>国家卫生健康委等13部门 · 2023-10-30</small><h3>健康中国行动—癌症防治行动实施方案（2023—2030年）</h3><p>第五部分第（十四）项“加强诊疗规范化管理”，公报 PDF 第 30 页</p><p>把营养支持列入癌症规范化诊疗，与康复指导、疼痛管理、长期护理及心理支持一并开展。</p><small>面向癌症患者的国家专项行动，实施期至 2030 年。</small><p><a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://www.nhc.gov.cn/wjw/c100394/202401/1c3ed95c50834ae58780e8337e6cbe13/files/1733795792185_85667.pdf#page=30" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="national-nutrition-plan"><small>国务院办公厅 · 2017-06-30</small><h3>国民营养计划（2017—2030年）</h3><p>第三部分第（四）项“临床营养行动”，第 2、3 段</p><p>按筛查、评价、诊断和治疗建立住院营养路径，定期评价效果。对癌症等营养相关慢性病，推动长期管理衔接医院、社区和家庭。</p><small>国务院办公厅国家规划，实施期至 2030 年，提出慢性病营养管理模式。</small><p><a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html#:~:text=%E6%8E%A8%E5%8A%A8%E8%90%A5%E5%85%BB%E7%9B%B8%E5%85%B3%E6%85%A2%E6%80%A7%E7%97%85%E7%9A%84%E8%90%A5%E5%85%BB%E9%98%B2%E6%B2%BB%E3%80%82" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="clinical-nutrition-2024"><small>国家卫生健康委办公厅 · 2024-09-10</small><h3>国家卫生健康委办公厅关于进一步推进临床营养工作的通知</h3><p>第二部分“提高临床营养服务水平”末句、第三部分“强化临床营养质量管理”</p><p>各地要把临床营养纳入医联体建设，提高下级医院接续治疗能力。医院临床营养科要加强肿瘤等重点人群的营养筛查和评估。</p><small>面向各地卫生健康行政部门和医疗机构，部署医联体上下衔接与重点人群质量管理。</small><p><a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html" target="_blank" rel="noopener noreferrer">打开政策全文</a>　<a href="https://app.www.gov.cn/govdata/gov/202409/21/519727/article.html#:~:text=%E5%90%84%E5%9C%B0%E8%A6%81%E5%B0%86%E4%B8%B4%E5%BA%8A%E8%90%A5%E5%85%BB%E5%B7%A5%E4%BD%9C%E7%BA%B3%E5%85%A5%E5%8C%BB%E8%81%94%E4%BD%93%E5%BB%BA%E8%AE%BE%E7%BB%9F%E7%AD%B9%E6%8E%A8%E8%BF%9B" target="_blank" rel="noopener noreferrer">定位条款</a></p></article><article class="source-record" data-record-id="zhejiang-quality"><small>院级质量改进研究 · 2025-09-02</small><h3>浙江大学医学院附属邵逸夫医院</h3><p>营养指导中心把筛查、评估和干预纳入信息系统，定期复盘质控数据。2024年，研究统计的33,159例肿瘤患者均完成筛查，有营养风险者中49.82%获得进一步评估。</p><p>筛查率以研究统计的肿瘤患者为分母。进一步评估率以筛出营养风险者为分母，2021年为816/4,306，2024年为2,987/5,995。两项指标反映流程执行情况。</p><p><a href="https://cs.medjournals.cn/article/doi/full/10.3760/cma.j.cn111325-20241025-00902" target="_blank" rel="noopener noreferrer">《中华医院管理杂志》· 某院肿瘤患者营养指导中心建设实践</a></p></article><article class="source-record" data-record-id="hunan-radiotherapy"><small>放疗示范病房实践研究 · 2026-06</small><h3>湖南省肿瘤医院</h3><p>病房按营养风险安排评估与会诊。每周一复筛，周二交班由护理团队汇报结果。有持续风险或干预效果不佳时，医生组织多学科查房并调整方案。</p><p>研究范围为该放疗示范病房。出院第1周、第1个月和第3个月是随访安排，论文未给出各节点的完成率。</p><p><a href="https://zlyx.ijournals.cn/zlyx/article/pdf/202603014" target="_blank" rel="noopener noreferrer">《肿瘤药学》· 肿瘤专科医院放疗营养示范病房的建设与实践</a></p></article><article class="source-record" data-record-id="sichuan-remote-monitor"><small>医院服务介绍 · 2023-05-05</small><h3>四川省肿瘤医院</h3><p>工作室在病房开展筛查、评估和分阶梯治疗。回家后，患者通过“营养百家”平台提交康复日志，医生查看变化，营养顾问据此调整指导。</p><p>院方公开了工作室的服务流程。材料未披露居家患者持续提交日志的比例及对照研究结果。</p><p><a href="https://staff.sichuancancer.org/info/1116/9353.htm" target="_blank" rel="noopener noreferrer">四川省肿瘤医院 · 营养专业工作室</a></p></article><article class="source-record" data-record-id="bj-shijitan-h2h"><small>单中心随机对照研究 · 2026-02-09</small><h3>首都医科大学附属北京世纪坛医院</h3><p>研究纳入152例老年胃肠道肿瘤手术患者。干预组76例在出院前获得家庭膳食计划，出院后由团队每周视频回访，核查体重和饮食日志。</p><p>研究对象为老年胃肠道肿瘤手术患者，两组均进行量化训练。营养指标在干预后第2周和第4周评估。</p><p><a href="https://www.ejmnc.com/CN/10.16689/j.cnki.cn11-9349/r.2026.01.012" target="_blank" rel="noopener noreferrer">《肿瘤代谢与营养电子杂志》· “H2H”营养支持联合量化训练在老年胃肠道肿瘤中的应用</a>　<a href="https://www.ejmnc.com/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=1346" target="_blank" rel="noopener noreferrer">研究全文 · 干预方法见第85—86页</a></p></article><article class="source-record" data-record-id="zj-lanxi-hch"><small>县域医共体回顾性研究 · 2023-03-15</small><h3>兰溪市人民医院</h3><p>医院与16家社区卫生服务机构组建营养管理团队。病房护士指导患者与家属，并把患者资料和营养处方传给社区卫生服务中心，医共体平台留存营养档案。</p><p>研究回顾2022年的100例晚期胃肠道肿瘤术后营养不良患者，其中50例接受医共体管理。论文发表于2023年，记录的是早于2024年通知的实践。</p><p><a href="https://e-century.us/files/ajtr/15/3/ajtr0148370.pdf#page=3" target="_blank" rel="noopener noreferrer">《American Journal of Translational Research》· 县域医共体术后营养管理研究，方法见第2076—2077页</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37056855/" target="_blank" rel="noopener noreferrer">PubMed · 研究摘要与期刊索引</a></p></article></template></section></main>
+    <footer class="playbar">
+      <div class="place"><b id="current-page">01</b><span>/</span><span id="page-total"></span><i></i><span id="slide-name"></span></div>
+      <div class="play-progress" aria-hidden="true"></div>
+      <nav aria-label="演示控制">
+        <button class="sources-button" data-cmd="sources" aria-haspopup="dialog" aria-controls="source-dialog">本页出处</button>
+        <button class="auto" data-cmd="auto"><svg class="play-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m4 2 9 6-9 6Z"/></svg><svg class="pause-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg><span id="auto-label">自动播放</span></button>
+        <button class="full" data-cmd="full"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="full-label">全屏</span></button>
+        <button class="circle" data-cmd="prev" aria-label="上一页" title="上一页（←）"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button class="circle next" data-cmd="next" aria-label="下一页" title="下一页（→）"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </nav>
+    </footer>
+  </div>
+  <dialog id="index-dialog" aria-labelledby="index-title">
+    <header><h2 id="index-title">章节目录</h2><button data-cmd="close" aria-label="关闭目录">×</button></header>
+    <div class="index-list"><button type="button" data-slide="1">01　癌症营养，从住院到居家</button><button type="button" data-slide="2">02　五家医院，各自做到了哪一步？</button><button type="button" data-slide="3">03　筛出风险，谁得到进一步评估？</button><button type="button" data-slide="4">04　放疗期间，如何跟进营养变化？</button><button type="button" data-slide="5">05　回家后，营养指导怎样继续？</button><button type="button" data-slide="6">06　出了医院，社区怎么接得住？</button><button type="button" data-slide="7">07　五份政策，如何对应五家医院？</button><button type="button" data-slide="8">08　我的看法：先从院内待评患者做起</button></div>
+  </dialog>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <header><h2 id="source-title">本页出处</h2><button data-cmd="close" aria-label="关闭出处">×</button></header>
+    <div id="source-body"></div>
+  </dialog>
+  <script>(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const stage = document.getElementById('slides');
+  const slides = Array.from(stage.querySelectorAll(':scope > section.slide'));
+  if (!slides.length) return;
+
+  const byId = id => document.getElementById(id);
+  const commands = name => document.querySelectorAll('[data-cmd="' + name + '"]');
+  const pageNumber = value => String(value).padStart(2, '0');
+  const durationMs = 24000;
+  const slideName = byId('slide-name');
+  const progress = document.querySelector('.play-progress');
+  const dialogs = [byId('index-dialog'), byId('source-dialog')];
+  const openDialog = () => dialogs.find(dialog => dialog?.open);
+  let current = -1;
+  let playing = false;
+  let timer = 0;
+  let immersiveFallback = false;
+  let touchStart = null;
+
+  root.style.setProperty('--duration', durationMs + 'ms');
+  progress?.style.setProperty('--duration', durationMs + 'ms');
+  if (slideName) {
+    slideName.setAttribute('aria-live', 'polite');
+    slideName.setAttribute('aria-atomic', 'true');
+  }
+  byId('page-total').textContent = pageNumber(slides.length);
+
+  function pageFromHash() {
+    const match = /^#([1-9]\d*)$/.exec(location.hash);
+    return match && Number(match[1]) <= slides.length ? Number(match[1]) - 1 : 0;
+  }
+
+  function focusSlide() {
+    const heading = slides[current].querySelector('h1,h2') || slides[current];
+    if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+  }
+
+  function updateTimer() {
+    clearTimeout(timer);
+    root.classList.remove('is-playing');
+    if (playing) {
+      // Restart the visual progress at the same time as the reading interval.
+      if (progress) void progress.offsetWidth;
+      root.classList.add('is-playing');
+      timer = setTimeout(() => showPage(current + 1), durationMs);
+    }
+    byId('auto-label').textContent = playing ? '暂停播放' : '自动播放';
+    for (const button of commands('auto')) {
+      button.setAttribute('aria-pressed', String(playing));
+      button.title = playing ? '暂停自动播放' : current === slides.length - 1 ? '从头自动播放' : '从当前页自动播放';
+    }
+  }
+
+  function pause() {
+    if (!playing) return;
+    playing = false;
+    updateTimer();
+  }
+
+  function showPage(index, focusHeading = false) {
+    if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
+    if (openDialog()) openDialog().close();
+    const focusWasOnSlide = slides[current]?.contains(document.activeElement);
+    current = index;
+    slides.forEach((slide, offset) => {
+      slide.hidden = offset !== current;
+      slide.classList.toggle('is-current', offset === current);
+    });
+    const active = slides[current];
+    active.scrollTop = 0;
+    stage.scrollTop = 0;
+    window.scrollTo(0, 0);
+    slideName.textContent = active.dataset.name || '';
+    byId('current-page').textContent = pageNumber(current + 1);
+    for (const button of commands('prev')) button.disabled = current === 0;
+    for (const button of commands('next')) button.disabled = current === slides.length - 1;
+    for (const button of document.querySelectorAll('[data-slide]')) {
+      if (Number(button.dataset.slide) === current + 1) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+    const hash = '#' + (current + 1);
+    if (location.hash !== hash) {
+      try { history.replaceState(null, '', hash); }
+      catch { location.hash = hash; }
+    }
+    if (current === slides.length - 1) playing = false;
+    updateTimer();
+    if (focusHeading || focusWasOnSlide || document.activeElement?.disabled) focusSlide();
+  }
+
+  function toggleAuto() {
+    if (playing) return pause();
+    if (current === slides.length - 1) showPage(0);
+    if (slides.length === 1 || openDialog() || document.hidden) return;
+    playing = true;
+    updateTimer();
+  }
+
+  function showDialog(name, sourceId) {
+    pause();
+    if (name === 'sources') {
+      const content = byId('source-body');
+      const sources = slides[current].querySelector('template.sources');
+      content.replaceChildren();
+      if (sources) content.appendChild(sources.content.cloneNode(true));
+      for (const link of content.querySelectorAll('a[href]')) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    }
+    const dialog = name === 'sources' ? byId('source-dialog') : byId('index-dialog');
+    if (!dialog.open) dialog.showModal();
+    const item = sourceId && dialog.querySelector('[data-record-id="'+CSS.escape(sourceId)+'"]');
+    if (item) {
+      item.tabIndex = -1;
+      item.focus({preventScroll:true});
+      item.scrollIntoView({block:'start'});
+    } else {
+      dialog.scrollTop = 0;
+    }
+  }
+
+  function updateFullscreen() {
+    const immersive = Boolean(document.fullscreenElement) || immersiveFallback;
+    root.classList.toggle('is-immersive', immersive);
+    byId('full-label').textContent = immersive ? '退出全屏' : '全屏';
+    for (const button of commands('full')) button.setAttribute('aria-pressed', String(immersive));
+  }
+
+  async function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => {});
+    } else if (immersiveFallback) {
+      immersiveFallback = false;
+    } else {
+      try { await root.requestFullscreen(); }
+      catch { immersiveFallback = true; }
+    }
+    updateFullscreen();
+  }
+
+  document.addEventListener('click', event => {
+    const control = event.target.closest('button,[data-slide],[data-cmd]');
+    if (!control || control.disabled) return;
+    if (control.hasAttribute('data-slide')) {
+      event.preventDefault();
+      showPage(Number(control.dataset.slide) - 1, true);
+      return;
+    }
+    switch (control.dataset.cmd) {
+      case 'prev': showPage(current - 1); break;
+      case 'next': showPage(current + 1); break;
+      case 'auto': toggleAuto(); break;
+      case 'full': toggleFullscreen(); break;
+      case 'index': case 'sources': showDialog(control.dataset.cmd, control.dataset.sourceId); break;
+      case 'close': openDialog()?.close(); break;
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+        openDialog() || event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
+    switch (event.key) {
+      case 'ArrowLeft': case 'PageUp': event.preventDefault(); showPage(current - 1); break;
+      case 'ArrowRight': case 'PageDown': event.preventDefault(); showPage(current + 1); break;
+      case 'Home': event.preventDefault(); showPage(0); break;
+      case 'End': event.preventDefault(); showPage(slides.length - 1); break;
+      case ' ':
+        if (event.target.closest('button,a,summary,[role="button"]')) return;
+        event.preventDefault();
+        if (!event.repeat) toggleAuto();
+        break;
+      case 'Escape':
+        pause();
+        if (immersiveFallback) { immersiveFallback = false; updateFullscreen(); }
+        break;
+    }
+  });
+
+  // Let wide tables, interactive controls and vertical reading scroll naturally.
+  stage.addEventListener('touchstart', event => {
+    touchStart = null;
+    if (event.touches.length !== 1 || event.target.closest('button,a,summary,input,select,textarea,table')) return;
+    for (let node = event.target; node && node !== stage; node = node.parentElement) {
+      if (node.scrollWidth > node.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(node).overflowX)) return;
+    }
+    const point = event.touches[0];
+    touchStart = {x:point.clientX, y:point.clientY};
+  }, {passive:true});
+  stage.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const {x,y} = touchStart;
+    touchStart = null;
+    if (event.touches.length || event.changedTouches.length !== 1) return;
+    const point = event.changedTouches[0];
+    const dx = point.clientX - x;
+    if (Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(point.clientY-y) * 1.8) {
+      showPage(current + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:true});
+  stage.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
+
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('pagehide', pause);
+  window.addEventListener('hashchange', () => {
+    const index = pageFromHash();
+    if (index !== current || location.hash !== '#' + (current + 1)) showPage(index);
+  });
+  updateFullscreen();
+  showPage(pageFromHash());
+})();
+</script>
+</body>
+</html>

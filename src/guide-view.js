@@ -35,7 +35,8 @@ function homeExecutive(content) {
       '<div class="executive-detail" aria-label="'+attr(match.title)+'"><div class="executive-clause"><h3>政策条款</h3><ul>'+clauses+'</ul></div>'+
       '<div class="executive-practice"><h3>案例证据</h3><ul>'+homeRow(example,example.label,example.summary,example.meta)+'</ul></div></div></details>';
   }).join('');
-  return '<div class="executive-overview"><header class="executive-hero"><h1>'+safe(content.title)+'</h1>'+
+  return '<div class="executive-overview"><header class="executive-hero"><div class="executive-titlebar"><h1>'+safe(content.title)+'</h1>'+
+    '<a class="brief-entry" href="./national-brief.html" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 播放全国政策与案例简报</a></div>'+
     '<p>'+safe(overview.takeaway)+'</p></header>'+
     '<section class="pane executive-matching" aria-label="政策与国内做法对照"><div class="executive-column-head" aria-hidden="true">'+
     '<span>政策要点</span><span>国内做法</span></div>'+matches+'</section>'+

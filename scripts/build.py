@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 
+from build_brief import build as build_brief
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 
@@ -84,3 +86,5 @@ dest = ROOT / 'docs' / 'index.html'
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(html,encoding='utf-8')
 print(f'{len(case_ids)} cases | {len(policy_ids)} documents | {len(anchors)} anchors | {dest.stat().st_size:,} bytes | {dest}')
+
+build_brief()
