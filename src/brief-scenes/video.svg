@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" class="bj-video-scene" role="img" aria-labelledby="bj-video-title bj-video-description" focusable="false">
   <title id="bj-video-title">诊室平板上的出院膳食计划与每周视频随访</title>
-  <desc id="bj-video-description">同一台诊室平板先显示个体化家庭膳食计划，再接通家中餐桌的视频。核查体重记录和饮食日志时，通话缩入右上角。摄影场景和屏幕为流程示意。</desc>
+  <desc id="bj-video-description">同一台诊室平板先显示个体化家庭膳食计划，再接通家中餐桌的视频。核查体重、饮食日志与并发症预警时，通话缩入右上角。摄影场景和屏幕为流程示意。</desc>
   <defs>
     <image id="bj-photo" href="asset:video.webp" width="640" height="275" preserveAspectRatio="xMidYMid slice"/>
     <clipPath id="bj-frame"><rect width="640" height="275" rx="6"/></clipPath>
@@ -18,26 +18,26 @@
       <g class="bj-layer bj-scene-ward">
         <g transform="matrix(1,-.016,-.045,1,307,48)">
           <path d="M-6 0h279v28H-6z" fill="#1e514b"/>
-          <text x="12" y="20" fill="#e1eee6" font-size="13" font-weight="600">临床营养</text>
+          <text x="12" y="20" fill="#e1eee6" font-size="13" font-weight="600">营养师 · 出院前</text>
           <g class="bj-plan-sheet">
             <rect x="13" y="40" width="239" height="117" rx="4" fill="#fffef6" stroke="#c7d6ca"/>
             <path d="M14 43v111" stroke="#5d937f" stroke-width="3"/>
             <text x="28" y="72" fill="#234b44" font-size="24" font-weight="750">家庭膳食计划</text>
             <path d="M29 85h207" stroke="#c7d5c7"/>
-            <text x="29" y="107" fill="#51746b" font-size="13">适用阶段</text>
-            <text x="105" y="107" fill="#274e45" font-size="15" font-weight="650">术后居家</text>
-            <text x="29" y="137" fill="#51746b" font-size="13">制定时间</text>
-            <text x="105" y="137" fill="#274e45" font-size="15" font-weight="650">出院前</text>
+            <text x="29" y="110" fill="#345b50" font-size="17" font-weight="540">每日膳食搭配</text>
+            <text x="29" y="142" fill="#345b50" font-size="17" font-weight="540">食材烹饪指导</text>
           </g>
         </g>
       </g>
       <g class="bj-layer bj-scene-review" opacity="0">
         <g transform="matrix(1,-.014,-.043,1,309,48)">
-          <text x="12" y="30" fill="#52736a" font-size="13" font-weight="600">随访记录</text>
-          <text x="12" y="64" fill="#204a42" font-size="24" font-weight="750">本次核查</text>
-          <path d="M12 78h235m-235 41h235m-235 40h235" stroke="#b8cabd" stroke-width="1.2"/>
-          <g class="bj-check-row bj-scale"><circle cx="25" cy="99" r="10" fill="#d6e9dc"/><path class="bj-check-mark" d="m20 99 3 3 6-7" fill="none" stroke="#24715e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="105" fill="#214f45" font-size="19" font-weight="650">体重记录</text></g>
-          <g class="bj-check-row bj-meal-notes"><circle cx="25" cy="139" r="10" fill="#d6e9dc"/><path class="bj-check-mark" d="m20 139 3 3 6-7" fill="none" stroke="#24715e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="145" fill="#214f45" font-size="19" font-weight="650">饮食日志</text></g>
+          <text x="12" y="43" fill="#204a42" font-size="24" font-weight="730">视频核查</text>
+          <path d="M12 59h235m-235 34h235m-235 35h235m-235 35h235" stroke="#b8cabd" stroke-width="1.1"/>
+          <g fill="#214f45" font-size="19" font-weight="600">
+            <g class="bj-check-row bj-scale" transform="translate(0 76)"><path class="bj-check-mark" d="m17-1 4 5 9-10" fill="none" stroke="#24715e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="45" y="7">体重记录</text></g>
+            <g class="bj-check-row bj-meal-notes" transform="translate(0 111)"><path class="bj-check-mark" d="m17-1 4 5 9-10" fill="none" stroke="#24715e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="45" y="7">饮食日志</text></g>
+            <g class="bj-check-row bj-warning" transform="translate(0 145)"><path class="bj-check-mark" d="m17-1 4 5 9-10" fill="none" stroke="#24715e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="45" y="7">并发症预警</text></g>
+          </g>
         </g>
       </g>
       <!-- The camera feed stays mounted as the same DOM element throughout the check. -->
@@ -50,7 +50,7 @@
             <circle class="bj-online" cx="328" cy="68" r="3" fill="#a9e6b6"/><text x="336" y="72.7" fill="#f7fcf5" font-size="12" font-weight="600">家庭端</text>
           </g>
           <g class="bj-call-status">
-            <text x="310" y="200" fill="#f7faf3" font-size="17" font-weight="650">视频已接通</text>
+            <text x="310" y="200" fill="#f7faf3" font-size="17" font-weight="650">每周微信视频</text>
             <g fill="none" stroke="#c6ead1" stroke-width="2.5" stroke-linecap="round">
               <path class="bj-wave-a" d="M510 190v5m5-9v13"/><path class="bj-wave-b" d="M521 188v9m5-15v21m5-17v13"/><path class="bj-wave-c" d="M537 188v9m5-7v5"/>
             </g>

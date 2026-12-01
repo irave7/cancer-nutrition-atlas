@@ -58,5 +58,35 @@
     "scope": "国务院办公厅国家规划，实施期至 2030 年，提出慢性病营养管理模式。",
     "url": "https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html",
     "anchorUrl": "https://app.www.gov.cn/govdata/gov/201707/13/408128/article.html#:~:text=%E6%8E%A8%E5%8A%A8%E8%90%A5%E5%85%BB%E7%9B%B8%E5%85%B3%E6%85%A2%E6%80%A7%E7%97%85%E7%9A%84%E8%90%A5%E5%85%BB%E9%98%B2%E6%B2%BB%E3%80%82"
+  },
+  {
+    "id": "oncology-pgsga",
+    "title": "肿瘤患者主观整体营养评估",
+    "shortTitle": "肿瘤患者主观整体营养评估",
+    "issuer": "国家卫生计生委",
+    "date": "2017-08-01",
+    "number": "WS/T 555—2017",
+    "kind": "推荐性卫生行业标准",
+    "locator": "第 3.1、3.2 节（PDF 第 3 页）与第 4.1 节（PDF 第 4 页）",
+    "statement": "规定适用人群的门诊、住院和居家评估节点。PG-SGA 包含患者自评与医务人员评估两部分。",
+    "scope": "用于符合第 3.1 节条件的成年恶性肿瘤患者。2018 年 2 月 1 日实施。",
+    "url": "https://www.nhc.gov.cn/fzs/c100048/201708/dba3d72de5ad4073b13456c1590b4ca6/files/1733125412122_68340.pdf",
+    "anchorUrl": "https://www.nhc.gov.cn/fzs/c100048/201708/dba3d72de5ad4073b13456c1590b4ca6/files/1733125412122_68340.pdf#page=3",
+    "registryUrl": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F25107BB19E05397BE0A0AB44A"
+  },
+  {
+    "id": "oncology-diet",
+    "title": "恶性肿瘤患者膳食指导",
+    "shortTitle": "恶性肿瘤患者膳食指导",
+    "issuer": "国家卫生计生委",
+    "date": "2017-08-01",
+    "number": "WS/T 559—2017",
+    "kind": "推荐性卫生行业标准",
+    "locator": "第 1 节适用范围及第 3.2、3.8 条（PDF 第 3 页）",
+    "statement": "指导治疗期与康复期的成人患者关注体重与膳食摄入。膳食指导后仍摄入不足时，标准提出由临床进一步考虑营养支持。",
+    "scope": "成人恶性肿瘤患者，涵盖抗肿瘤治疗和康复阶段。2018 年 2 月 1 日实施。",
+    "url": "https://www.nhc.gov.cn/wjw/yingyang/201708/37c6ef1c23ad4bf8af7afac3379f46f9/files/1739783548416_21861.pdf",
+    "anchorUrl": "https://www.nhc.gov.cn/wjw/yingyang/201708/37c6ef1c23ad4bf8af7afac3379f46f9/files/1739783548416_21861.pdf#page=3",
+    "registryUrl": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F2510BBB19E05397BE0A0AB44A"
   }
 ]

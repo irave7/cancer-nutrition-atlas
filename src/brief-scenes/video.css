@@ -19,8 +19,10 @@
   @keyframes bj-speak { from {transform:scaleY(.36)} to {transform:scaleY(1)} }
   .slide.is-current .path-demo[data-current="2"] .bj-check-row { animation:bj-record-row .45s .11s cubic-bezier(.2,.7,.26,1) both }
   .slide.is-current .path-demo[data-current="2"] .bj-meal-notes { animation-delay:.24s }
-  @keyframes bj-record-row { from {transform:translateY(7px);opacity:0} to {transform:translateY(0);opacity:1} }
-  .slide.is-current .path-demo[data-current="2"] .bj-check-mark { stroke-dasharray:14; animation:bj-confirm .34s .32s ease both }
-  .slide.is-current .path-demo[data-current="2"] .bj-meal-notes .bj-check-mark { animation-delay:.53s }
-  @keyframes bj-confirm { from {stroke-dashoffset:14} to {stroke-dashoffset:0} }
+  .slide.is-current .path-demo[data-current="2"] .bj-warning { animation-delay:.37s }
+  @keyframes bj-record-row { from {opacity:0} to {opacity:1} }
+  .slide.is-current .path-demo[data-current="2"] .bj-check-mark { stroke-dasharray:22; animation:bj-confirm .34s .32s ease both }
+  .slide.is-current .path-demo[data-current="2"] .bj-meal-notes .bj-check-mark { animation-delay:.49s }
+  .slide.is-current .path-demo[data-current="2"] .bj-warning .bj-check-mark { animation-delay:.61s }
+  @keyframes bj-confirm { from {stroke-dashoffset:22} to {stroke-dashoffset:0} }
 }

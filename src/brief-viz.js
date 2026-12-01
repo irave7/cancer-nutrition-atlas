@@ -17,6 +17,7 @@
   let weekStops = [];
   let weekStep = -1;
   let viewedYear = 'both';
+  const wardCues = [7.7, 9, 12];
 
   function filterCases(value) {
     for (const button of matrix.querySelectorAll('[data-stage-filter]')) {
@@ -50,18 +51,39 @@
     if (!input) return;
     const nextYear = input.value;
     document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
-    if (!motion.matches && nextYear !== 'both') {
-      for (const group of chart.querySelectorAll('.rate-group')) {
-        const bar = group.querySelector('[data-year="' + nextYear + '"] .rate-track i');
-        const previous = group.querySelector('[data-year="' + viewedYear + '"] .rate-track i');
-        const start = previous?.style.getPropertyValue('--value') || '0%';
-        const end = bar.style.getPropertyValue('--value');
-        bar.getAnimations().forEach(animation => animation.cancel());
-        bar.animate([{width:start}, {width:end}], {duration:580, easing:'cubic-bezier(.22,.68,.28,1)'});
-      }
-    }
+    animateYears(viewedYear, nextYear);
     viewedYear = nextYear;
   });
+
+  function animateYears(from, to) {
+    if (motion.matches) return;
+    // Compare measured endpoints instead of sweeping each recorded value up from zero.
+    for (const group of chart.querySelectorAll('.rate-group')) {
+      const targetYear = to === 'both' ? '2024' : to;
+      const startYear = from === 'both' ? (targetYear === '2024' ? '2021' : '2024') : from;
+      const startBar = group.querySelector('[data-year="' + startYear + '"] .rate-track i');
+      const endBar = group.querySelector('[data-year="' + targetYear + '"] .rate-track i');
+      const live = getComputedStyle(startBar).transform;
+      const start = live === 'none' ? parseFloat(startBar.style.getPropertyValue('--value')) / 100 : new DOMMatrix(live).a;
+      const end = parseFloat(endBar.style.getPropertyValue('--value')) / 100;
+      for (const bar of group.querySelectorAll('.rate-track i')) bar.getAnimations().forEach(animation => animation.cancel());
+      if (Math.abs(start - end) > .0001)
+        endBar.animate([{transform:'scaleX(' + start + ')'}, {transform:'scaleX(' + end + ')'}],
+          {duration:480, easing:'cubic-bezier(.23,1,.32,1)'});
+    }
+  }
+
+  function selectWard(index) {
+    if (!week || index === weekStep) return;
+    weekStep = index;
+    for (const [i, stop] of weekStops.entries()) {
+      stop.classList.toggle('week-active', i === index);
+      stop.querySelector('[data-ward-step]')?.setAttribute('aria-pressed', String(i === index));
+    }
+    const detail = arrivedSlide.querySelector('.week-detail');
+    const text = weekStops[index].querySelector('[data-ward-step]')?.dataset.detail;
+    if (detail && text) detail.textContent = text;
+  }
 
   function select(index) {
     diagram.dataset.current = String(index);
@@ -96,11 +118,7 @@
   function syncAudio() {
     if (!audio || audio.paused || manual || document.hidden) return;
     if (week) {
-      const index = [7.7, 9, 12].filter(cue => audio.currentTime >= cue).length - 1;
-      if (index !== weekStep) {
-        weekStep = index;
-        weekStops.forEach((stop, i) => stop.classList.toggle('week-active', i === index));
-      }
+      selectWard(Math.max(0, wardCues.filter(cue => audio.currentTime >= cue).length - 1));
     }
     if (!diagram) return;
     let next = 0;
@@ -122,11 +140,14 @@
     stopSequence();
     arrivedSlide = current;
     showFullComparison();
+    if (current?.contains(chart)) animateYears('2021', 'both');
     manual = false;
     week = current?.querySelector('.week-rail') || null;
     weekStep = -1;
     weekStops = week ? Array.from(week.children) : [];
-    weekStops.forEach(stop => stop.classList.remove('week-active'));
+    const weekDetail = current?.querySelector('.week-detail');
+    if (weekDetail) weekDetail.setAttribute('aria-live', 'off');
+    if (week) selectWard(0);
     diagram = current?.querySelector('.path-demo') || null;
     if (!diagram) return;
     steps = Array.from(diagram.querySelectorAll('[data-path-step]'));
@@ -140,14 +161,28 @@
 
   function resumeAudio() {
     showFullComparison();
-    if (!diagram) return;
     manual = false;
+    if (week) {
+      arrivedSlide.querySelector('.week-detail')?.setAttribute('aria-live', 'off');
+      syncAudio();
+    }
+    if (!diagram) return;
     stopSequence();
     diagram.querySelector('.path-detail').setAttribute('aria-live', 'off');
     syncAudio();
   }
 
   stage.addEventListener('click', event => {
+    const wardStep = event.target.closest('[data-ward-step]');
+    if (week && wardStep && week.contains(wardStep)) {
+      const index = Number(wardStep.dataset.wardStep);
+      manual = true;
+      document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+      arrivedSlide.querySelector('.week-detail')?.setAttribute('aria-live', 'polite');
+      selectWard(index);
+      if (audio.readyState && document.documentElement.classList.contains('voice-enabled')) audio.currentTime = wardCues[index];
+      return;
+    }
     const button = event.target.closest('[data-path-step],[data-path-play]');
     if (!diagram || !button || !diagram.contains(button)) return;
     inspect();

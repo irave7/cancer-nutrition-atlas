@@ -20,6 +20,7 @@
     let current = 0;
     let manual = false;
     let frame = 0;
+    let lastLayout = '';
 
     function element(name, attrs) {
       const node = document.createElementNS(svgNS, name);
@@ -27,7 +28,7 @@
       return node;
     }
 
-    function draw() {
+    function draw(replay = false) {
       frame = 0;
       if (slide.hidden) return;
       const bounds = graph.getBoundingClientRect();
@@ -37,17 +38,23 @@
       const mobile = compact.matches;
       const x1 = (mobile ? tab.left + tab.width / 2 : tab.right) - bounds.left;
       const y1 = (mobile ? tab.bottom : tab.top + tab.height / 2) - bounds.top;
-      const strokes = [];
-      for (const card of panels[current].querySelectorAll('.bridge-practice')) {
+      const destinations = Array.from(panels[current].querySelectorAll('.bridge-practice'), card => {
         const rect = card.getBoundingClientRect();
-        const x2 = rect.left - bounds.left;
-        const y2 = rect.top + rect.height / 2 - bounds.top;
-        // Compact screens use a left-side vertical trunk so both home examples
-        // remain connected even when they are stacked rather than side by side.
-        const mid = (x1+x2)/2;
+        return {x:rect.left - bounds.left, y:rect.top + rect.height / 2 - bounds.top};
+      });
+      const layout = JSON.stringify([mobile, current, bounds.width, bounds.height, x1, y1, destinations]);
+      if (!replay && layout === lastLayout) return;
+      lastLayout = layout;
+      const strokes = [];
+      for (const {x:x2, y:y2} of destinations) {
+        // On desktop two examples share one stem before branching. The mobile
+        // trunk stays in the gutter and meets the centre of each evidence card.
+        const gap = x2 - x1;
+        const fork = x1 + gap * .28;
+        const mid = (fork + x2) / 2;
         const d = mobile
-          ? 'M '+x1+' '+y1+' v 11 H 9 V '+y2+' H '+x2
-          : 'M '+x1+' '+y1+' C '+mid+' '+y1+' '+mid+' '+y2+' '+x2+' '+y2;
+          ? 'M '+x1+' '+y1+' v 6 q 0 5 -5 5 H 14 q -5 0 -5 5 V '+(y2-5)+' q 0 5 5 5 H '+x2
+          : 'M '+x1+' '+y1+' H '+fork+' C '+mid+' '+y1+' '+mid+' '+y2+' '+x2+' '+y2;
         const signal = element('circle', {class:'bridge-trace', cx:0, cy:0, r:4.6});
         signal.style.offsetPath = 'path("' + d + '")';
         strokes.push(element('path', {class:'bridge-wire-base', d}),
@@ -57,11 +64,11 @@
       svg.replaceChildren(...strokes);
     }
     function queueDraw() {
-      if (!frame && !slide.hidden) frame = requestAnimationFrame(draw);
+      if (!frame && !slide.hidden) frame = requestAnimationFrame(() => draw());
     }
     function animateConnection() {
       graph.classList.remove('bridge-playing');
-      draw();
+      draw(true);
       if (reduced.matches || slide.hidden) return;
       // A repeated click on the same policy can replay the visual comparison.
       void graph.offsetWidth;

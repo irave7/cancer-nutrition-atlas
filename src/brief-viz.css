@@ -42,7 +42,7 @@
 .rate-row time { color: var(--muted) }
 .rate-row b { white-space: nowrap; text-align: right; font-size: 1.2em; color: var(--deep); font-weight: 700 }
 .rate-track { height: .64em; border-radius: 2px; background: #d6e4de; overflow: hidden }
-.rate-track i { display: block; width: var(--value); height: 100%; background: #6ea89b; transform-origin: left }
+.rate-track i { display: block; width: 100%; height: 100%; background: #6ea89b; transform: scaleX(var(--value)); transform-origin: left }
 .rate-row[data-year="2024"] .rate-track i { background: #087c70 }
 .rate-row small { display: none; grid-column: 2 / -1; color: var(--muted); font-size: .93em; padding-top: .35em }
 .rate-chart:has([value="2021"]:checked) [data-year="2024"],.rate-chart:has([value="2024"]:checked) [data-year="2021"] { display: none }
@@ -127,7 +127,7 @@
 .path-demo:is([data-current="1"],[data-current="2"]) .transfer-packet span:last-child { right: 4% }
 .path-demo[data-current="2"] .transfer-destination { border-color: #419781; color: #185b4e; background: #d1e9dc }
 @media(prefers-reduced-motion:no-preference) {
-  .slide.is-current :is(.rate-track,.cohort-bar) i { animation: clinical-reveal .7s cubic-bezier(.2,.65,.33,1) both }
+  .slide.is-current .cohort-bar i { animation: clinical-reveal .7s cubic-bezier(.2,.65,.33,1) both }
   .slide.is-current .week-rail li { animation: week-reveal .65s ease-out both }
   .slide.is-current .week-rail li:nth-child(2) { animation-delay: .2s }
   .slide.is-current .week-rail li:nth-child(3) { animation-delay: .4s }
@@ -256,4 +256,38 @@
 @media(prefers-reduced-motion:no-preference) {
   .evidence-matrix[data-filtered] .matrix-proof { animation: evidence-open .3s ease-out both }
   @keyframes evidence-open { from { opacity: .2; transform: translateY(5px) } to { opacity: 1; transform: none } }
+}
+
+.rate-group figcaption {display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.05em .7em}
+.slide-therapy .policy-panel h3,.slide-screening .policy-panel h3 {text-wrap:balance}
+.rate-gain {color:#39695b;font-size:.70em;letter-spacing:0;font-weight:580;white-space:nowrap}
+.rate-chart:has(input:not([value="both"]):checked) .rate-gain {display:none}
+
+/* The solid connection is the weekly handoff. Escalation remains conditional. */
+.week-panel .week-rail:has([data-ward-step]) {margin:clamp(18px,3.4vh,40px) 0 .45em}
+.week-panel .week-rail:has([data-ward-step])::after {display:none}
+.week-panel .week-rail:has([data-ward-step]) li {display:block;padding:.55em .08em 0;background:none}
+.week-panel [data-ward-step] {
+  width:100%;min-height:48px;padding:.43em .16em .54em;border:0;border-radius:5px;color:inherit;
+  display:grid;align-content:start;justify-items:center;gap:.24em;background:transparent;line-height:1.2;
+}
+.week-panel [data-ward-step][aria-pressed="true"] {background:#dcece3}
+.week-panel [data-ward-step]:focus-visible {outline:2px solid var(--deep);outline-offset:2px}
+@media(hover:hover) {
+  .week-panel [data-ward-step]:hover {background:#e6f0e9}
+}
+.week-panel .week-rail:has([data-ward-step]) .week-active::before {
+  background:#126a5c;border-color:#126a5c;box-shadow:0 0 0 3px #d9e9de;
+}
+.week-panel .week-detail {
+  color:#365950;font-weight:500;font-size:clamp(15px,1.35vw,24px);line-height:1.5;
+  margin:0 0 clamp(10px,1.6vh,20px);min-height:1.5em;
+}
+@media(max-width:760px) {
+  .week-panel .week-detail {font-size:15px;min-height:3em}
+  .week-panel [data-ward-step] b {text-wrap:balance;font-size:clamp(15px,4.1vw,22px)}
+  .week-panel [data-ward-step] :is(time,span) {font-size:clamp(13px,3.7vw,18px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .week-panel [data-ward-step] {transition:background-color 160ms ease-out}
 }

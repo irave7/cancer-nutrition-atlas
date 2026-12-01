@@ -1,50 +1,25 @@
-.handoff-illustration {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 100%;
+.handoff-illustration {display:block;width:100%;height:auto;max-height:100%}
+.handoff-illustration :is(.lanxi-clip,.lanxi-tray,.lanxi-packet,.lanxi-route) {opacity:0}
+.handoff-illustration .lanxi-lens {transform-origin:355px 87px;transform:scale(1.03)}
+.handoff-illustration .lanxi-packet {transform:translate(328px,170px)}
+.handoff-illustration :is(.lanxi-route,.lanxi-leader) {stroke-dasharray:1;stroke-dashoffset:0}
+.path-demo:is([data-current="1"],[data-current="2"]) .lanxi-sheet {opacity:0}
+.path-demo:is([data-current="1"],[data-current="2"]) .lanxi-packet,
+.path-demo[data-current="1"] .lanxi-clip,
+.path-demo[data-current="2"] .lanxi-tray {opacity:1}
+.path-demo[data-current="2"] .lanxi-lens {transform:scale(1.07)}
+.path-demo[data-current="2"] .lanxi-packet {transform:translate(272px,61px) scale(.88)}
+@media (prefers-reduced-motion:no-preference) {
+  .handoff-illustration .lanxi-shot {transition:opacity 170ms ease-out}
+  .handoff-illustration .lanxi-lens {transition:transform 570ms cubic-bezier(.23,1,.32,1)}
+  .handoff-illustration .lanxi-packet {transition:transform 780ms cubic-bezier(.45,.02,.22,1),opacity 180ms ease-out}
+  .slide.is-current .path-demo[data-current="0"] .lanxi-leader {animation:lanxi-draw 420ms ease-out both}
+  .slide.is-current .path-demo[data-current="1"] .lanxi-rx {animation:lanxi-pair 360ms ease-out both}
+  .slide.is-current .path-demo[data-current="2"] .lanxi-route {animation:lanxi-route 980ms ease-out both}
+  @keyframes lanxi-draw {from {stroke-dashoffset:1}}
+  @keyframes lanxi-pair {from {transform:translateX(15px);opacity:0}}
+  @keyframes lanxi-route {0% {stroke-dashoffset:1;opacity:0} 18% {opacity:1} 75% {stroke-dashoffset:0;opacity:1} 100% {opacity:0}}
 }
-
-.handoff-illustration .lanxi-shot,
-.handoff-illustration .lanxi-transit { opacity: 0; }
-.handoff-illustration .lanxi-lens {
-  transform-origin: 349px 77px;
-  transform: scale(1.06);
-}
-.handoff-illustration .lanxi-sheet { opacity: 1; }
-.path-demo[data-current="1"] .handoff-illustration .lanxi-sheet,
-.path-demo[data-current="2"] .handoff-illustration .lanxi-sheet { opacity: 0; }
-.path-demo[data-current="1"] .handoff-illustration .lanxi-clip,
-.path-demo[data-current="2"] .handoff-illustration .lanxi-tray { opacity: 1; }
-.path-demo[data-current="1"] .handoff-illustration .lanxi-lens { transform: scale(1.11); }
-.path-demo[data-current="2"] .handoff-illustration .lanxi-lens { transform: translateY(15px) scale(1.24); }
-.handoff-illustration .lanxi-parcel {
-  offset-path: path("M378 130C326 124 293 107 290 88S315 60 352 48");
-  offset-distance: 100%;
-}
-.handoff-illustration .lanxi-leader,
-.handoff-illustration .lanxi-trail { stroke-dasharray: 1; stroke-dashoffset: 0; }
-
-/* A still and a reduced-motion view both show the full selected step immediately. */
-@media (prefers-reduced-motion: no-preference) {
-  .handoff-illustration .lanxi-shot { transition: opacity 170ms ease-out; }
-  .handoff-illustration .lanxi-lens { transition: transform 630ms cubic-bezier(.25, 0, .2, 1); }
-  .path-demo[data-current="0"] .handoff-illustration .lanxi-sheet .lanxi-leader,
-  .path-demo[data-current="1"] .handoff-illustration .lanxi-clip .lanxi-leader,
-  .path-demo[data-current="2"] .handoff-illustration .lanxi-tray .lanxi-leader {
-    animation: lanxi-trace 500ms cubic-bezier(0, 0, .3, 1) both;
-  }
-  .path-demo[data-current="1"] .handoff-illustration .lanxi-join-left { animation: lanxi-file-in 380ms ease-out both; }
-  .path-demo[data-current="1"] .handoff-illustration .lanxi-join-right { animation: lanxi-rx-in 420ms ease-out both; }
-  .path-demo[data-current="1"] .handoff-illustration .lanxi-plus { animation: lanxi-merge 200ms 180ms ease-out both; }
-  .path-demo[data-current="2"] .handoff-illustration .lanxi-transit { animation: lanxi-transfer 1000ms both; }
-  .path-demo[data-current="2"] .handoff-illustration .lanxi-parcel { animation: lanxi-arrive 740ms cubic-bezier(.3, 0, .7, 1) both; }
-  .path-demo[data-current="2"] .handoff-illustration .lanxi-trail { animation: lanxi-trace 740ms cubic-bezier(.3, 0, .7, 1) both; }
-  .path-demo[data-current="2"] .handoff-illustration .lanxi-tray .lanxi-leader { animation-delay: 400ms; }
-  @keyframes lanxi-trace { from { stroke-dashoffset: 1; } }
-  @keyframes lanxi-file-in { from { opacity: 0; transform: translateX(-9px); } }
-  @keyframes lanxi-rx-in { from { opacity: 0; transform: translateX(15px); } }
-  @keyframes lanxi-merge { from { opacity: 0; } }
-  @keyframes lanxi-transfer { 0%, 100% { opacity: 0; } 12%, 71% { opacity: 1; } }
-  @keyframes lanxi-arrive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media(max-width:760px) and (orientation:portrait) {
+  .diagram-focused .path-demo[data-current="1"] .lanxi-packet {transform:translate(253px,172px)}
 }

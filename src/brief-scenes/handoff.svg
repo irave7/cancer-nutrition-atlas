@@ -1,55 +1,49 @@
 <svg class="clinical-scene handoff-illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" role="img" aria-labelledby="lanxi-art-title lanxi-art-desc">
-  <title id="lanxi-art-title">一份营养档案怎样交给社区</title>
-  <desc id="lanxi-art-desc">镜头依次指向档案纸页、文件夹的金属夹扣与接收托盘，演示平台留存资料、病房转交患者资料与营养处方、社区端接收。照片为情境示意。</desc>
+  <title id="lanxi-art-title">营养资料如何从病房交给社区</title>
+  <desc id="lanxi-art-desc">平台建立营养档案。病房护士指导患者和家属，向社区卫生服务中心转交患者资料与营养处方。两个文件标签一起移到接收端。静物摄影和标签为流程示意。</desc>
   <defs>
-    <clipPath id="lanxi-frame"><rect width="640" height="275" rx="10"/></clipPath>
+    <clipPath id="lanxi-frame"><rect width="640" height="275" rx="9"/></clipPath>
     <linearGradient id="lanxi-light">
-      <stop stop-color="#f2f2e8" stop-opacity=".97"/>
-      <stop offset=".29" stop-color="#f2f2e8" stop-opacity=".89"/>
-      <stop offset=".59" stop-color="#f2f2e8" stop-opacity="0"/>
+      <stop stop-color="#f6f6eb" stop-opacity=".96"/>
+      <stop offset=".29" stop-color="#f6f6eb" stop-opacity=".88"/>
+      <stop offset=".55" stop-color="#f6f6eb" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#lanxi-frame)">
     <g class="lanxi-lens">
       <image href="asset:handoff.webp" width="640" height="275" preserveAspectRatio="xMidYMid slice"/>
-      <g class="lanxi-transit" fill="none" stroke-linecap="round">
-        <path class="lanxi-trail" pathLength="1" d="M378 130C326 124 293 107 290 88S315 60 352 48" stroke="#f7faec" stroke-width="2"/>
-        <circle class="lanxi-parcel" r="4" fill="#f7faec" stroke="#194d48" stroke-width="1.6"/>
-      </g>
     </g>
     <rect width="640" height="275" fill="url(#lanxi-light)"/>
-
-    <!-- Each pointer lands on a real surface in the photograph. -->
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#143f3c">
+      <text x="27" y="69" font-size="14" font-weight="550" fill="#49655b">交接流程示意</text>
       <g class="lanxi-shot lanxi-sheet">
-        <path class="lanxi-leader" pathLength="1" d="M30 174H230L369 155" stroke="#537369" stroke-width="1.4"/>
-        <circle cx="369" cy="155" r="5" fill="#f6f7ec" stroke="#345c55" stroke-width="1.8"/>
+        <text x="26" y="126" font-size="35" font-weight="670">建立档案</text>
+        <text x="27" y="163" font-size="20">医共体信息平台</text>
       </g>
       <g class="lanxi-shot lanxi-clip">
-        <path class="lanxi-leader" pathLength="1" d="M30 174H229L349 128" stroke="#537369" stroke-width="1.4"/>
-        <circle cx="349" cy="128" r="5" fill="#f6f7ec" stroke="#345c55" stroke-width="1.8"/>
+        <text x="26" y="126" font-size="35" font-weight="670">病房转交</text>
+        <text x="27" y="163" font-size="20">护士指导患者与家属</text>
       </g>
       <g class="lanxi-shot lanxi-tray">
-        <path class="lanxi-leader" pathLength="1" d="M30 174H160L290 84L350 56" stroke="#537369" stroke-width="1.4"/>
-        <circle cx="350" cy="56" r="5" fill="#f6f7ec" stroke="#345c55" stroke-width="1.8"/>
+        <text x="26" y="126" font-size="35" font-weight="670">社区接收</text>
+        <text x="27" y="163" font-size="20">社区卫生服务中心</text>
       </g>
     </g>
-
-    <g fill="#123f3e" font-family="PingFang SC,Microsoft YaHei,sans-serif">
-      <g class="lanxi-shot lanxi-sheet">
-        <text x="29" y="113" font-size="15" font-weight="600">医共体平台</text>
-        <text x="27" y="157" font-size="36" font-weight="700">营养档案</text>
+    <!-- The same pair of document labels travels from the file to the receiving tray. -->
+    <path class="lanxi-route" pathLength="1" d="M397 153Q352 134 345 74" fill="none" stroke="#eaf5e8" stroke-width="2.2" stroke-linecap="round"/>
+    <g class="lanxi-packet">
+      <g class="lanxi-file">
+        <rect x="-7" y="-22" width="102" height="35" rx="4" fill="#f5faf3" stroke="#737f6b"/>
+        <text x="44" y="2" text-anchor="middle" font-size="20" font-weight="600" fill="#214d43">患者资料</text>
       </g>
-      <g class="lanxi-shot lanxi-clip">
-        <text x="29" y="110" font-size="15" font-weight="600">病房转交</text>
-        <g class="lanxi-join-left"><text x="28" y="157" font-size="30" font-weight="700">资料</text></g>
-        <path class="lanxi-plus" d="M99 145h14m-7-7v14" fill="none" stroke="#3d7367" stroke-width="2.2"/>
-        <g class="lanxi-join-right"><text x="123" y="157" font-size="30" font-weight="700">处方</text></g>
+      <g class="lanxi-rx">
+        <rect x="99" y="-22" width="102" height="35" rx="4" fill="#224d45" stroke="#afc2b4"/>
+        <text x="150" y="2" text-anchor="middle" font-size="20" font-weight="600" fill="#f6faf2">营养处方</text>
       </g>
-      <g class="lanxi-shot lanxi-tray">
-        <text x="29" y="113" font-size="15" font-weight="600">资料与营养处方</text>
-        <text x="27" y="157" font-size="36" font-weight="700">社区接收</text>
-      </g>
+    </g>
+    <g class="lanxi-shot lanxi-sheet">
+      <path class="lanxi-leader" pathLength="1" d="M29 181h141l121-33" fill="none" stroke="#567467" stroke-width="1.5"/>
+      <circle cx="291" cy="148" r="4.5" fill="#ecf3e8" stroke="#3b6054" stroke-width="1.7"/>
     </g>
   </g>
 </svg>

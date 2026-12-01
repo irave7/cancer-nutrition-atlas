@@ -1,5 +1,39 @@
 #source-dialog {scroll-padding-block-start:clamp(76px,9vh,96px)}
 
+/* The policy and its hospital share one visual column, even when speech is off. */
+.overview-stage .open-stage::after {content:"";position:absolute;inset:0;cursor:pointer}
+.overview-stage .publisher {position:relative;z-index:1}
+.overview-stage[data-voice-cue] .stage-time {text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:2px}
+.overview-case {position:relative}
+.overview-case::before {
+  content:"";position:absolute;pointer-events:none;background:#a9c8bc;
+  left:clamp(20px,3.2vw,57px);bottom:100%;width:2px;height:clamp(16px,3.1vh,35px);
+  transform-origin:top;
+}
+.overview-case[data-voice-cue]::before,.overview-case:focus-within::before {background:var(--accent);width:3px}
+.overview-case[data-voice-cue] .overview-figure {color:#087365}
+.evidence-row[data-voice-cue] {position:relative;background:#e3f0e9}
+.evidence-row[data-voice-cue]::before {content:"";position:absolute;left:-6px;top:18%;bottom:18%;width:3px;background:var(--accent)}
+.voice-enabled .play-progress::after {
+  content:"";display:block;height:100%;background:var(--accent);
+  transform-origin:left;transform:scaleX(var(--voice-progress,0));
+}
+@media(min-width:601px) and (max-width:760px) {
+  .overview-case::before {left:12px}
+}
+@media(max-width:600px) {
+  .overview-case::before {left:auto;right:calc(100% + 4px);top:clamp(44px,12.5vw,55px);bottom:auto;width:7px;height:2px;transform-origin:left}
+  .overview-case[data-voice-cue]::before,.overview-case:focus-within::before {width:7px;height:3px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .overview-case[data-voice-cue]::before {animation:policy-link-down 300ms ease-out}
+  @keyframes policy-link-down {from{transform:scaleY(0)}}
+}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference) {
+  .overview-case[data-voice-cue]::before {animation-name:policy-link-across}
+  @keyframes policy-link-across {from{transform:scaleX(0)}}
+}
+
 .opportunity-choices {margin:0;padding:0;min-inline-size:0;border:0}
 .opportunity-choices>input,.visually-hidden {
   position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
@@ -15,7 +49,7 @@
   display:none;grid-template-columns:1.05fr 1fr;align-items:stretch;
   margin-top:clamp(12px,2.4vh,27px);border-top:1px solid var(--line);
 }
-#opp-entry:checked~#opp-panel-entry,#opp-therapy:checked~#opp-panel-therapy,#opp-handoff:checked~#opp-panel-handoff {display:grid}
+#opp-entry:checked~#opp-panel-entry,#opp-therapy:checked~#opp-panel-therapy,#opp-handoff:checked~#opp-panel-handoff,#opp-home:checked~#opp-panel-home {display:grid}
 .opportunity-panel>figure,.opportunity-copy {min-width:0;padding:clamp(16px,2.4vw,44px) 0}
 .opportunity-panel>figure {padding-right:clamp(18px,3vw,66px)}
 .opportunity-panel figcaption {font-size:clamp(14px,1.1vw,21px);color:var(--muted)}
@@ -36,13 +70,16 @@
 .opportunity-metric>span {font-size:.9em;color:var(--muted)}
 .opportunity-source {margin-top:.75em;color:var(--deep);font-weight:620;font-size:clamp(14px,1.08vw,21px);padding:.2em 0;text-decoration:underline;text-underline-offset:.24em}
 .opportunity-sequence ol {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:clamp(25px,5vh,64px) 0;
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:clamp(25px,5vh,64px) 0;
   font-size:clamp(16px,1.6vw,29px);font-weight:630;color:var(--deep)
 }
-.opportunity-sequence li {position:relative;min-width:0;padding-top:.7em;border-top:2px solid var(--line)}
-.opportunity-sequence li::before {content:"";width:10px;height:10px;position:absolute;top:-6px;left:0;border-radius:50%;background:var(--accent)}
+.opportunity-sequence ol::before,.opportunity-sequence ol::after {content:"";position:absolute;top:0;left:5px;width:66.6667%;height:2px;background:var(--line);transform-origin:left}
+.opportunity-sequence ol::after {background:#55958a}
+.opportunity-sequence li {position:relative;z-index:1;min-width:0;padding-top:.7em}
+.opportunity-sequence li::before {content:"";width:10px;height:10px;position:absolute;top:-4px;left:0;border-radius:50%;background:var(--accent)}
 @media(prefers-reduced-motion:no-preference) {
   .slide.is-current .opportunity-bar i {transform-origin:left;animation:opportunity-grow .78s ease-out both}
+  .slide.is-current .opportunity-sequence ol::after {animation:opportunity-grow .55s ease-out both}
   @keyframes opportunity-grow {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 @media(max-width:700px) {

@@ -23,11 +23,48 @@
   let playRequest = 0;
   const dialogs = [byId('index-dialog'), byId('source-dialog')];
   const openDialog = () => dialogs.find(dialog => dialog?.open);
+  let dialogOpener = null;
+  let readingReturn = null;
+  const readingBack = document.createElement('button');
+  readingBack.type = 'button';
+  readingBack.className = 'reading-back';
+  readingBack.dataset.cmd = 'reading-back';
+  readingBack.setAttribute('aria-controls','source-body');
+  readingBack.hidden = true;
+  byId('source-dialog').querySelector('[data-cmd="close"]').before(readingBack);
   let current = -1;
   let playing = false;
   let timer = 0;
   let immersiveFallback = false;
   let touchStart = null;
+
+  // Align the projection with the spoken phase or hospital. A cue changes
+  // emphasis only; it never changes a user's selected filter or focus.
+  const overview = stage.querySelector('.slide-overview');
+  const gallery = stage.querySelector('.slide-gallery');
+  const overviewCases = Array.from(overview.querySelectorAll('.overview-case'));
+  const speechCues = new Map([
+    [overview, {
+      times:[6.48,8.58,10.96],
+      targets:Array.from(overview.querySelectorAll('.overview-stage'), (policy, i) => [policy,overviewCases[i]])
+    }],
+    [gallery, {
+      times:[3.48,6.22,9.98,11.64,13.48],
+      targets:Array.from(gallery.querySelectorAll('.evidence-row'), row => [row])
+    }]
+  ]);
+  let highlighted = null;
+
+  function syncSpokenCue() {
+    const group = speechCues.get(slides[current]);
+    const index = group && voiceEnabled && !audio.paused && !audio.ended && loadedPage === current
+      ? group.times.filter(time => audio.currentTime >= time).length - 1 : -1;
+    const next = group?.targets[index] || null;
+    if (next === highlighted) return;
+    highlighted?.forEach(element => element.removeAttribute('data-voice-cue'));
+    next?.forEach(element => element.setAttribute('data-voice-cue', ''));
+    highlighted = next;
+  }
 
   root.style.setProperty('--duration', durationMs + 'ms');
   progress?.style.setProperty('--duration', durationMs + 'ms');
@@ -71,7 +108,8 @@
     const prompts = {
       blocked: '点击开始有声讲解',
       failed: '讲解未能播放，点击重试',
-      paused: '继续本页讲解'
+      paused: '继续本页讲解',
+      ended: '重听本页讲解'
     };
     voicePrompt.hidden = !voiceEnabled || !prompts[voiceState] || Boolean(openDialog());
     if (!voicePrompt.hidden) voicePromptLabel.textContent = prompts[voiceState];
@@ -86,6 +124,7 @@
     // An older play() rejection must never affect a newly selected slide.
     playRequest++;
     audio.pause();
+    syncSpokenCue();
   }
 
   function playbackFailed(blocked) {
@@ -182,21 +221,28 @@
     pendingNarrationTime = 0;
   });
   audio.addEventListener('timeupdate', updateProgress);
+  for (const type of ['playing','timeupdate','seeked','pause']) audio.addEventListener(type, syncSpokenCue);
   audio.addEventListener('error', () => {
     if (loadedPage === current && voiceEnabled && audio.error) playbackFailed(false);
   });
   audio.addEventListener('ended', () => {
-    if (!audio.ended || loadedPage !== current || !voiceEnabled || !playing || document.hidden || openDialog()) return;
-    if (current < slides.length - 1) showPage(current + 1);
+    if (!audio.ended || loadedPage !== current || !voiceEnabled || document.hidden || openDialog()) return;
+    syncSpokenCue();
+    if (playing && current < slides.length - 1) showPage(current + 1);
     else {
+      voiceState = 'ended';
       playing = false;
       updateTimer();
+      renderVoice();
     }
   });
 
   function showPage(index, focusHeading = false, requestedStep = null) {
     if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
-    if (openDialog()) openDialog().close();
+    if (openDialog()) {
+      dialogOpener = null;
+      openDialog().close();
+    }
     const focusWasOnSlide = slides[current]?.contains(document.activeElement);
     if (slides[current]?.classList.contains('diagram-focused')) setDiagramZoom(false);
     const previousReturn = slides[current]?.querySelector('.case-return');
@@ -254,11 +300,27 @@
     playVoice({restartEnded:true});
   }
 
-  function showDialog(name, sourceId) {
+  function showDialog(name, control) {
     interruptPlayback();
+    if (!openDialog()) dialogOpener = control;
+    const sourceId = control.dataset.sourceId;
+    const dialog = name === 'sources' ? byId('source-dialog') : byId('index-dialog');
     if (name === 'sources') {
       const content = byId('source-body');
-      const sources = slides[current].querySelector('template.sources');
+      const reading = control.hasAttribute('data-reading') && slides[current].querySelector('template.reading');
+      const sources = reading || slides[current].querySelector('template.sources');
+      if (!reading && dialog.open && content.hasAttribute('data-reading-view') && content.contains(control)) {
+        // Moving the live nodes preserves opened details and the original trigger.
+        const nodes = document.createDocumentFragment();
+        readingReturn = {nodes, trigger:control, top:dialog.scrollTop, title:byId('source-title').textContent};
+        nodes.append(...content.childNodes);
+      } else {
+        readingReturn = null;
+      }
+      readingBack.hidden = !readingReturn;
+      readingBack.textContent = slides[current] === gallery ? '返回对照' : '返回解读';
+      content.toggleAttribute('data-reading-view', Boolean(reading));
+      byId('source-title').textContent = reading ? reading.dataset.title : '本页出处';
       content.replaceChildren();
       if (sources) content.appendChild(sources.content.cloneNode(true));
       for (const link of content.querySelectorAll('a[href]')) {
@@ -266,7 +328,6 @@
         link.rel = 'noopener noreferrer';
       }
     }
-    const dialog = name === 'sources' ? byId('source-dialog') : byId('index-dialog');
     if (!dialog.open) dialog.showModal();
     renderVoice();
     const item = sourceId && dialog.querySelector('[data-record-id="'+CSS.escape(sourceId)+'"]');
@@ -276,7 +337,21 @@
       item.scrollIntoView({block:'start'});
     } else {
       dialog.scrollTop = 0;
+      dialog.querySelector('[data-cmd="close"]')?.focus({preventScroll:true});
     }
+  }
+
+  function restoreReading() {
+    if (!readingReturn) return;
+    const {nodes,trigger,top,title} = readingReturn;
+    readingReturn = null;
+    readingBack.hidden = true;
+    byId('source-title').textContent = title;
+    const content = byId('source-body');
+    content.setAttribute('data-reading-view','');
+    content.replaceChildren(nodes);
+    trigger.focus({preventScroll:true});
+    byId('source-dialog').scrollTop = top;
   }
 
   function updateFullscreen() {
@@ -301,7 +376,7 @@
   document.addEventListener('click', event => {
     const control = event.target.closest('button,[data-slide],[data-cmd]');
     if (!control) {
-      retryBlockedVoice();
+      if (!event.target.closest('label,input')) retryBlockedVoice();
       return;
     }
     if (control.disabled) return;
@@ -334,7 +409,8 @@
         playVoice({restartEnded:true});
         break;
       case 'full': retryBlockedVoice(); toggleFullscreen(); break;
-      case 'index': case 'sources': showDialog(control.dataset.cmd, control.dataset.sourceId); break;
+      case 'index': case 'sources': showDialog(control.dataset.cmd, control); break;
+      case 'reading-back': restoreReading(); break;
       case 'close': openDialog()?.close(); break;
     }
   });
@@ -354,10 +430,10 @@
           setDiagramZoom(!slides[current].classList.contains('diagram-focused'), true);
         }
         break;
-      case 'ArrowLeft': case 'PageUp': event.preventDefault(); showPage(current - 1); break;
-      case 'ArrowRight': case 'PageDown': event.preventDefault(); showPage(current + 1); break;
-      case 'Home': event.preventDefault(); showPage(0); break;
-      case 'End': event.preventDefault(); showPage(slides.length - 1); break;
+      case 'ArrowLeft': case 'PageUp': event.preventDefault(); showPage(current - 1, true); break;
+      case 'ArrowRight': case 'PageDown': event.preventDefault(); showPage(current + 1, true); break;
+      case 'Home': event.preventDefault(); if (current !== 0) showPage(0, true); break;
+      case 'End': event.preventDefault(); if (current !== slides.length - 1) showPage(slides.length - 1, true); break;
       case ' ':
         if (event.target.closest('button,a,summary,[role="button"]')) return;
         event.preventDefault();
@@ -402,7 +478,20 @@
     renderVoice();
     if (voiceState !== 'failed') playVoice();
   }
-  for (const dialog of dialogs) dialog.addEventListener('close', resumeVisiblePage);
+  for (const dialog of dialogs) dialog.addEventListener('close', () => {
+    if (dialog.id === 'source-dialog' && !dialog.open) {
+      readingReturn = null;
+      readingBack.hidden = true;
+    }
+    if (!openDialog()) {
+      if (dialogOpener?.isConnected && dialogOpener.getClientRects().length) dialogOpener.focus({preventScroll:true});
+      dialogOpener = null;
+    }
+    resumeVisiblePage();
+  });
+  stage.addEventListener('change', event => {
+    if (event.target.matches('[name="opportunity"]')) document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) interruptPlayback();
     else resumeVisiblePage();

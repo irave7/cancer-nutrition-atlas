@@ -1,16 +1,16 @@
-.home-story .hs-guidance,.home-story .hs-reviewed,.home-story .hs-focus {opacity:0}
-.home-story .hs-check {stroke-dasharray:1;stroke-dashoffset:0}
-.path-demo[data-current="1"] .home-story .hs-submitted,.path-demo[data-current="2"] .home-story .hs-diary {opacity:0}
-.path-demo[data-current="1"] .home-story .hs-reviewed,.path-demo[data-current="1"] .home-story .hs-focus,.path-demo[data-current="2"] .home-story .hs-guidance {opacity:1}
+.home-story :is(.hs-review,.hs-reply) {opacity:0}
+.home-story .hs-previous {opacity:.62}
+.home-story :is(.hs-check,.hs-bracket) {stroke-dasharray:1;stroke-dashoffset:0}
+.path-demo[data-current="1"] .home-story :is(.hs-review,.hs-previous),
+.path-demo[data-current="2"] .home-story .hs-reply {opacity:1}
+.path-demo[data-current="1"] .home-story :is(.hs-compose,.hs-check),
+.path-demo[data-current="2"] .home-story .hs-history {opacity:0}
 @media (prefers-reduced-motion:no-preference) {
-  .home-story .hs-diary,.home-story .hs-guidance {transition:opacity 180ms ease-out}
-  .path-demo[data-current="0"] .home-story .hs-first {animation:hs-check 310ms 70ms ease-out both}
-  .path-demo[data-current="0"] .home-story .hs-second {animation:hs-check 310ms 290ms ease-out both}
-  .path-demo[data-current="0"] .home-story .hs-submitted {animation:hs-appear 180ms 510ms ease-out both}
-  .path-demo[data-current="1"] .home-story .hs-focus {animation:hs-appear 240ms ease-out both}
-  .path-demo[data-current="1"] .home-story .hs-reviewed {animation:hs-appear 240ms 130ms ease-out both}
-  .path-demo[data-current="2"] .home-story .hs-response {animation:hs-reply 350ms cubic-bezier(.23,1,.32,1) both}
-  @keyframes hs-check {from {stroke-dashoffset:1}}
-  @keyframes hs-appear {from {opacity:0}}
-  @keyframes hs-reply {from {opacity:0;transform:translateY(6px)} to {opacity:1;transform:none}}
+  .home-story :is(.hs-history,.hs-reply,.hs-previous,.hs-compose,.hs-review) {transition:opacity 170ms ease-out}
+  .slide.is-current .path-demo[data-current="0"] .home-story .hs-latest {animation:hs-enter 410ms cubic-bezier(.23,1,.32,1) both}
+  .slide.is-current .path-demo[data-current="0"] .home-story .hs-check {animation:hs-trace 250ms 230ms ease-out both}
+  .slide.is-current .path-demo[data-current="1"] .home-story .hs-bracket {animation:hs-trace 390ms 40ms ease-out both}
+  .slide.is-current .path-demo[data-current="2"] .home-story .hs-message {animation:hs-enter 390ms cubic-bezier(.23,1,.32,1) both}
+  @keyframes hs-trace {from {stroke-dashoffset:1}}
+  @keyframes hs-enter {from {transform:translateY(9px);opacity:0} to {transform:none;opacity:1}}
 }

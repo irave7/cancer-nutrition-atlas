@@ -70,12 +70,14 @@
 .bridge-wire-base,.bridge-wire {fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:3}
 .bridge-wire-base {stroke:#b8d1c6}
 .bridge-wire {stroke:var(--bridge-teal)}
-.bridge-port {fill:var(--bridge-teal)}
+.bridge-port {fill:var(--bridge-teal);transform-box:fill-box;transform-origin:center}
+.bridge-practice[data-speaking] {border-color:var(--bridge-teal);box-shadow:inset 4px 0 var(--bridge-teal)}
 @media (prefers-reduced-motion:no-preference) {
   .bridge-graph.bridge-playing .bridge-wire {stroke-dasharray:1;animation:bridge-connect .65s ease-out both}
   .bridge-graph.bridge-playing .bridge-meter i,.bridge-graph.bridge-playing .bridge-pair i::before {animation:bridge-measure .6s .18s ease-out both}
   .bridge-graph.bridge-playing .bridge-sites i {animation:bridge-dots .3s ease-out both; animation-delay:calc(var(--site-index) * 25ms + 170ms)}
-  .bridge-practice[data-speaking] {border-color:var(--bridge-teal);box-shadow:inset 4px 0 var(--bridge-teal)}
+  .bridge-graph.bridge-playing .bridge-port {animation:bridge-arrival .32s .49s ease-out both}
+  @keyframes bridge-arrival {from{transform:scale(.3);opacity:.18}65%{transform:scale(1.2);opacity:1}to{transform:scale(1);opacity:1}}
   @keyframes bridge-connect {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes bridge-measure {from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @keyframes bridge-dots {from{opacity:.16}to{opacity:1}}

@@ -4,6 +4,7 @@ from base64 import b64encode
 from html import escape
 import json
 from pathlib import Path
+from brief_reading import reading_views
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src'
@@ -49,11 +50,13 @@ def source_records(policies, cases, policy_ids, case_ids, note, opinion=False):
                      + link('https://lucide.dev/', 'Lucide 图标库') + '。</p>')
     for key in policy_ids:
         item = policies[key]
+        doc_type = item.get('kind', '')
+        registry = '　' + link(item['registryUrl'], '查询标准状态') if 'registryUrl' in item else ''
         parts.append(
-            f'<article class="source-record" data-record-id="{key}"><small>{escape(item["issuer"])} · {escape(item["date"])}</small>'
+            f'<article class="source-record" data-record-id="{key}"><small>{escape(item["issuer"])} · {escape(item["date"])} {escape(doc_type)}</small>'
             f'<h3>{escape(item["title"])}</h3><p>{escape(item["locator"])}</p><p>{escape(item["statement"])}</p>'
-            f'<small>{escape(item["scope"])}</small><p>{link(item["url"], "打开政策全文")}　'
-            f'{link(item.get("anchorUrl", item["url"]), "定位条款")}</p></article>'
+            f'<small>{escape(item["scope"])}</small><p>{link(item["url"], "打开标准全文" if doc_type else "打开政策全文")}　'
+            f'{link(item.get("anchorUrl", item["url"]), "定位条款")}{registry}</p></article>'
         )
     for key in case_ids:
         item = cases[key]
@@ -129,7 +132,9 @@ def chart(metrics):
                 f'<div class="rate-row" data-year="{year}"><time>{year}</time>'
                 f'<div class="rate-track"><i style="--value:{value:g}%"></i></div><b>{value:g}%</b>'
                 f'<small><span>完成</span> {completed:,} <span>/ 纳入</span> {population:,} 人</small></div>')
-        groups.append(f'<figure class="rate-group"><figcaption>{escape(metric["label"])}</figcaption>'
+        gain = metric['end'] - metric['start']
+        groups.append(f'<figure class="rate-group"><figcaption>{escape(metric["label"])}'
+                      f'<span class="rate-gain">{gain:+.2f} 个百分点</span></figcaption>'
                       + ''.join(rows) + '</figure>')
     controls = ''.join(f'<label><input type="radio" name="chart-period" value="{value}"'
                        + (' checked' if value == 'both' else '') + f'><span>{label}</span></label>'
@@ -207,7 +212,7 @@ def pages(policies, cases):
     overview = (f'<div class="overview-band" aria-label="政策方向与发文单位">{band}</div>'
                 f'<div class="overview-cases" aria-label="医院实践">{examples}</div>')
     add('overview', '全周期总览', '癌症营养，从住院到居家', overview,
-        [SCREEN, CANCER, NUTRITION], [ZHEJIANG,HUNAN,LANXI],
+        list(policies), [ZHEJIANG,HUNAN,LANXI],
         '三项政策分别涉及住院筛查、治疗支持和长期营养管理。对应实践取自邵逸夫医院院级研究、湖南放疗示范病房研究、兰溪县域医共体研究。')
 
     gallery = hospital_matrix(cases)
@@ -229,9 +234,10 @@ def pages(policies, cases):
     care_policy = policy_panel(policies, CANCER, '规范诊疗包含营养支持', '癌症防治行动实施方案，第十四项')
     care_case = (
         f'<section class="practice-panel week-panel">{case_heading(HUNAN)}'
-        '<ol class="week-rail"><li><time>每周一</time><b>复筛营养风险</b></li>'
-        '<li><time>每周二</time><b>护理交班汇报</b></li>'
-        '<li><span>风险持续时</span><b>多学科查房</b></li></ol>'
+        '<ol class="week-rail"><li><button type="button" data-ward-step="0" data-detail="周一复筛，结合人体成分测量和检验结果。"><time>每周一</time><b>复筛营养风险</b></button></li>'
+        '<li><button type="button" data-ward-step="1" data-detail="周二晨间，护理团队汇报复筛结果。"><time>每周二</time><b>护理交班汇报</b></button></li>'
+        '<li><button type="button" data-ward-step="2" data-detail="风险持续或改善不足，医生组织多学科查房并调整方案。"><span>风险持续时</span><b>多学科查房</b></button></li></ol>'
+        '<p class="week-detail" aria-live="off">周一复筛，结合人体成分测量和检验结果。</p>'
         '<div class="ward-stat"><strong>100<em>%</em></strong>'
         '<div><b>营养评估率</b><small>该病房 NRS 2002 筛查 ≥3 分者</small></div></div></section>')
     add('therapy', '治疗中复评', '放疗期间，如何跟进营养变化？',
@@ -244,15 +250,15 @@ def pages(policies, cases):
         ('医生', '查看变化', '医生在线查看患者日志，了解近期变化。'),
         ('营养顾问', '调整指导', '营养顾问根据记录，调整给患者的个体化指导。'),
     ])
-    platform = '<div class="case-number"><strong class="service-name">营养百家</strong><small>患者使用的线上平台</small></div>'
+    platform = '<div class="case-number"><strong class="service-name">营养百家</strong><small>平台涵盖 10 个病种</small></div>'
     sichuan = f'<section class="case-spread story-stage">{case_heading(SICHUAN)}{platform}{diary}</section>'
     add('home', '居家日志', '回家后，谁来跟进营养日志？', home_policy + sichuan,
         [NUTRITION],[SICHUAN], '四川省肿瘤医院公开了营养工作室的服务流程。居家静物为生成图，日志界面为流程示意。院方材料未披露日志持续提交比例。')
 
     followup = path_demo('家庭膳食计划怎样随访', 'video', [
         ('出院前', '制定膳食计划', '干预组在出院前收到个体化家庭膳食计划。'),
-        ('回家后', '每周视频回访', '团队每周与患者视频联系，跟进计划执行情况。'),
-        ('视频回访中', '核查体重和饮食', '团队结合体重和饮食日志开展随访指导。'),
+        ('回家后', '每周视频回访', '家属记录摄食量，团队每周通过微信视频随访。'),
+        ('视频回访中', '核查体重和饮食', '团队核对体重、饮食日志及并发症预警，反馈指导。'),
     ])
     cohort = ('<div class="case-number"><strong>76<em> 人</em></strong><b>研究干预组</b>'
               '<span class="cohort-bar" aria-hidden="true"><i></i></span><small>研究共纳入 152 人</small></div>')
@@ -264,7 +270,7 @@ def pages(policies, cases):
     handoff = path_demo('一张处方怎样交给社区', 'handoff', [
         ('医共体平台', '留存档案', '医共体平台记录患者的营养管理资料。'),
         ('病房护士', '交出处方', '护士指导患者与家属，并向社区转交患者资料和营养处方。'),
-        ('社区团队', '接收资料', '社区卫生服务中心接收患者资料和营养处方。'),
+        ('社区团队', '接收资料', '社区端接续管理，参与团队含 16 名社区医生、16 名社区护士。'),
     ])
     sites = ('<div class="case-number network-number"><strong>16<em> 家</em></strong><b>社区卫生服务机构</b>'
              '<span class="network-dots" aria-hidden="true">' + '<i></i>' * 16 + '</span></div>')
@@ -353,7 +359,7 @@ def pages(policies, cases):
         [SCREEN, QUALITY, CANCER], [ZHEJIANG, HUNAN],
         '连线按服务环节对照。邵逸夫医院的 2024 年筛查覆盖率统计纳入样本中完成筛查的人数，研究未报告入院 24 小时内完成的比例。2026 年评估质控目标晚于该院样本；图中进一步评估率以筛出营养风险者为分母。湖南的做法来自放疗示范病房。')
     add('home-map', '院外政策对照', '出院后，谁继续跟进？', bridge('home', aftercare),
-        [NUTRITION, NETWORK], [SICHUAN, BEIJING, LANXI],
+        [NUTRITION, NETWORK, 'oncology-pgsga', 'oncology-diet'], [SICHUAN, BEIJING, LANXI],
         '长期营养管理与两类不同材料对照：四川院方的居家日志服务，以及北京单中心研究中 76 名干预组患者的每周视频随访。兰溪与 16 家社区卫生服务机构组建团队，研究回顾 2022 年病例，早于 2024 年通知，作为相应环节的先行实践。')
 
     rate = assessed / risk_count
@@ -376,6 +382,9 @@ def pages(policies, cases):
         ('handoff', '出院交接', proposed_steps(['病房交接', '社区签收', '首次随访']),
          '先核实签收和首访', '与医院和社区核对处方交给谁、何时首次联系患者。',
          '交接签收率、首访率', 7, '查看兰溪交接'),
+        ('home', '居家随访', proposed_steps(['患者提交', '医助核对', '团队反馈']),
+         '先核实记录多久得到回应', '和营养团队核对日志提交、回阅与反馈时间。',
+         '按约回访完成率、日志反馈时长', 5, '查看四川日志'),
     ]
     choices, panels = [], []
     for position, (key, name, graphic, action, basis, metric, target, source_label) in enumerate(opportunities):
@@ -386,7 +395,8 @@ def pages(policies, cases):
                       f'<div class="opportunity-copy"><h3>{action}</h3><p>{basis}</p>'
                       f'<p class="opportunity-metric"><span>试点看</span><strong>{metric}</strong></p>'
                       f'<button type="button" class="opportunity-source" data-slide="{target}">{source_label}</button>'
-                      '</div></section>')
+                      + (' <button type="button" class="opportunity-source" data-slide="6">查看北京随访</button>' if key == 'home' else '')
+                      + '</div></section>')
     decision = ('<fieldset class="opportunity-choices"><legend class="visually-hidden">选择要验证的服务</legend>'
                 + ''.join(choices + panels) + '</fieldset>'
                 '<p class="recap-foot">拟议试点 · 仍需验证医院需求、系统接入和付费意愿。</p>')
@@ -400,6 +410,7 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
     policies = records('brief-policies.json')
     cases = records('brief-cases.json')
     content_pages = pages(policies, cases)
+    readings = reading_views(policies, cases, CASE_META)
     audio_dir = SRC / 'brief-audio'
     narration = json.loads((audio_dir / 'script.json').read_text(encoding='utf-8'))
     if [item['page'] for item in narration] != list(range(1, len(content_pages) + 1)):
@@ -418,21 +429,25 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
         hidden = '' if index == 1 else ' hidden'
         heading = 'h1' if index == 1 else 'h2'
         expandable = kind in {'screening', 'therapy', 'home', 'followup', 'handoff', 'clinical-map', 'home-map'}
-        controls = ''
+        label, reading_title, reading_body = readings[kind]
+        reading_button = (f'<button type="button" class="reading-open" data-cmd="sources" data-reading '
+                          f'aria-haspopup="dialog" aria-controls="source-dialog">{escape(label)}</button>')
+        controls = f'<div class="diagram-tools">{reading_button}</div>'
         if expandable:
             back = ('<button type="button" class="case-return" hidden>返回政策对照</button>'
                     if kind in {'screening', 'therapy', 'home', 'followup', 'handoff'} else '')
-            controls = (f'<div class="diagram-tools">{back}<button type="button" class="diagram-zoom" '
+            controls = (f'<div class="diagram-tools">{back}{reading_button}<button type="button" class="diagram-zoom" '
                         f'data-cmd="zoom-diagram" aria-pressed="false" aria-controls="diagram-{index}" '
                         f'title="放大图解（Z）">放大图解</button></div>')
             content = f'<div class="diagram-view" id="diagram-{index}">{content}</div>'
         slides.append(f'<section class="slide slide-{kind}" data-name="{escape(name)}" aria-labelledby="slide-title-{index}"{hidden}>'
                       f'<header class="slide-head"><{heading} id="slide-title-{index}">{escape(title)}</{heading}>{controls}</header>'
-                      f'{content}{sources}{audio_template}</section>')
+                      f'{content}{sources}<template class="reading" data-title="{escape(reading_title)}">'
+                      f'<div class="reading-body">{reading_body}</div></template>{audio_template}</section>')
         links.append(f'<button type="button" data-slide="{index}">{index:02d}　{escape(title)}</button>')
     result = (SRC / 'brief-template.html').read_text(encoding='utf-8')
     css_files = ('brief.css', 'brief-viz.css', 'brief-summary.css', 'brief-crosswalk.css', 'brief-zoom.css',
-                 'brief-story.css', 'brief-scenes/home.css', 'brief-scenes/video.css', 'brief-scenes/handoff.css')
+                 'brief-story.css', 'brief-scenes/home.css', 'brief-scenes/video.css', 'brief-scenes/handoff.css', 'brief-reading.css')
     css = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in css_files)
     if css.count('BRIEF_FONT_DATA') != 1:
         raise ValueError('Missing or duplicated embedded briefing font')
@@ -448,7 +463,8 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
         result = result.replace(key, value)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(result, encoding='utf-8')
-    print(f'{len(slides)} pages · {len(policies)} policies · {len(cases)} hospitals · {destination}')
+    standards = sum('registryUrl' in item for item in policies.values())
+    print(f'{len(slides)} pages · {len(policies) - standards} policies · {standards} standards · {len(cases)} hospitals · {destination}')
 
 
 if __name__ == '__main__':
