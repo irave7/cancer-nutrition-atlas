@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from build_brief import build as build_brief
+from build_fujian_brief import build as build_fujian_brief
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
@@ -88,3 +89,4 @@ dest.write_text(html,encoding='utf-8')
 print(f'{len(case_ids)} cases | {len(policy_ids)} documents | {len(anchors)} anchors | {dest.stat().st_size:,} bytes | {dest}')
 
 build_brief()
+build_fujian_brief()

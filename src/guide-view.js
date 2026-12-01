@@ -17,6 +17,9 @@ function shareButton(view) {
 function guideThesis(title,text,buttons='') {
   return '<section class="pane guide-thesis"><div><h2>'+safe(title)+'</h2><p>'+safe(text)+'</p></div>'+(buttons?'<div class="actions">'+buttons+'</div>':'')+'</section>';
 }
+function fujianBriefEntry() {
+  return '<a class="brief-entry" href="./fujian-brief.html" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 播放福建三院简报</a>';
+}
 function homeRow(ref,title,summary,meta) {
   const target = 'data-id="'+attr(ref.id)+'"'+(ref.clause?' data-clause="'+attr(ref.clause)+'"':'');
   const content = '<span class="home-row-text"><strong>'+safe(title)+'</strong><span>'+safe(summary)+'</span>'+
@@ -41,7 +44,7 @@ function homeExecutive(content) {
     '<section class="pane executive-matching" aria-label="政策与国内做法对照"><div class="executive-column-head" aria-hidden="true">'+
     '<span>政策要点</span><span>国内做法</span></div>'+matches+'</section>'+
     '<section class="executive-pilot" aria-labelledby="executive-pilot-title"><div><h2 id="executive-pilot-title">福建三院拟试点</h2>'+
-    '<p>'+safe(overview.pilotSummary)+'</p></div>'+action('view','查看试点方案'+symbol('right'),'data-view="fujian"','button primary')+'</section></div>';
+    '<p>'+safe(overview.pilotSummary)+'</p></div><div class="actions">'+fujianBriefEntry()+action('view','查看试点方案'+symbol('right'),'data-view="fujian"','button')+'</div></section></div>';
 }
 function homePathway(content) {
   const active = content.stages.find(stage=>stage.id===state.homeStage) || content.stages[0];
@@ -116,7 +119,7 @@ function fujianPage() {
   };
   const [,renderTab]=tabs[state.fujianTab] || tabs.actions;
   return head(content.title,content.subtitle,[],'福建 · 院内医助协作')+guideThesis('从门诊和病房开始',content.thesis,
-    action('guide-section','查看三院方案','data-section="fujian-hospitals"','button primary')+
+    fujianBriefEntry()+action('guide-section','查看三院方案','data-section="fujian-hospitals"','button')+
     action('view','三院参考案例','data-view="benchmarks"')+
     action('compare-preset',symbol('compare')+'并排对比三院','data-set="'+attr(fujianCaseIds.join('|'))+'"')+
     action('fujian-map',symbol('map')+'查看福建案例')+shareButton('fujian'))+

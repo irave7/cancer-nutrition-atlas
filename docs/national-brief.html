@@ -2205,7 +2205,7 @@ function createBriefReveal() {
   const dialogs = [byId('index-dialog'), byId('source-dialog')];
   const openDialog = () => dialogs.find(dialog => dialog?.open);
   let dialogOpener = null;
-  let readingReturn = null;
+  const readingHistory = [];
   const readingBack = document.createElement('button');
   readingBack.type = 'button';
   readingBack.className = 'reading-back';
@@ -2225,15 +2225,15 @@ function createBriefReveal() {
   // emphasis only; it never changes a user's selected filter or focus.
   const overview = stage.querySelector('.slide-overview');
   const gallery = stage.querySelector('.slide-gallery');
-  const overviewCases = Array.from(overview.querySelectorAll('.overview-case'));
+  const overviewCases = Array.from(overview?.querySelectorAll('.overview-case') || []);
   const speechCues = new Map([
     [overview, {
       times:[6.48,8.58,10.96],
-      targets:Array.from(overview.querySelectorAll('.overview-stage'), (policy, i) => [policy,overviewCases[i]])
+      targets:Array.from(overview?.querySelectorAll('.overview-stage') || [], (policy, i) => [policy,overviewCases[i]])
     }],
     [gallery, {
       times:[3.48,6.22,9.98,11.64,13.48],
-      targets:Array.from(gallery.querySelectorAll('.evidence-row'), row => [row])
+      targets:Array.from(gallery?.querySelectorAll('.evidence-row') || [], row => [row])
     }]
   ]);
   let highlighted = null;
@@ -2576,20 +2576,23 @@ function createBriefReveal() {
       const content = byId('source-body');
       const reading = control.hasAttribute('data-reading') && slides[current].querySelector('template.reading');
       const sources = reading || slides[current].querySelector('template.sources');
-      if (!reading && dialog.open && content.hasAttribute('data-reading-view') && content.contains(control)) {
-        // Moving the live nodes preserves opened details and the original trigger.
+      const focused = sources?.hasAttribute('data-focused-records') && sourceId
+        ? sources.content.querySelector('[data-record-id="' + CSS.escape(sourceId) + '"]')
+        : null;
+      if (!reading && dialog.open && (focused || content.hasAttribute('data-reading-view')) && content.contains(control)) {
         const nodes = document.createDocumentFragment();
-        readingReturn = {nodes, trigger:control, top:dialog.scrollTop, title:byId('source-title').textContent};
+        readingHistory.push({nodes, trigger:control, top:dialog.scrollTop, title:byId('source-title').textContent,
+          reading:content.hasAttribute('data-reading-view')});
         nodes.append(...content.childNodes);
       } else {
-        readingReturn = null;
+        readingHistory.length = 0;
       }
-      readingBack.hidden = !readingReturn;
-      readingBack.textContent = slides[current] === gallery ? '返回对照' : '返回解读';
+      readingBack.hidden = !readingHistory.length;
+      readingBack.textContent = focused ? '返回上层' : slides[current] === gallery ? '返回对照' : '返回解读';
       content.toggleAttribute('data-reading-view', Boolean(reading));
-      byId('source-title').textContent = reading ? reading.dataset.title : '本页出处';
+      byId('source-title').textContent = reading ? reading.dataset.title : focused ? '材料详览' : '本页出处';
       content.replaceChildren();
-      if (sources) content.appendChild(sources.content.cloneNode(true));
+      if (sources) content.appendChild((focused || sources.content).cloneNode(true));
       for (const link of content.querySelectorAll('a[href]')) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -2601,7 +2604,8 @@ function createBriefReveal() {
     if (item) {
       item.tabIndex = -1;
       item.focus({preventScroll:true});
-      item.scrollIntoView({block:'start'});
+      if (slides[current].querySelector('template.sources[data-focused-records]')) dialog.scrollTop = 0;
+      else item.scrollIntoView({block:'start'});
     } else {
       dialog.scrollTop = 0;
       dialog.querySelector('[data-cmd="close"]')?.focus({preventScroll:true});
@@ -2609,13 +2613,12 @@ function createBriefReveal() {
   }
 
   function restoreReading() {
-    if (!readingReturn) return;
-    const {nodes,trigger,top,title} = readingReturn;
-    readingReturn = null;
-    readingBack.hidden = true;
+    if (!readingHistory.length) return;
+    const {nodes,trigger,top,title,reading} = readingHistory.pop();
+    readingBack.hidden = !readingHistory.length;
     byId('source-title').textContent = title;
     const content = byId('source-body');
-    content.setAttribute('data-reading-view','');
+    content.toggleAttribute('data-reading-view', reading);
     content.replaceChildren(nodes);
     trigger.focus({preventScroll:true});
     byId('source-dialog').scrollTop = top;
@@ -2756,7 +2759,7 @@ function createBriefReveal() {
   }
   for (const dialog of dialogs) dialog.addEventListener('close', () => {
     if (dialog.id === 'source-dialog' && !dialog.open) {
-      readingReturn = null;
+      readingHistory.length = 0;
       readingBack.hidden = true;
     }
     if (!openDialog()) {

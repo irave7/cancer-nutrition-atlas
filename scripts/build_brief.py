@@ -483,13 +483,27 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
     readings['policy-synthesis'] = ('看政策与条款', '三层政策依据与五年质控目标', policy_body)
     readings['national-outlook'] = ('看展望依据', '全国医院展望的证据与核验方式', outlook_body)
     content_pages = pages(policies, cases, {'policy-synthesis':policy_records, 'national-outlook':outlook_records})
-    audio_dir = SRC / 'brief-audio'
+    render_deck(destination, content_pages, readings, SRC / 'brief-audio', REVEAL_CUES,
+                title='癌症营养管理 · 全国政策与医院实践', edition='全国政策与医院实践',
+                css_files=NATIONAL_CSS, script_files=('brief-viz.js', 'brief-crosswalk.js'))
+    standards = sum('registryUrl' in item for item in policies.values())
+    print(f'{len(content_pages)} pages · {len(policies) - standards} policies · {standards} standards · {len(cases)} hospitals · {destination}')
+
+
+NATIONAL_CSS = ('brief.css', 'brief-viz.css', 'brief-summary.css', 'brief-crosswalk.css', 'brief-zoom.css',
+                 'brief-story.css', 'brief-scenes/home.css', 'brief-scenes/video.css', 'brief-scenes/handoff.css',
+                 'brief-reading.css', 'brief-reveal.css', 'brief-closing.css')
+
+
+
+def render_deck(destination, content_pages, readings, audio_dir, reveal_cues, *,
+                title, edition, css_files, script_files=(), font_file='brief-font/noto-sans-sc-presentation.woff2'):
     narration = json.loads((audio_dir / 'script.json').read_text(encoding='utf-8'))
     if [item['page'] for item in narration] != list(range(1, len(content_pages) + 1)):
         raise ValueError('Each briefing page needs its own narration in order')
     slides = []
     links = []
-    for index,(kind,name,title,content,sources) in enumerate(content_pages, 1):
+    for index,(kind,name,slide_title,content,sources) in enumerate(content_pages, 1):
         track = narration[index - 1]
         duration = float(track['duration'])
         if not 0 < duration < 3600 or not track['text'].strip():
@@ -512,7 +526,7 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
                         f'data-cmd="zoom-diagram" aria-pressed="false" aria-controls="diagram-{index}" '
                         f'title="放大图解（Z）">放大图解</button></div>')
             content = f'<div class="diagram-view" id="diagram-{index}">{content}</div>'
-        cues = REVEAL_CUES[kind]
+        cues = reveal_cues[kind]
         if cues != tuple(sorted(set(cues))) or cues[0] != 0 or cues[-1] >= duration:
             raise ValueError(f'Invalid presentation cues on page {index}')
         cue_times = ','.join(str(t) for t in cues)
@@ -523,21 +537,18 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
                      '<button type="button" data-build-all aria-pressed="false">看全页</button></nav>')
         slides.append(f'<section class="slide slide-{kind}" data-name="{escape(name)}" data-reveal="0" '
                       f'data-reveal-mode="follow" data-reveal-cues="{cue_times}" aria-labelledby="slide-title-{index}"{hidden}>'
-                      f'<header class="slide-head"><{heading} id="slide-title-{index}">{escape(title)}</{heading}>{controls}</header>'
+                      f'<header class="slide-head"><{heading} id="slide-title-{index}">{escape(slide_title)}</{heading}>{controls}</header>'
                       f'{steps_bar}{content}{sources}<template class="reading" data-title="{escape(reading_title)}">'
                       f'<div class="reading-body">{reading_body}</div></template>{audio_template}</section>')
-        links.append(f'<button type="button" data-slide="{index}">{index:02d}　{escape(title)}</button>')
+        links.append(f'<button type="button" data-slide="{index}">{index:02d}　{escape(slide_title)}</button>')
     result = (SRC / 'brief-template.html').read_text(encoding='utf-8')
-    css_files = ('brief.css', 'brief-viz.css', 'brief-summary.css', 'brief-crosswalk.css', 'brief-zoom.css',
-                 'brief-story.css', 'brief-scenes/home.css', 'brief-scenes/video.css', 'brief-scenes/handoff.css',
-                 'brief-reading.css', 'brief-reveal.css', 'brief-closing.css')
     css = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in css_files)
     if css.count('BRIEF_FONT_DATA') != 1:
         raise ValueError('Missing or duplicated embedded briefing font')
-    font = b64encode((SRC / 'brief-font' / 'noto-sans-sc-presentation.woff2').read_bytes()).decode('ascii')
+    font = b64encode((SRC / font_file).read_bytes()).decode('ascii')
     css = css.replace('BRIEF_FONT_DATA', f'data:font/woff2;base64,{font}')
-    player = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in ('brief-reveal.js', 'brief-player.js', 'brief-viz.js', 'brief-crosswalk.js'))
-    for key, value in {'BRIEF_CSS':css,
+    player = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in ('brief-reveal.js', 'brief-player.js', *script_files))
+    for key, value in {'BRIEF_TITLE':escape(title), 'BRIEF_EDITION':escape(edition), 'BRIEF_CSS':css,
                        'BRIEF_SLIDES':''.join(slides), 'BRIEF_INDEX':''.join(links),
                        'BRIEF_FONT_LICENSE':(SRC / 'brief-font' / 'OFL.txt').read_text(encoding='utf-8'),
                        'BRIEF_JS':player}.items():
@@ -546,8 +557,6 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
         result = result.replace(key, value)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(result, encoding='utf-8')
-    standards = sum('registryUrl' in item for item in policies.values())
-    print(f'{len(slides)} pages · {len(policies) - standards} policies · {standards} standards · {len(cases)} hospitals · {destination}')
 
 
 if __name__ == '__main__':

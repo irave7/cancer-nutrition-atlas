@@ -1,0 +1,95 @@
+/* Three settings in the provincial plan. Each stop is a place, not a score. */
+.fj-policy-path {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: clamp(24px, 5.5vh, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+  color: #125c67;
+  --stop: clamp(17px, 1.75vw, 31px);
+}
+.fj-policy-path::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--stop) / 2 - 2px) .88em auto;
+  height: 4px;
+  background-color: #317680;
+  transform-origin: left;
+}
+.fj-policy-path li { display: grid; justify-items: center; gap: .62em }
+.fj-policy-path li i {
+  box-sizing: border-box;
+  width: var(--stop);
+  height: var(--stop);
+  border: 3px solid #1e626b;
+  border-radius: 50%;
+  background: #dcebed;
+}
+.fj-policy-path li:first-child i { background: #185b65 }
+.fj-policy-path li:last-child i { box-shadow: inset 0 0 0 3px #dcebed; background: #28737b }
+.fj-policy-path b { color: #17464f; font-size: clamp(18px, 1.7vw, 32px); font-weight: 640; line-height: 1.25 }
+
+/* Read the three practices as different kinds of evidence: rate, routine, exchange. */
+.slide-fj-bench .fj-anchor {
+  --fj-panel: #123f4a;
+  --fj-panel-ink: #f6fbf5;
+  --fj-panel-sub: #c6e1df;
+}
+.fj-examples {
+  width: 100%;
+  margin-top: clamp(17px, 3.7vh, 41px);
+  color: #ecf8f4;
+  font-variant-numeric: tabular-nums;
+}
+.fj-example {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  align-items: center;
+  gap: clamp(9px, 1.35vw, 24px);
+  padding: clamp(7px, 1.2vh, 14px) 0;
+  border-top: 1px solid #4b6e75;
+  font-size: clamp(18px, min(1.65vw, 2.9vh), 29px);
+  line-height: 1.25;
+}
+.fj-example > b { color: #ace5d4; font-size: .94em; font-weight: 620 }
+.fj-examples small { color: #c9e0dd; font-size: .8em; line-height: 1.35; font-weight: 480 }
+.fj-example-rate > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .12em .55em }
+.fj-example-rate strong { font-size: 1.36em; font-weight: 680; line-height: 1.12 }
+.fj-rate-track { position: relative; display: block; height: 4px; margin-top: .43em; background: #3d666d }
+.fj-rate-track::after { content:""; display: block; height: 100%; width: 49.82%; background: #9be1c9; transform-origin: left }
+.fj-week,.fj-log { display: grid; align-items: center; grid-template-columns: auto 1fr auto; gap: .52em }
+.fj-week span,.fj-log span { font-weight: 590; white-space: nowrap }
+.fj-week small { display: inline-block; padding-right: .38em }
+.fj-week i,.fj-exchange small { position: relative }
+.fj-week i,.fj-exchange small:first-child { border-bottom: 1px solid #89cbbb }
+.fj-week i::after,.fj-exchange small::after {
+  content: "";
+  position: absolute;
+  width: .32em;
+  height: .32em;
+  bottom: -.2em;
+  right: 1px;
+  border-top: 1px solid #a7dace;
+  border-right: 1px solid #a7dace;
+  transform: rotate(45deg);
+}
+.fj-exchange { display: grid; text-align: center }
+.fj-exchange small:first-child { padding: 0 0 .12em }
+.fj-exchange small:last-child { margin-top: .37em; padding-top: .12em; border-top: 1px solid #89cbbb }
+.fj-exchange small:last-child::after { top: -.2em; right: auto; left: 1px; transform: rotate(-135deg) }
+@media (prefers-reduced-motion:no-preference) {
+  .fj-policy-path[data-build-incoming]::before,
+  .fj-example[data-build-incoming] .fj-rate-track::after {
+    animation: fj-draw-evidence .58s cubic-bezier(.18,.67,.18,1) backwards;
+  }
+  @keyframes fj-draw-evidence { from { transform: scaleX(0) } }
+}
+@media (max-width:760px), (max-height:690px) {
+  .fj-policy-path { margin-top: 18px }
+  .fj-examples { margin-top: 13px }
+  .fj-example { padding-block: 7px }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "福建省肿瘤医院",
+  "short": "省肿瘤医院",
+  "sources": [
+    {
+      "id": "fj-cancer-crc-follow",
+      "title": "结直肠癌根治术后体重轨迹与营养不良预测",
+      "issuer": "福建省肿瘤医院研究团队 · Frontiers in Nutrition",
+      "date": "2026-10-21",
+      "scope": "单中心前瞻性观察。2024 年 9 月至 2025 年 4 月招募，最终纳入 205 名接受根治性切除且随访资料满足要求的患者。",
+      "finding": "记录术前基线、术后第 7 天（若缺失则取离院前末次体重）、术后 1、3、6 个月的体重。通过复诊或结构化电话获取术后记录。术后 6 个月，按研究采用的 GLIM 标准，68 人（33.2%）符合营养不良标准。该比例描述入组患者，常规门诊覆盖率需另查。",
+      "locator": "方法的 Outcome measures 小节；结果的 Screening of predictors for postoperative 6-month malnutrition 小节",
+      "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1982995/full"
+    },
+    {
+      "id": "fj-cancer-crc-assess",
+      "title": "三种营养评估标准与结直肠癌术后结局",
+      "issuer": "福建省肿瘤医院研究团队 · Frontiers in Nutrition",
+      "date": "2026-10-28",
+      "scope": "单中心回顾性研究。1,258 例为 2018 年 1 月至 2020 年 3 月接受结直肠癌根治术且满足入组标准的病例。",
+      "finding": "作者说明本院在入院时常规开展患者主观整体营养评估（PG-SGA）。本研究分析已有记录，并基于病例资料回顾性应用另外两种标准。全院当期覆盖率需按入院总人数另行核实。",
+      "locator": "方法 2.1 研究人群、2.2 Evaluation indicators 的 PG-SGA 段",
+      "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1996149/full"
+    },
+    {
+      "id": "fj-cancer-crc-eras",
+      "title": "大肠癌诊治中心公开的高龄直肠癌手术个案",
+      "issuer": "福建省肿瘤医院大肠外科",
+      "date": "2025-05-14",
+      "scope": "院方报道的 1 名 92 岁直肠癌患者。",
+      "finding": "大肠外科组织多学科会诊，术前联合营养科制定饮食计划。院方记录了术后恢复饮水、进流质与活动的具体时点，患者术后第 8 天出院。时点属于这个案，实际进食安排由临床团队按病情决定。",
+      "locator": "正文“术前‘强基础’”“术后‘减负担’”两段及下一段出院记录",
+      "url": "https://www.fjszlyy.cn/xwzx/202505/t20250515_18253.htm"
+    },
+    {
+      "id": "fj-cancer-cervix-mdt",
+      "title": "宫颈癌多学科门诊和普通的专家门诊有什么不同？",
+      "issuer": "福建省肿瘤医院答复 · 福建省卫生健康委员会发布",
+      "date": "2025-05-27",
+      "scope": "院方公开的宫颈癌等妇科肿瘤多学科诊疗机制。",
+      "finding": "妇科在 2018 年成立宫颈癌等四个多学科诊疗团队，参与学科包括放疗科、外科和营养科。材料确认了专科协作入口。参加会诊的患者人数、各放化疗疗程的实际营养复评频次及完成率仍需核实。",
+      "locator": "正文第二段，宫颈癌等四个诊疗团队及成员科室",
+      "url": "https://wjw.fujian.gov.cn/gzcy/zrxx/cjwtjd/kbjy/202505/t20250527_6918309.htm"
+    },
+    {
+      "id": "fj-cancer-cervix-surgery",
+      "title": "宫颈癌新辅助化疗及手术患者术前口服碳水化合物研究",
+      "issuer": "福建省肿瘤医院妇科肿瘤科入组 · BioMed Research International",
+      "date": "2020-03-17",
+      "scope": "2018 年单院前瞻性队列。病人为拟行根治性子宫切除及盆腔淋巴结清扫的特定分期宫颈癌患者。",
+      "finding": "研究在部分接受新辅助化疗后手术的患者中考察术前口服碳水化合物，比较围手术期免疫细胞指标。论文记载的是特定研究方案；院内常规做法和适用对象须由妇科及麻醉团队确认。",
+      "locator": "方法部分的患者来源、治疗分组及术前处理段落",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1155/2020/2101480"
+    },
+    {
+      "id": "fj-cancer-cervix-proctitis",
+      "title": "循证护理在宫颈癌放射性直肠炎患者中的应用",
+      "issuer": "福建省肿瘤医院妇科放疗科 · 护理实践与研究",
+      "date": "2021-12",
+      "scope": "2018 年 10 月至 2020 年 10 月收治的 90 名宫颈癌放疗结束 6 个月后发生放射性直肠炎的患者，每组 45 人。",
+      "finding": "对照组接受含饮食干预的常规护理，观察组在此基础上接受含营养支持的多项护理。研究关注的是出现特定放疗晚期并发症的患者，未单独检验营养支持的效果。",
+      "locator": "期刊第 3743—3744 页，摘要及 1.1、1.2 节；PDF 第 113—114 页",
+      "url": "https://www.hlsjyj.com/uploads/ueditor/file/20220822/1661134602962863.pdf#page=113"
+    },
+    {
+      "id": "fj-cancer-center-entry",
+      "title": "健康管理中心如何入组",
+      "issuer": "福建省肿瘤医院答复 · 福建省卫生健康委员会发布",
+      "date": "2026-04-21",
+      "scope": "院级健康管理服务入口。",
+      "finding": "健康管理中心于 2026 年 1 月 20 日启用。门诊和住院肿瘤患者可经医护团队引导入组，平台匹配管理团队。两癌种的营养专病随访频次与责任科室有待向院方核验。",
+      "locator": "正文介绍健康管理中心启用与门诊、住院入组途径的段落",
+      "url": "https://wjw.fujian.gov.cn/gzcy/zrxx/cjwtjd/kbjy/202604/t20260421_7129683.htm"
+    },
+    {
+      "id": "fj-cancer-center-pilot",
+      "title": "健康管理中心试点进展",
+      "issuer": "福建省肿瘤医院健康管理中心",
+      "date": "2026-07-13",
+      "scope": "院方披露的妇科肿瘤和肝胆胰诊疗中心早期试点。",
+      "finding": "健康管理中心首先在这两个诊疗中心开展全周期管理，并向日间手术、门诊化疗延伸。院方这则报道未单列宫颈癌或结直肠癌患者的营养服务人数与结果。",
+      "locator": "新闻《健康管理中心喜获佳绩》正文第二段",
+      "url": "https://www.fjszlyy.cn/xwzx/202607/t20260713_20325.htm"
+    }
+  ],
+  "stages": [
+    {"phase": "术前", "evidence": "入院时常规进行 PG-SGA 营养评估。", "source": "fj-cancer-crc-assess", "scope": "1,258 例结直肠癌手术病例的回顾性研究。"},
+    {"phase": "围术期", "evidence": "大肠外科与营养科共同制定术前饮食计划，术后记录进食恢复。", "source": "fj-cancer-crc-eras", "scope": "92 岁直肠癌患者的院方个案。"},
+    {"phase": "放化疗", "evidence": "宫颈癌多学科团队设有放疗与营养专业席位。", "source": "fj-cancer-cervix-mdt", "scope": "院方公布了团队组成；疗程中的营养复评频次与完成率待查。"},
+    {"phase": "居家", "evidence": "结直肠癌根治术研究通过复诊或电话追踪术后 1、3、6 个月体重。", "source": "fj-cancer-crc-follow", "scope": "205 例研究人群，现行常规营养随访覆盖率待核。"}
+  ],
+  "cancers": {
+    "colorectal": {"text": "205 例根治术队列将住院期体重与术后 6 个月连起来，6 个月时有 33.2% 符合营养不良标准。", "source": "fj-cancer-crc-follow"},
+    "cervical": {"text": "宫颈癌多学科门诊有放疗科与营养科共同参与，可作为疗程跨科交接的讨论入口。", "source": "fj-cancer-cervix-mdt"}
+  },
+  "pilot": "拟从大肠外科住院名单起步，由医助协助临床团队核对最近一次评估、下一治疗科室和应复评日期；需转放化疗或回家时追踪接收人及首次回执。宫颈癌可另行与妇科多学科团队确认试点入口。",
+  "metric": "拟按期复评率＝约定窗口内完成营养复评人数 ÷ 同期应复评人数。按院内转科、回家后首访分别统计，时限由科室确定。"
+}

@@ -2037,6 +2037,41 @@
           "url": "https://wjw.fujian.gov.cn/xxgk/zfxxgkzl/zfxxgkml/wszh/fybj/202306/P020230630588230773296.pdf"
         }
       ]
+    },
+    {
+      "id": "fj-cervical-clinic-2026",
+      "title": "福建省妇幼保健机构宫颈疾病和乳腺保健规范化门诊建设标准（试行）",
+      "number": "闽卫妇幼函〔2026〕765号",
+      "issuer": "福建省卫生健康委员会",
+      "date": "2026-09-18",
+      "region": "福建",
+      "type": "省级建设标准",
+      "status": "有效（试行）",
+      "summary": "面向省内妇幼保健机构按层级建设相应门诊，省级职责包括按临床需要吸纳营养等专业人员参与多学科工作。",
+      "url": "https://wjw.fj.gov.cn/xxgk/zfxxgkzl/zfxxgkml/wszh/fybj/202609/t20260924_7217540.htm",
+      "fullTextUrl": "https://wjw.fj.gov.cn/xxgk/zfxxgkzl/zfxxgkml/wszh/fybj/202609/t20260924_7217540.htm",
+      "previewUrl": "https://wjw.fj.gov.cn/xxgk/zfxxgkzl/zfxxgkml/wszh/fybj/202609/P020260928601314033417.pdf",
+      "notes": "印发通知含三份试行标准。本条选取其中的宫颈疾病和乳腺保健门诊标准。适用范围包括宫颈恶性肿瘤，尤其是早期浸润癌。具体院区实施情况须由医院材料另行证实。",
+      "attachments": [
+        {
+          "title": "印发通知与三份试行标准",
+          "url": "https://wjw.fj.gov.cn/xxgk/zfxxgkzl/zfxxgkml/wszh/fybj/202609/P020260928601314033417.pdf"
+        }
+      ],
+      "clauses": [
+        {
+          "id": "provincial-mdt",
+          "locator": "宫颈疾病和乳腺保健门诊标准 · 一（四）第7项",
+          "title": "省级妇幼门诊按临床需要吸纳营养等专业参与",
+          "summary": "省级机构的相关门诊应组织多学科服务，按患者需要邀请妇瘤、营养、康复等专业人员参加。",
+          "stages": [
+            "treat",
+            "system"
+          ],
+          "find": "7.建立多学科团队工作模式",
+          "url": "https://wjw.fj.gov.cn/xxgk/zfxxgkzl/zfxxgkml/wszh/fybj/202609/t20260924_7217540.htm"
+        }
+      ]
     }
   ]
 }
