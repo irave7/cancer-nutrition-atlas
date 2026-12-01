@@ -12,6 +12,14 @@
   const durationMs = 24000;
   const slideName = byId('slide-name');
   const progress = document.querySelector('.play-progress');
+  const audio = byId('voice-track');
+  const voicePrompt = commands('start-voice')[0];
+  const voicePromptLabel = byId('voice-prompt-label') || voicePrompt;
+  let voiceEnabled = true;
+  let voiceState = 'ready';
+  let loadedPage = -1;
+  let trackUrl;
+  let playRequest = 0;
   const dialogs = [byId('index-dialog'), byId('source-dialog')];
   const openDialog = () => dialogs.find(dialog => dialog?.open);
   let current = -1;
@@ -39,14 +47,84 @@
     heading.focus({preventScroll:true});
   }
 
+  function renderVoice() {
+    root.classList.toggle('voice-enabled', voiceEnabled);
+    byId('voice-label').textContent = voiceEnabled ? '讲解开' : '讲解关';
+    for (const button of commands('voice')) {
+      button.setAttribute('aria-pressed', String(voiceEnabled));
+      button.title = voiceEnabled ? '关闭男声讲解' : '开启男声讲解';
+    }
+    const prompts = {
+      blocked: '点击开始有声讲解',
+      failed: '讲解未能播放，点击重试',
+      paused: '继续本页讲解'
+    };
+    voicePrompt.hidden = !voiceEnabled || !prompts[voiceState] || Boolean(openDialog());
+    if (!voicePrompt.hidden) voicePromptLabel.textContent = prompts[voiceState];
+  }
+
+  function updateProgress() {
+    const fraction = audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+    root.style.setProperty('--voice-progress', String(Math.min(1, fraction)));
+  }
+
+  function stopVoice() {
+    // An older play() rejection must never affect a newly selected slide.
+    playRequest++;
+    audio.pause();
+  }
+
+  function playbackFailed(blocked) {
+    voiceState = blocked ? 'blocked' : 'failed';
+    if (!blocked) {
+      playing = false;
+      updateTimer();
+    }
+    renderVoice();
+  }
+
+  function playVoice({restartEnded = false} = {}) {
+    if (!voiceEnabled || current < 0 || document.hidden || openDialog() || voiceState === 'paused') return;
+    if (loadedPage !== current || voiceState === 'failed') {
+      const source = slides[current].querySelector('template.narration')?.content.textContent.trim();
+      if (!source) return playbackFailed(false);
+      // Keep only the selected recording decoded, and the large inline text out of audio.src.
+      try {
+        const binary = atob(source.slice(source.indexOf(',') + 1));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
+        const previousUrl = trackUrl;
+        trackUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
+        audio.src = trackUrl;
+        if (previousUrl) URL.revokeObjectURL(previousUrl);
+      } catch {
+        return playbackFailed(false);
+      }
+      loadedPage = current;
+    } else if (audio.ended) {
+      if (!restartEnded) return;
+      audio.currentTime = 0;
+    } else if (!audio.paused) {
+      return;
+    }
+    const request = ++playRequest;
+    voiceState = 'ready';
+    renderVoice();
+    audio.play().catch(error => {
+      if (request === playRequest) playbackFailed(error.name === 'NotAllowedError');
+    });
+  }
+
   function updateTimer() {
     clearTimeout(timer);
     root.classList.remove('is-playing');
     if (playing) {
-      // Restart the visual progress at the same time as the reading interval.
-      if (progress) void progress.offsetWidth;
+      // Silent playback has a reading timer; narrated playback advances on ended.
+      if (!voiceEnabled) {
+        if (progress) void progress.offsetWidth;
+        timer = setTimeout(() => showPage(current + 1), durationMs);
+      }
       root.classList.add('is-playing');
-      timer = setTimeout(() => showPage(current + 1), durationMs);
     }
     byId('auto-label').textContent = playing ? '暂停播放' : '自动播放';
     for (const button of commands('auto')) {
@@ -55,16 +133,50 @@
     }
   }
 
-  function pause() {
-    if (!playing) return;
+  function interruptPlayback() {
     playing = false;
+    stopVoice();
     updateTimer();
   }
+
+  function toggleVoice() {
+    voiceEnabled = !voiceEnabled;
+    if (voiceEnabled) {
+      if (voiceState === 'paused') voiceState = 'ready';
+      playVoice({restartEnded:true});
+    } else {
+      stopVoice();
+      if (current === slides.length - 1) playing = false;
+    }
+    renderVoice();
+    updateTimer();
+  }
+
+  function retryBlockedVoice() {
+    if (voiceState === 'blocked') playVoice();
+  }
+
+  audio.addEventListener('timeupdate', updateProgress);
+  audio.addEventListener('error', () => {
+    if (loadedPage === current && voiceEnabled && audio.error) playbackFailed(false);
+  });
+  audio.addEventListener('ended', () => {
+    if (!audio.ended || loadedPage !== current || !voiceEnabled || !playing || document.hidden || openDialog()) return;
+    if (current < slides.length - 1) showPage(current + 1);
+    else {
+      playing = false;
+      updateTimer();
+    }
+  });
 
   function showPage(index, focusHeading = false) {
     if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
     if (openDialog()) openDialog().close();
     const focusWasOnSlide = slides[current]?.contains(document.activeElement);
+    stopVoice();
+    loadedPage = -1;
+    voiceState = 'ready';
+    root.style.setProperty('--voice-progress', '0');
     current = index;
     slides.forEach((slide, offset) => {
       slide.hidden = offset !== current;
@@ -87,21 +199,30 @@
       try { history.replaceState(null, '', hash); }
       catch { location.hash = hash; }
     }
-    if (current === slides.length - 1) playing = false;
+    if (current === slides.length - 1 && !voiceEnabled) playing = false;
     updateTimer();
+    renderVoice();
+    playVoice();
     if (focusHeading || focusWasOnSlide || document.activeElement?.disabled) focusSlide();
   }
 
   function toggleAuto() {
-    if (playing) return pause();
+    if (playing) {
+      if (voiceEnabled) voiceState = 'paused';
+      interruptPlayback();
+      renderVoice();
+      return;
+    }
+    if (openDialog() || document.hidden) return;
     if (current === slides.length - 1) showPage(0);
-    if (slides.length === 1 || openDialog() || document.hidden) return;
     playing = true;
+    if (voiceState === 'paused') voiceState = 'ready';
     updateTimer();
+    playVoice({restartEnded:true});
   }
 
   function showDialog(name, sourceId) {
-    pause();
+    interruptPlayback();
     if (name === 'sources') {
       const content = byId('source-body');
       const sources = slides[current].querySelector('template.sources');
@@ -114,6 +235,7 @@
     }
     const dialog = name === 'sources' ? byId('source-dialog') : byId('index-dialog');
     if (!dialog.open) dialog.showModal();
+    renderVoice();
     const item = sourceId && dialog.querySelector('[data-record-id="'+CSS.escape(sourceId)+'"]');
     if (item) {
       item.tabIndex = -1;
@@ -145,7 +267,11 @@
 
   document.addEventListener('click', event => {
     const control = event.target.closest('button,[data-slide],[data-cmd]');
-    if (!control || control.disabled) return;
+    if (!control) {
+      retryBlockedVoice();
+      return;
+    }
+    if (control.disabled) return;
     if (control.hasAttribute('data-slide')) {
       event.preventDefault();
       showPage(Number(control.dataset.slide) - 1, true);
@@ -155,7 +281,12 @@
       case 'prev': showPage(current - 1); break;
       case 'next': showPage(current + 1); break;
       case 'auto': toggleAuto(); break;
-      case 'full': toggleFullscreen(); break;
+      case 'voice': toggleVoice(); break;
+      case 'start-voice':
+        if (voiceState === 'paused') voiceState = 'ready';
+        playVoice({restartEnded:true});
+        break;
+      case 'full': retryBlockedVoice(); toggleFullscreen(); break;
       case 'index': case 'sources': showDialog(control.dataset.cmd, control.dataset.sourceId); break;
       case 'close': openDialog()?.close(); break;
     }
@@ -175,9 +306,13 @@
         if (!event.repeat) toggleAuto();
         break;
       case 'Escape':
-        pause();
+        if (voiceEnabled && !audio.paused) voiceState = 'paused';
+        interruptPlayback();
+        renderVoice();
         if (immersiveFallback) { immersiveFallback = false; updateFullscreen(); }
         break;
+      default:
+        if (!event.target.closest('button,a')) retryBlockedVoice();
     }
   });
 
@@ -205,8 +340,19 @@
   stage.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
 
   document.addEventListener('fullscreenchange', updateFullscreen);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  window.addEventListener('pagehide', pause);
+  function resumeVisiblePage() {
+    renderVoice();
+    if (voiceState !== 'failed') playVoice();
+  }
+  for (const dialog of dialogs) dialog.addEventListener('close', resumeVisiblePage);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) interruptPlayback();
+    else resumeVisiblePage();
+  });
+  window.addEventListener('pagehide', interruptPlayback);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) resumeVisiblePage();
+  });
   window.addEventListener('hashchange', () => {
     const index = pageFromHash();
     if (index !== current || location.hash !== '#' + (current + 1)) showPage(index);

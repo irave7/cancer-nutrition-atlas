@@ -22,7 +22,7 @@ CASE_META = {
     ZHEJIANG: ('邵逸夫医院', '筛查与评估质控', '2024 年肿瘤患者数据', 3),
     HUNAN: ('湖南省肿瘤医院', '每周复筛与交班', '放疗示范病房', 4),
     SICHUAN: ('四川省肿瘤医院', '居家日志与远程指导', '营养专业工作室', 5),
-    BEIJING: ('北京世纪坛医院', '术后每周视频随访', '老年胃肠肿瘤研究', 5),
+    BEIJING: ('北京世纪坛医院', '术后每周视频随访', '老年胃肠肿瘤术后研究', 5),
     LANXI: ('兰溪市人民医院', '营养处方交给社区', '县域医共体研究', 6),
 }
 
@@ -45,7 +45,8 @@ def source_records(policies, cases, policy_ids, case_ids, note, opinion=False):
     title = '我的商业判断与验证条件' if opinion else '本页材料范围'
     parts = [f'<section class="source-record interpretation"><h3>{title}</h3><p>{escape(note)}</p></section>']
     if not opinion and case_ids:
-        parts.append('<p class="source-illustration-note">医院实践图按所列研究及院方材料绘制。</p>')
+        parts.append('<p class="source-illustration-note">案例数据与流程来自下列公开材料，场景图标取自 '
+                     + link('https://lucide.dev/', 'Lucide 图标库') + '。</p>')
     for key in policy_ids:
         item = policies[key]
         parts.append(
@@ -80,12 +81,10 @@ def publisher(policies, key):
 
 
 def gallery_tile(key, gallery=False):
-    name, practice, scope, target = CASE_META[key]
+    name, _, scope, target = CASE_META[key]
     style = 'hospital-tile' if gallery else 'case-jump'
-    caption = practice if gallery else scope
     return (f'<button type="button" class="{style}" data-slide="{target}" aria-label="查看{name}实践与条款">'
-            f'<h3>{name}</h3>{mark(key)}<p class="case-caption">{caption}</p>'
-            + (f'<small>{scope}</small>' if gallery else '') + '</button>')
+            f'<h3>{name}</h3>{mark(key)}<p class="case-caption">{scope}</p></button>')
 
 
 def flow(steps):
@@ -210,14 +209,27 @@ def pages(policies, cases):
 def build(destination=ROOT / 'docs' / 'national-brief.html'):
     policies = records('brief-policies.json')
     cases = records('brief-cases.json')
+    content_pages = pages(policies, cases)
+    audio_dir = SRC / 'brief-audio'
+    narration = json.loads((audio_dir / 'script.json').read_text(encoding='utf-8'))
+    if [item['page'] for item in narration] != list(range(1, len(content_pages) + 1)):
+        raise ValueError('Each briefing page needs its own narration in order')
     slides = []
     links = []
-    for index,(kind,name,title,content,sources) in enumerate(pages(policies, cases), 1):
+    for index,(kind,name,title,content,sources) in enumerate(content_pages, 1):
+        track = narration[index - 1]
+        duration = float(track['duration'])
+        if not 0 < duration < 3600 or not track['text'].strip():
+            raise ValueError(f'Invalid narration on page {index}')
+        mp3 = (audio_dir / f'{index:02}.mp3').read_bytes()
+        encoded = b64encode(mp3).decode('ascii')
+        audio_template = (f'<template class="narration" data-duration="{duration:.3f}">'
+                          f'data:audio/mpeg;base64,{encoded}</template>')
         hidden = '' if index == 1 else ' hidden'
         heading = 'h1' if index == 1 else 'h2'
         slides.append(f'<section class="slide slide-{kind}" data-name="{escape(name)}" aria-labelledby="slide-title-{index}"{hidden}>'
                       f'<header class="slide-head"><{heading} id="slide-title-{index}">{escape(title)}</{heading}></header>'
-                      f'{content}{sources}</section>')
+                      f'{content}{sources}{audio_template}</section>')
         links.append(f'<button type="button" data-slide="{index}">{index:02d}　{escape(title)}</button>')
     result = (SRC / 'brief-template.html').read_text(encoding='utf-8')
     for key, value in {'BRIEF_CSS':(SRC / 'brief.css').read_text(encoding='utf-8'),
