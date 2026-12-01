@@ -1,0 +1,25 @@
+.home-story { display:block; width:100%; height:auto; max-width:100%; background:#f4eee0; border-radius:10px; }
+.home-story .hs-pan { transform:translateX(0); }
+.home-story .hs-family,.home-story .hs-guidance { opacity:0; }
+.path-demo[data-current="1"] .home-story .hs-pan { transform:translateX(-640px); }
+.path-demo[data-current="2"] .home-story .hs-callout0 { opacity:0; }
+.path-demo[data-current="2"] .home-story .hs-family,.path-demo[data-current="2"] .home-story .hs-guidance { opacity:1; }
+.home-story .hs-pen path,.home-story .hs-mark path { stroke-dasharray:1; stroke-dashoffset:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .home-story .hs-pan { transition:transform .68s cubic-bezier(.46,.02,.17,1); }
+  .home-story .hs-family,.home-story .hs-callout0 { transition:opacity .28s ease; }
+  .home-story .hs-guidance { transition:opacity .3s ease; }
+  .path-demo[data-current="0"] .home-story .hs-pen path { animation:hs-log-write .55s .12s ease both; }
+  .path-demo[data-current="0"] .home-story .hs-pen path:nth-child(2) { animation-delay:.38s; }
+  .path-demo[data-current="0"] .home-story .hs-pen path:nth-child(3) { animation-delay:.66s; }
+  .path-demo[data-current="0"] .home-story .hs-write-hand { animation:hs-touch .5s .25s ease-in-out 2; transform-origin:45px 66px; }
+  .path-demo[data-current="1"] .home-story .hs-review { animation:hs-open-record .4s .48s ease-out both; transform-origin:191px 114px; }
+  .path-demo[data-current="1"] .home-story .hs-mark path { animation:hs-log-write .48s .91s ease both; }
+  .path-demo[data-current="1"] .home-story .hs-mark rect,.path-demo[data-current="1"] .home-story .hs-mark text { animation:hs-read-note .28s 1.10s ease both; }
+  .path-demo[data-current="2"] .home-story .hs-guidance { transition-delay:.25s; animation:hs-return-note .56s .4s cubic-bezier(.2,.8,.3,1) both; transform-origin:445px 164px; }
+  @keyframes hs-log-write { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+  @keyframes hs-open-record { from {opacity:.15;transform:scale(.82)} to {opacity:1;transform:scale(1)} }
+  @keyframes hs-return-note { from {transform:translate(30px,-8px) scale(.92)} to {transform:translate(0) scale(1)} }
+  @keyframes hs-read-note { from {opacity:0} to {opacity:1} }
+  @keyframes hs-touch { 50% {transform:rotate(-4deg)} }
+}

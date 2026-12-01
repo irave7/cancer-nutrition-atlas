@@ -18,7 +18,8 @@
   let voiceEnabled = true;
   let voiceState = 'ready';
   let loadedPage = -1;
-  let trackUrl;
+  let pendingNarrationTime = 0;
+  const trackUrls = new Map();
   let playRequest = 0;
   const dialogs = [byId('index-dialog'), byId('source-dialog')];
   const openDialog = () => dialogs.find(dialog => dialog?.open);
@@ -36,15 +37,28 @@
   }
   byId('page-total').textContent = pageNumber(slides.length);
 
-  function pageFromHash() {
-    const match = /^#([1-9]\d*)$/.exec(location.hash);
-    return match && Number(match[1]) <= slides.length ? Number(match[1]) - 1 : 0;
+  function readLocation() {
+    const match = /^#([1-9]\d*)(?:\/([1-9]\d*))?$/.exec(location.hash);
+    if (!match || Number(match[1]) > slides.length) return {index:0, step:null};
+    return {index:Number(match[1]) - 1, step:match[2] ? Number(match[2]) - 1 : null};
   }
 
   function focusSlide() {
     const heading = slides[current].querySelector('h1,h2') || slides[current];
     if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
     heading.focus({preventScroll:true});
+  }
+
+  function setDiagramZoom(enabled, focusButton = false) {
+    const slide = slides[current];
+    const button = slide?.querySelector('.diagram-zoom');
+    if (!button) return;
+    slide.classList.toggle('diagram-focused', enabled);
+    button.setAttribute('aria-pressed', String(enabled));
+    button.textContent = enabled ? '返回全页' : '放大图解';
+    button.title = enabled ? '返回全页（Z 或 Esc）' : '放大图解（Z）';
+    stage.scrollTop = 0;
+    if (focusButton) button.focus({preventScroll:true});
   }
 
   function renderVoice() {
@@ -86,17 +100,17 @@
   function playVoice({restartEnded = false} = {}) {
     if (!voiceEnabled || current < 0 || document.hidden || openDialog() || voiceState === 'paused') return;
     if (loadedPage !== current || voiceState === 'failed') {
-      const source = slides[current].querySelector('template.narration')?.content.textContent.trim();
-      if (!source) return playbackFailed(false);
-      // Keep only the selected recording decoded, and the large inline text out of audio.src.
+      // Reuse the page's object URL. A decoder can still read an earlier URL after
+      // navigation; the document owns these recordings until the browser unloads it.
       try {
-        const binary = atob(source.slice(source.indexOf(',') + 1));
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i);
-        const previousUrl = trackUrl;
-        trackUrl = URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'}));
-        audio.src = trackUrl;
-        if (previousUrl) URL.revokeObjectURL(previousUrl);
+        if (!trackUrls.has(current)) {
+          const source = slides[current].querySelector('template.narration')?.content.textContent.trim();
+          if (!source) return playbackFailed(false);
+          const binary = atob(source.slice(source.indexOf(',') + 1));
+          const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+          trackUrls.set(current, URL.createObjectURL(new Blob([bytes], {type:'audio/mpeg'})));
+        }
+        audio.src = trackUrls.get(current);
       } catch {
         return playbackFailed(false);
       }
@@ -162,6 +176,11 @@
     if (voiceState === 'blocked') playVoice();
   }
 
+  audio.addEventListener('loadedmetadata', () => {
+    if (loadedPage !== current || !pendingNarrationTime) return;
+    audio.currentTime = pendingNarrationTime;
+    pendingNarrationTime = 0;
+  });
   audio.addEventListener('timeupdate', updateProgress);
   audio.addEventListener('error', () => {
     if (loadedPage === current && voiceEnabled && audio.error) playbackFailed(false);
@@ -175,10 +194,13 @@
     }
   });
 
-  function showPage(index, focusHeading = false) {
+  function showPage(index, focusHeading = false, requestedStep = null) {
     if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
     if (openDialog()) openDialog().close();
     const focusWasOnSlide = slides[current]?.contains(document.activeElement);
+    if (slides[current]?.classList.contains('diagram-focused')) setDiagramZoom(false);
+    const previousReturn = slides[current]?.querySelector('.case-return');
+    if (previousReturn) previousReturn.hidden = true;
     stopVoice();
     loadedPage = -1;
     voiceState = 'ready';
@@ -189,6 +211,10 @@
       slide.classList.toggle('is-current', offset === current);
     });
     const active = slides[current];
+    const step = Number.isInteger(requestedStep) && active.querySelector('[data-path-step="' + requestedStep + '"]');
+    if (step) active.dataset.entryStep = String(requestedStep);
+    else delete active.dataset.entryStep;
+    pendingNarrationTime = step ? Number(step.dataset.cue) : 0;
     active.scrollTop = 0;
     stage.scrollTop = 0;
     window.scrollTo(0, 0);
@@ -200,12 +226,13 @@
       if (Number(button.dataset.slide) === current + 1) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     }
-    const hash = '#' + (current + 1);
+    const hash = '#' + (current + 1) + (step ? '/' + (requestedStep + 1) : '');
     if (location.hash !== hash) {
       try { history.replaceState(null, '', hash); }
       catch { location.hash = hash; }
     }
     if (current === slides.length - 1 && !voiceEnabled) playing = false;
+    document.dispatchEvent(new CustomEvent('brief:case-entry'));
     updateTimer();
     renderVoice();
     playVoice();
@@ -280,7 +307,18 @@
     if (control.disabled) return;
     if (control.hasAttribute('data-slide')) {
       event.preventDefault();
-      showPage(Number(control.dataset.slide) - 1, true);
+      const mapPage = current + 1;
+      const policy = control.closest('.policy-bridge')?.querySelector('[role="tabpanel"]:not([hidden]) [data-source-id]')?.dataset.sourceId;
+      const entryStep = control.hasAttribute('data-entry-step') ? Number(control.dataset.entryStep) : null;
+      showPage(Number(control.dataset.slide) - 1, true, entryStep);
+      if (policy) {
+        const back = slides[current].querySelector('.case-return');
+        if (back) {
+          back.dataset.slide = String(mapPage);
+          back.dataset.bridgeEntry = policy;
+          back.hidden = false;
+        }
+      }
       return;
     }
     switch (control.dataset.cmd) {
@@ -288,6 +326,9 @@
       case 'next': showPage(current + 1); break;
       case 'auto': toggleAuto(); break;
       case 'voice': toggleVoice(); break;
+      case 'zoom-diagram':
+        setDiagramZoom(!slides[current].classList.contains('diagram-focused'));
+        break;
       case 'start-voice':
         if (voiceState === 'paused') voiceState = 'ready';
         playVoice({restartEnded:true});
@@ -299,9 +340,20 @@
   });
 
   document.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
-        openDialog() || event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || openDialog()) return;
+    if (event.key === 'Escape' && slides[current].classList.contains('diagram-focused')) {
+      event.preventDefault();
+      setDiagramZoom(false, true);
+      return;
+    }
+    if (event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
     switch (event.key) {
+      case 'z': case 'Z':
+        if (!event.repeat && slides[current].querySelector('.diagram-zoom')) {
+          event.preventDefault();
+          setDiagramZoom(!slides[current].classList.contains('diagram-focused'), true);
+        }
+        break;
       case 'ArrowLeft': case 'PageUp': event.preventDefault(); showPage(current - 1); break;
       case 'ArrowRight': case 'PageDown': event.preventDefault(); showPage(current + 1); break;
       case 'Home': event.preventDefault(); showPage(0); break;
@@ -359,10 +411,11 @@
   window.addEventListener('pageshow', event => {
     if (event.persisted) resumeVisiblePage();
   });
-  window.addEventListener('hashchange', () => {
-    const index = pageFromHash();
-    if (index !== current || location.hash !== '#' + (current + 1)) showPage(index);
-  });
+  function navigateFromLocation() {
+    const {index, step} = readLocation();
+    showPage(index, false, step);
+  }
+  window.addEventListener('hashchange', navigateFromLocation);
   updateFullscreen();
-  showPage(pageFromHash());
+  navigateFromLocation();
 })();

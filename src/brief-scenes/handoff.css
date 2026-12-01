@@ -1,0 +1,36 @@
+.handoff-illustration {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:100%;
+  color:#234d52;
+  font-family:inherit;
+}
+.handoff-illustration .lanxi-packet {
+  transform:translate(101px,168px) rotate(-5deg);
+  transition:transform 640ms cubic-bezier(.27,.14,.16,1);
+}
+.handoff-illustration .lanxi-paper-back {
+  transition:transform 300ms ease-out;
+}
+.handoff-illustration .lanxi-route {
+  opacity:.14;
+  transition:opacity 230ms ease;
+}
+.path-demo[data-current="1"] .handoff-illustration .lanxi-packet {
+  transform:translate(214px,138px) rotate(4deg);
+}
+.path-demo[data-current="2"] .handoff-illustration .lanxi-packet {
+  transform:translate(423px,133px) rotate(-3deg);
+}
+.path-demo[data-current="1"] .handoff-illustration .lanxi-paper-back,
+.path-demo[data-current="2"] .handoff-illustration .lanxi-paper-back {
+  transform:translate(3px,3px);
+}
+.path-demo[data-current="1"] .handoff-illustration .lanxi-route {opacity:.82}
+.path-demo[data-current="2"] .handoff-illustration .lanxi-route {opacity:.36}
+@media(prefers-reduced-motion:reduce) {
+  .handoff-illustration .lanxi-packet,
+  .handoff-illustration .lanxi-paper-back,
+  .handoff-illustration .lanxi-route {transition:none}
+}

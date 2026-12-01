@@ -81,25 +81,34 @@ def overview_case(key, value, label):
             f'<span class="overview-measure">{label}</span><small class="case-caption">{scope}</small></button></div>')
 
 
-def hospital_matrix():
+def hospital_matrix(cases):
     columns = ['住院时', '治疗中', '出院后']
     selected = [
-        (ZHEJIANG, 0, '追踪评估率'), (HUNAN, 1, '每周复筛交班'),
-        (SICHUAN, 2, '跟进居家日志'), (BEIJING, 2, '每周视频回访'), (LANXI, 2, '社区接收处方'),
+        (ZHEJIANG, 0, '追踪评估率', f'{cases[ZHEJIANG]["metrics"][1]["end"]:g}%', '风险患者进一步评估率'),
+        (HUNAN, 1, '每周复筛交班', '周一 → 周二', '复筛后护理交班'),
+        (SICHUAN, 2, '跟进居家日志', '营养百家', '患者提交日志的平台'),
+        (BEIJING, 2, '每周视频回访', '76 人', '术后研究干预组'),
+        (LANXI, 2, '社区接收处方', '16 家', '参与的社区卫生服务机构'),
     ]
-    header = ''.join(f'<span>{phase}</span>' for phase in columns)
+    filters = [(-1, '全部'), *enumerate(columns)]
+    header = ''.join(
+        f'<button type="button" class="matrix-filter" data-stage-filter="{idx}" '
+        f'aria-pressed="{str(idx == -1).lower()}" aria-controls="matrix-rows">'
+        f'{phase}<small>{len(selected) if idx == -1 else sum(row[1] == idx for row in selected)} 家</small></button>'
+        for idx, phase in filters)
     rows = []
-    for key, stage, label in selected:
+    for key, stage, label, evidence, definition in selected:
         name, _, scope, target = CASE_META[key]
         cells = ''.join(
             (f'<span class="matrix-cell selected"><b>{label}</b><small>{phase}</small></span>'
              if i == stage else '<span class="matrix-cell" aria-hidden="true"></span>')
             for i, phase in enumerate(columns))
-        rows.append(f'<button type="button" class="evidence-row" data-slide="{target}" '
+        rows.append(f'<button type="button" class="evidence-row" data-stage="{stage}" data-slide="{target}" '
                     f'aria-label="查看{name}，{columns[stage]}的{label}">'
-                    f'<span class="matrix-name"><b>{name}</b><small>{scope}</small></span>{cells}</button>')
-    return (f'<div class="evidence-matrix"><div class="matrix-head"><span>每院一项代表做法</span>{header}</div>'
-            + ''.join(rows) + '</div>')
+                    f'<span class="matrix-name"><b>{name}</b><small>{scope}</small></span>{cells}'
+                    f'<span class="matrix-proof" id="proof-{key}"><strong>{evidence}</strong><small>{definition}</small></span></button>')
+    return (f'<div class="evidence-matrix"><div class="matrix-head" role="group" aria-label="按代表做法的环节筛选">{header}</div>'
+            '<div id="matrix-rows">' + ''.join(rows) + '</div></div>')
 
 
 def policy_panel(policies, key, topic, goal, css='policy-panel'):
@@ -119,7 +128,7 @@ def chart(metrics):
             rows.append(
                 f'<div class="rate-row" data-year="{year}"><time>{year}</time>'
                 f'<div class="rate-track"><i style="--value:{value:g}%"></i></div><b>{value:g}%</b>'
-                f'<small>{completed:,} / {population:,} 人</small></div>')
+                f'<small><span>完成</span> {completed:,} <span>/ 纳入</span> {population:,} 人</small></div>')
         groups.append(f'<figure class="rate-group"><figcaption>{escape(metric["label"])}</figcaption>'
                       + ''.join(rows) + '</figure>')
     controls = ''.join(f'<label><input type="radio" name="chart-period" value="{value}"'
@@ -129,41 +138,35 @@ def chart(metrics):
             + controls + '</fieldset>' + ''.join(groups) + '</div>')
 
 
-# These scenes illustrate the documented material at each handoff.
-# Text in the frames is generic. No patient results or completion records are implied.
-MATERIAL_SCENES = {
-    'diary': (
-        '<div class="material-scene diary-scene" aria-hidden="true">'
-        '<div class="diary-sheet"><b>康复日志</b><span class="diary-lines"><i></i><i></i><i></i></span>'
-        '<span class="diary-review">医生查看</span></div>'
-        '<div class="guidance-sheet"><b>营养指导</b><i></i><i></i></div></div>'
-    ),
-    'video': (
-        '<div class="material-scene video-scene" aria-hidden="true">'
-        '<div class="video-frame plan-sheet"><b>家庭膳食计划</b><span><i></i><i></i><i></i></span></div>'
-        '<div class="video-frame video-call"><div><b>患者</b><span>居家</span></div>'
-        '<div><b>团队</b><span>视频随访</span></div></div>'
-        '<div class="video-frame review-sheet"><b>随访记录</b><div><span>体重记录</span><i></i></div>'
-        '<div><span>饮食日志</span><i></i></div></div></div>'
-    ),
-    'handoff': (
-        '<div class="material-scene transfer-scene" aria-hidden="true">'
-        '<div class="transfer-line"></div><span class="transfer-origin">病房</span>'
-        '<span class="transfer-destination">社区</span><div class="transfer-packet">'
-        '<span>患者资料</span><span>营养处方</span></div></div>'
-    ),
-}
+SCENE_FOLDER = SRC / 'brief-scenes'
+
+
+def scene_svg(name):
+    return (SCENE_FOLDER / f'{name}.svg').read_text(encoding='utf-8').strip()
+
+
+def case_preview(name, step):
+    # Use the same illustration and pose as the case it opens. A separate SVG
+    # document keeps its paint and clip-path identifiers local to the thumbnail.
+    css = (SCENE_FOLDER / f'{name}.css').read_text(encoding='utf-8')
+    preview = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" class="slide is-current">'
+               f'<style><![CDATA[{css} *{{animation:none!important;transition:none!important}}'
+               f']]></style><g class="path-demo" data-current="{step}">{scene_svg(name)}</g></svg>')
+    encoded = b64encode(preview.encode('utf-8')).decode('ascii')
+    return f'<img class="bridge-case-preview" alt="" src="data:image/svg+xml;base64,{encoded}">'
 
 
 def path_demo(name, scene, steps):
+    # Times correspond to the three spoken actions in each recorded case.
+    cues = {'home': (0, 9.2, 12.5), 'video': (0, 12.6, 14.4), 'handoff': (0, 5.9, 8.6)}
     buttons = []
     for i, (actor, action, detail) in enumerate(steps):
-        buttons.append(f'<button type="button" class="path-stop" data-path-step="{i}" '
+        buttons.append(f'<button type="button" class="path-stop" data-path-step="{i}" data-cue="{cues[scene][i]}" '
                        f'aria-pressed="{str(i == 0).lower()}" aria-label="{actor}，{action}" '
                        f'data-detail="{escape(detail, quote=True)}"><small>{actor}</small><b>{action}</b></button>')
     return (f'<section class="path-demo" data-current="0" aria-label="{name}">'
             f'<div class="path-top"><b>{name}</b><button type="button" data-path-play>演示流程</button></div>'
-            f'{MATERIAL_SCENES[scene]}<div class="path-stops">{"".join(buttons)}</div>'
+            f'<div class="material-scene story-art" aria-hidden="true">{scene_svg(scene)}</div><div class="path-stops">{"".join(buttons)}</div>'
             f'<p class="path-detail" aria-live="off">{escape(steps[0][2])}</p></section>')
 
 
@@ -180,14 +183,16 @@ def pages(policies, cases):
         data.append((kind, name, title, content, source_records(policies, cases, policy_ids, case_ids, note, opinion=kind == "recap")))
 
     stages = [
-        ('住院时', '筛查', '识别营养风险', SCREEN, ZHEJIANG),
-        ('治疗中', '支持', '把营养支持纳入诊疗', CANCER, HUNAN),
-        ('出院后', '接续', '连接医院、社区和家庭', NUTRITION, LANXI),
+        ('住院时', '筛查', '识别营养风险', SCREEN, 8),
+        ('治疗中', '支持', '把营养支持纳入诊疗', CANCER, 8),
+        ('出院后', '接续', '连接医院、社区和家庭', NUTRITION, 9),
     ]
     band = ''.join(
-        f'<section class="overview-stage"><span class="stage-time">{time}</span><h2>{action}</h2>'
+        f'<section class="overview-stage"><span class="stage-time">{time}</span><h2>'
+        f'<button type="button" class="open-stage" data-slide="{page}" data-bridge-entry="{doc}" '
+        f'aria-label="查看{time}的政策与医院做法对照" title="查看政策与医院做法对照">{action}</button></h2>'
         f'<p class="stage-goal">{goal}</p>{publisher(policies, doc)}</section>'
-        for time, action, goal, doc, *_ in stages
+        for time, action, goal, doc, page in stages
     )
     risk_rate = cases[ZHEJIANG]['metrics'][1]['end']
     examples = (overview_case(ZHEJIANG, f'{risk_rate:g}<em>%</em>', '风险患者进一步评估率') +
@@ -199,8 +204,8 @@ def pages(policies, cases):
         [SCREEN, CANCER, NUTRITION], [ZHEJIANG,HUNAN,LANXI],
         '三项政策分别涉及住院筛查、治疗支持和长期营养管理。对应实践取自邵逸夫医院院级研究、湖南放疗示范病房研究、兰溪县域医共体研究。')
 
-    gallery = hospital_matrix()
-    add('gallery', '五院实践', '五家医院，各自做到了哪一步？', gallery,
+    gallery = hospital_matrix(cases)
+    add('gallery', '五院实践', '五家医院，各选一项代表做法', gallery,
         [SCREEN,QUALITY,CANCER,NUTRITION,NETWORK], list(CASE_META),
         '图中标出本简报选取的代表做法。五项材料分别是质控研究、病房实践、院方服务介绍、单中心干预研究及县域医共体研究。各院开展的其他环节可查看原始材料。')
 
@@ -228,15 +233,15 @@ def pages(policies, cases):
         [CANCER],[HUNAN], '示范病房研究报告，NRS 2002 评分 ≥3 分者的 PG-SGA 营养评估率为 100%。病房周一复筛、周二护理交班，持续有风险或干预效果不佳时医生组织多学科查房。')
 
     home_policy = policy_panel(policies, NUTRITION, '推动癌症患者长期营养管理', '国民营养计划 · 医院、社区、家庭', css='policy-banner')
-    diary = path_demo('一份居家日志怎样得到回应', 'diary', [
+    diary = path_demo('一份居家日志怎样得到回应', 'home', [
         ('患者', '提交日志', '回家后，患者在“营养百家”平台记录康复情况。'),
         ('医生', '查看变化', '医生在线查看患者日志，了解近期变化。'),
         ('营养顾问', '调整指导', '营养顾问根据记录，调整给患者的个体化指导。'),
     ])
     platform = '<div class="case-number"><strong class="service-name">营养百家</strong><small>患者使用的线上平台</small></div>'
-    sichuan = f'<section class="case-spread">{case_heading(SICHUAN)}{platform}{diary}</section>'
+    sichuan = f'<section class="case-spread story-stage">{case_heading(SICHUAN)}{platform}{diary}</section>'
     add('home', '居家日志', '回家后，谁来跟进营养日志？', home_policy + sichuan,
-        [NUTRITION],[SICHUAN], '四川省肿瘤医院公开了营养工作室的服务流程。院方材料未披露患者持续提交日志的比例。')
+        [NUTRITION],[SICHUAN], '四川省肿瘤医院公开了营养工作室的服务流程。人物、居家环境与手机日志栏目为流程示意，院方材料未披露日志持续提交比例。')
 
     followup = path_demo('家庭膳食计划怎样随访', 'video', [
         ('出院前', '制定膳食计划', '干预组在出院前收到个体化家庭膳食计划。'),
@@ -245,9 +250,9 @@ def pages(policies, cases):
     ])
     cohort = ('<div class="case-number"><strong>76<em> 人</em></strong><b>研究干预组</b>'
               '<span class="cohort-bar" aria-hidden="true"><i></i></span><small>研究共纳入 152 人</small></div>')
-    beijing = (f'<section class="case-spread">{case_heading(BEIJING)}{cohort}{followup}</section>')
+    beijing = (f'<section class="case-spread story-stage">{case_heading(BEIJING)}{cohort}{followup}</section>')
     add('followup', '术后视频随访', '术后回到家，每周视频跟进什么？', home_policy + beijing,
-        [NUTRITION],[BEIJING], '北京世纪坛医院的研究纳入 152 名老年胃肠道肿瘤手术患者，76 人接受包括家庭膳食计划和每周视频回访的干预。这是研究分组人数。')
+        [NUTRITION],[BEIJING], '北京世纪坛医院的研究纳入 152 名老年胃肠道肿瘤手术患者，76 人接受包括家庭膳食计划和每周视频回访的干预。这是研究分组人数。动画演示出院指导和视频回访，人物与通话界面为示意。')
 
     net_policy = policy_panel(policies, NETWORK, '临床营养纳入医联体建设', '提高下级医院接续治疗能力', css='policy-banner')
     handoff = path_demo('一张处方怎样交给社区', 'handoff', [
@@ -257,35 +262,94 @@ def pages(policies, cases):
     ])
     sites = ('<div class="case-number network-number"><strong>16<em> 家</em></strong><b>社区卫生服务机构</b>'
              '<span class="network-dots" aria-hidden="true">' + '<i></i>' * 16 + '</span></div>')
-    lanxi = f'<section class="case-spread">{case_heading(LANXI)}{sites}{handoff}</section>'
+    lanxi = f'<section class="case-spread story-stage">{case_heading(LANXI)}{sites}{handoff}</section>'
     add('handoff', '基层交接', '出了医院，社区怎么接得住？', net_policy + lanxi,
         [NETWORK],[LANXI], '医院与 16 家社区卫生服务机构组建团队。研究回顾 2022 年的 100 例晚期胃肠道肿瘤术后营养不良患者，50 例接受医共体管理。病例早于 2024 年国家通知。')
 
-    lanes = [
-        ('住院时', [(SCREEN, '入院筛查与评估'), (QUALITY, '提高评估率')],
-         [(3, '邵逸夫', '追踪评估完成率')]),
-        ('治疗中', [(CANCER, '癌症诊疗纳入营养支持')],
-         [(4, '湖南', '每周复筛、交班')]),
-        ('出院后', [(NUTRITION, '长期营养管理'), (NETWORK, '医联体接续')],
-         [(5, '四川', '居家日志'), (6, '北京', '术后视频回访'), (7, '兰溪', '社区交接')]),
-    ]
-    rows = []
-    for phase, docs, examples in lanes:
-        policy_links = ''.join(
-            f'<button type="button" class="cross-doc" data-cmd="sources" data-source-id="{key}">'
-            f'<time>{policies[key]["date"][:4]}</time><span>{label}</span></button>' for key, label in docs)
-        hospital_links = ''.join(
-            f'<button type="button" class="cross-case" data-slide="{page}">'
-            f'<b>{hospital}</b><span>{practice}</span></button>' for page, hospital, practice in examples)
-        rows.append(f'<tr><th scope="row">{phase}</th><td>{policy_links}</td><td>{hospital_links}</td></tr>')
-    summary = ('<table class="policy-crosswalk"><thead><tr><th scope="col">阶段</th>'
-               '<th scope="col">政策条款</th><th scope="col">医院做法</th></tr></thead>'
-               '<tbody>' + ''.join(rows) + '</tbody></table>')
-    add('summary', '政策与实践对照', '五份政策，如何对应五家医院？', summary,
-        [SCREEN,QUALITY,CANCER,NUTRITION,NETWORK], list(CASE_META),
-        '对应关系按政策涉及的服务环节整理。医院研究、服务介绍的发表时间和适用人群各有不同，部分实践早于相应政策。')
+    screening, assessment = cases[ZHEJIANG]['metrics']
+    screened, screened_total = screening['endCount']
+    assessed, risk_count = assessment['endCount']
 
-    assessed, risk_count = cases[ZHEJIANG]['metrics'][1]['endCount']
+    def percentage(metric, total, completed, caption):
+        value = metric['end']
+        return (f'<div class="bridge-metric"><strong>{value:g}<small>%</small></strong>'
+                f'<span>{caption}</span></div>'
+                f'<div class="bridge-meter" style="--bridge-ratio:{value:g}%" aria-hidden="true"><i></i></div>'
+                f'<p class="bridge-denom">{completed:,} / {total:,} 人 · 2024 年</p>')
+
+    def sequence(first, second, first_label, second_label):
+        return (f'<div class="bridge-pair"><div><b>{first}</b><span>{first_label}</span></div>'
+                f'<i aria-hidden="true"></i><div><b>{second}</b><span>{second_label}</span></div></div>')
+
+    ward = sequence('周一', '周二', '营养复筛', '护理交班')
+    diary_case = ('<div class="bridge-journal" aria-label="居家日志的传递流程">'
+                  '<b>患者记录</b><i aria-hidden="true"></i><b>医生查看</b><i aria-hidden="true"></i>'
+                  '<b>顾问指导</b></div>')
+    video_case = ('<div class="bridge-video"><strong>每周视频</strong>'
+                  '<div><span><b>76</b> / 152 人 · 研究干预组</span>'
+                  '<div class="bridge-cohort" aria-hidden="true"><i></i></div></div></div>')
+    transfer = ('<div class="bridge-network"><div><strong>16<small> 家</small></strong>'
+                '<span>社区卫生服务机构</span></div><div class="bridge-sites" aria-hidden="true">'
+                + '<i></i>' * 16 + '</div></div><p class="bridge-denom">病房把患者资料和营养处方交给社区。</p>')
+    indoor = [
+        (SCREEN, '入院筛查', '入院 24 小时内首筛', '临床营养科建设与管理指南',
+         [(ZHEJIANG, '研究统计的肿瘤患者 · 首筛时限未披露', percentage(screening, screened_total, screened, '完成营养筛查'))]),
+        (QUALITY, '营养评估', '提高住院患者营养评估率', '临床营养专业质控目标',
+         [(ZHEJIANG, '研究中筛出营养风险者', percentage(assessment, risk_count, assessed, '得到进一步评估'))]),
+        (CANCER, '治疗支持', '把营养支持纳入癌症诊疗', '癌症防治行动实施方案',
+         [(HUNAN, '放疗示范病房', ward)]),
+    ]
+    aftercare = [
+        (NUTRITION, '长期管理', '推动癌症患者长期营养管理', '国民营养计划',
+         [(SICHUAN, '营养工作室 · 居家日志', diary_case), (BEIJING, '老年胃肠肿瘤术后研究', video_case)]),
+        (NETWORK, '基层接续', '临床营养纳入医联体建设', '进一步推进临床营养工作的通知',
+         [(LANXI, '2022 年病例 · 早于 2024 年通知', transfer)]),
+    ]
+
+    def bridge(name, policies_to_show):
+        tabs, panels = [], []
+        for index, (key, compact, action, document, evidence) in enumerate(policies_to_show):
+            tab_id, panel_id = f'bridge-tab-{key}', f'bridge-panel-{key}'
+            selected = index == 0
+            tabs.append(
+                f'<button role="tab" type="button" id="{tab_id}" data-bridge-tab="{index}" '
+                f'aria-controls="{panel_id}" aria-selected="{str(selected).lower()}" '
+                f'tabindex="{0 if selected else -1}"><time>{policies[key]["date"][:4]}</time>'
+                f'<b class="bridge-wide-action">{action}</b><b class="bridge-compact-action">{compact}</b>'
+                f'<span>{document}</span></button>')
+            hospitals = []
+            for case_id, scope, graphic in evidence:
+                hospital, _, _, page = CASE_META[case_id]
+                artwork = {SICHUAN: ('home', 0), BEIJING: ('video', 1), LANXI: ('handoff', 2)}.get(case_id)
+                preview = case_preview(*artwork) if artwork else ''
+                entry = f' data-entry-step="{artwork[1]}"' if artwork else ''
+                hospitals.append(
+                    f'<article class="bridge-practice" data-bridge-case="{case_id}">'
+                    f'<div class="bridge-evidence-head"><div><small>{scope}</small><h3>{hospital}</h3></div>'
+                    f'<button class="bridge-jump" type="button" data-slide="{page}"{entry} '
+                    f'aria-label="查看{hospital}的案例做法">{preview}<span>看案例</span></button></div>{graphic}</article>')
+            panels.append(
+                f'<div class="bridge-panel" role="tabpanel" id="{panel_id}" aria-labelledby="{tab_id}" '
+                f'data-bridge-panel="{index}"' + ('' if selected else ' hidden') + '>'
+                f'<div class="bridge-practices" data-branches="{len(hospitals)}">{"".join(hospitals)}</div>'
+                '<div class="bridge-source">'
+                f'<span class="bridge-mobile-policy">{action}</span>'
+                f'<button type="button" data-cmd="sources" data-source-id="{key}" '
+                f'aria-label="查看{policies[key]["title"]}的具体条款">查看政策条款</button></div></div>')
+        return (f'<section class="policy-bridge" data-bridge="{name}" aria-label="政策与医院做法交互对照">'
+                '<div class="bridge-toolbar"><span>选择政策</span>'
+                '<button type="button" class="bridge-replay" data-bridge-replay>重播连线</button></div>'
+                '<div class="bridge-graph"><div class="bridge-switch" role="tablist" aria-label="政策选择">'
+                + ''.join(tabs) + '</div><svg class="bridge-wires" aria-hidden="true" focusable="false"></svg>'
+                '<div class="bridge-panels">' + ''.join(panels) + '</div></div></section>')
+
+    add('clinical-map', '院内政策对照', '病房怎样落实营养政策？', bridge('ward', indoor),
+        [SCREEN, QUALITY, CANCER], [ZHEJIANG, HUNAN],
+        '连线按服务环节对照。邵逸夫医院的 2024 年筛查覆盖率统计纳入样本中完成筛查的人数，研究未报告入院 24 小时内完成的比例。2026 年评估质控目标晚于该院样本；图中进一步评估率以筛出营养风险者为分母。湖南的做法来自放疗示范病房。')
+    add('home-map', '院外政策对照', '出院后，谁继续跟进？', bridge('home', aftercare),
+        [NUTRITION, NETWORK], [SICHUAN, BEIJING, LANXI],
+        '长期营养管理与两类不同材料对照：四川院方的居家日志服务，以及北京单中心研究中 76 名干预组患者的每周视频随访。兰溪与 16 家社区卫生服务机构组建团队，研究回顾 2022 年病例，早于 2024 年通知，作为相应环节的先行实践。')
+
     rate = assessed / risk_count
     split = (f'<figure class="opportunity-count"><figcaption>邵逸夫医院 · 2024 年肿瘤患者</figcaption>'
              f'<p><b>{risk_count:,}</b> 名患者筛出营养风险</p>'
@@ -347,17 +411,28 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
                           f'data:audio/mpeg;base64,{encoded}</template>')
         hidden = '' if index == 1 else ' hidden'
         heading = 'h1' if index == 1 else 'h2'
+        expandable = kind in {'screening', 'therapy', 'home', 'followup', 'handoff', 'clinical-map', 'home-map'}
+        controls = ''
+        if expandable:
+            back = ('<button type="button" class="case-return" hidden>返回政策对照</button>'
+                    if kind in {'screening', 'therapy', 'home', 'followup', 'handoff'} else '')
+            controls = (f'<div class="diagram-tools">{back}<button type="button" class="diagram-zoom" '
+                        f'data-cmd="zoom-diagram" aria-pressed="false" aria-controls="diagram-{index}" '
+                        f'title="放大图解（Z）">放大图解</button></div>')
+            content = f'<div class="diagram-view" id="diagram-{index}">{content}</div>'
         slides.append(f'<section class="slide slide-{kind}" data-name="{escape(name)}" aria-labelledby="slide-title-{index}"{hidden}>'
-                      f'<header class="slide-head"><{heading} id="slide-title-{index}">{escape(title)}</{heading}></header>'
+                      f'<header class="slide-head"><{heading} id="slide-title-{index}">{escape(title)}</{heading}>{controls}</header>'
                       f'{content}{sources}{audio_template}</section>')
         links.append(f'<button type="button" data-slide="{index}">{index:02d}　{escape(title)}</button>')
     result = (SRC / 'brief-template.html').read_text(encoding='utf-8')
-    css = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in ('brief.css', 'brief-viz.css', 'brief-summary.css'))
+    css_files = ('brief.css', 'brief-viz.css', 'brief-summary.css', 'brief-crosswalk.css', 'brief-zoom.css',
+                 'brief-story.css', 'brief-scenes/home.css', 'brief-scenes/video.css', 'brief-scenes/handoff.css')
+    css = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in css_files)
     if css.count('BRIEF_FONT_DATA') != 1:
         raise ValueError('Missing or duplicated embedded briefing font')
     font = b64encode((SRC / 'brief-font' / 'noto-sans-sc-presentation.woff2').read_bytes()).decode('ascii')
     css = css.replace('BRIEF_FONT_DATA', f'data:font/woff2;base64,{font}')
-    player = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in ('brief-player.js', 'brief-viz.js'))
+    player = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in ('brief-player.js', 'brief-viz.js', 'brief-crosswalk.js'))
     for key, value in {'BRIEF_CSS':css,
                        'BRIEF_SLIDES':''.join(slides), 'BRIEF_INDEX':''.join(links),
                        'BRIEF_FONT_LICENSE':(SRC / 'brief-font' / 'OFL.txt').read_text(encoding='utf-8'),

@@ -11,8 +11,12 @@
 .evidence-matrix { border-block: 1px solid var(--line) }
 .matrix-head,.evidence-row { display: grid; grid-template-columns: minmax(0,1.38fr) repeat(3,minmax(0,1fr)); gap: 0 }
 .matrix-head { color: var(--muted); font-weight: 650; font-size: clamp(14px,1.1vw,20px) }
-.matrix-head span { padding: .7em .9em; border-inline-start: 1px solid var(--line); text-align: center }
-.matrix-head span:first-child,.matrix-name { text-align: left; border: 0; padding-left: 0 }
+.matrix-filter { display: flex; justify-content: center; align-items: baseline; gap: .45em; padding: .55em .35em; border-inline-start: 1px solid var(--line); font-weight: 670 }
+.matrix-filter:first-child { justify-content: start; border: 0; padding-left: 0 }
+.matrix-filter small { font-size: .75em; font-weight: 520; color: var(--muted) }
+.matrix-filter[aria-pressed="true"] { box-shadow: inset 0 -3px var(--deep); color: var(--deep) }
+.matrix-filter:hover { background: var(--pale) }
+.matrix-name { text-align: left; border: 0; padding-left: 0 }
 .evidence-row { width: 100%; text-align: left; border-top: 1px solid var(--line); padding: 0; color: var(--ink); align-items: stretch }
 .evidence-row:hover { background: #e8f2ed }
 .evidence-row:focus-visible { outline-offset: -3px }
@@ -21,8 +25,8 @@
 .matrix-name small,.matrix-cell small { color: var(--muted); font-size: clamp(12px,.94vw,17px) }
 .matrix-cell { display: grid; place-items: center; border-left: 1px solid var(--line); color: var(--deep) }
 .matrix-cell.selected b { width: 84%; padding: .44em .5em; border-radius: 5px; background: #c4e4da; text-align: center; font-size: clamp(15px,1.27vw,24px); font-weight: 650; line-height: 1.3 }
-.evidence-row:nth-child(2) .selected b { background: #0d5b61; color: white }
-.evidence-row:nth-child(3) .selected b { background: #82c9b9; color: #103e43 }
+.evidence-row[data-stage="0"] .selected b { background: #0d5b61; color: white }
+.evidence-row[data-stage="1"] .selected b { background: #82c9b9; color: #103e43 }
 .matrix-cell small { display: none }
 
 .rate-panel .practice-heading { display: inline-block }
@@ -36,7 +40,7 @@
 .rate-group figcaption { color: var(--ink); font-size: clamp(16px,1.2vw,23px); font-weight: 680; margin-bottom: .18rem }
 .rate-row { display: grid; grid-template-columns: 3.2em 1fr 5.25em; align-items: center; gap: 0 .65em; font-size: clamp(13px,1.02vw,20px); line-height: 1.3 }
 .rate-row time { color: var(--muted) }
-.rate-row b { text-align: right; font-size: 1.2em; color: var(--deep); font-weight: 700 }
+.rate-row b { white-space: nowrap; text-align: right; font-size: 1.2em; color: var(--deep); font-weight: 700 }
 .rate-track { height: .64em; border-radius: 2px; background: #d6e4de; overflow: hidden }
 .rate-track i { display: block; width: var(--value); height: 100%; background: #6ea89b; transform-origin: left }
 .rate-row[data-year="2024"] .rate-track i { background: #087c70 }
@@ -91,7 +95,7 @@
 .diary-lines i,.guidance-sheet i,.plan-sheet i,.review-sheet i { height: 3px; background: #a8c3b9; width: 98%; transform-origin: left }
 .diary-lines i:nth-child(2),.plan-sheet i:nth-child(2) { width: 73% }
 .diary-lines i:nth-child(3),.plan-sheet i:nth-child(3) { width: 87% }
-.diary-review { position: absolute; right: 7%; bottom: 6%; padding: 0 .3em; color: #17685d; background: #d2ecdf; font-size: .78em; opacity: 0 }
+.diary-review { position: absolute; right: 7%; bottom: 6%; padding: 0 .3em; color: #17685d; background: #d2ecdf; font-size: .88em; opacity: 0 }
 .guidance-sheet { position: absolute; left: 60%; display: grid; align-content: center; gap: .3em; width: 27%; height: 70%; padding: .3em .8em; transform: translateX(-35%) scale(.88); opacity: 0; border-top: 3px solid #3c8a77 }
 .guidance-sheet i:last-child { width: 62% }
 .path-demo:is([data-current="1"],[data-current="2"]) .diary-review { opacity: 1 }
@@ -112,10 +116,10 @@
 .path-demo[data-current="0"] .plan-sheet,.path-demo[data-current="1"] .video-call,.path-demo[data-current="2"] .review-sheet { opacity: 1; transform: none }
 .transfer-scene { --doc-width: 21%; --origin: 6% }
 .transfer-line { position: absolute; width: 70%; left: 15%; height: 1px; border-bottom: 2px dashed #99bdb0 }
-.transfer-origin,.transfer-destination { position: absolute; top: 8%; height: 84%; width: 28%; display: flex; align-items: end; justify-content: center; padding-bottom: 1px; border: 1px solid #bccfc4; color: #58736b; font-size: .82em; background: #e2ede6; }
+.transfer-origin,.transfer-destination { position: absolute; top: 8%; height: 84%; width: 28%; display: flex; align-items: end; justify-content: center; padding-bottom: 1px; border: 1px solid #bccfc4; color: #58736b; font-size: .95em; background: #e2ede6; }
 .transfer-origin { left: 4% }.transfer-destination { right: 4% }
 .transfer-packet { position: absolute; z-index: 1; left: var(--origin); width: var(--doc-width); top: 11%; bottom: 27% }
-.transfer-packet span { display: flex; justify-content: center; align-items: center; width: 92%; height: 48%; position: absolute; color: #214841; font-size: .85em; font-weight: 600; border-left: .3em solid #277e70 }
+.transfer-packet span { display: flex; justify-content: center; align-items: center; width: 92%; height: 48%; position: absolute; color: #214841; font-size: .99em; font-weight: 600; border-left: .3em solid #277e70 }
 .transfer-packet span:first-child { top: 0; left: 0 }
 .transfer-packet span:last-child { bottom: 0; right: -14%; background: #f6faf6; border-left-color: #6d9c87 }
 .path-demo[data-current="1"] .transfer-packet { left: 39% }
@@ -159,20 +163,97 @@
   .overview-case .overview-figure { font-size: clamp(24px,5.6vw,32px) }
   .overview-case .overview-measure { font-size: 14px }
   .overview-case .case-caption { font-size: 12px }
-  .evidence-row,.matrix-head { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) }
-  .matrix-head span:nth-child(n + 2) { display: none }
-  .matrix-head::after { content: "环节与做法"; padding: .7em .5em; text-align: right }
+  .evidence-row { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) }
+  .matrix-head { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px }
+  .matrix-filter,.matrix-filter:first-child { display: grid; justify-content: center; gap: 0; padding: .4em .1em; border: 0; text-align: center }
   .matrix-cell:not(.selected) { display: none }
   .matrix-cell.selected { align-content: center; padding: 5px 0 5px .5em; justify-items: end }
   .matrix-cell.selected small { display: block; grid-row: 1; color: var(--muted) }
   .matrix-cell.selected b { background: transparent !important; color: var(--deep) !important; width: auto; text-align: right; font-size: 14px; padding: .15em 0 }
   .matrix-name { padding-block: .55rem }
   .path-stop b { font-size: 14px }
-  .material-scene { height: 67px; margin: 6px 0; font-size: 11px }
+  .material-scene { height: clamp(90px,12vh,112px); margin: 8px 0; font-size: 14px }
   .video-frame { width: 78% }
   .diary-sheet { width: 61%; padding-inline: .5em }
   .guidance-sheet { left: 61%; width: 34% }
   .transfer-packet { --doc-width: 23%; --origin: 5% }
   .transfer-packet span { font-size: .92em }
   .path-detail { min-height: 3.5em }
+}
+
+/* Projected content uses the width of the stage. Small controls stay outside the diagrams. */
+@media(min-width:761px) {
+  .overview-case .overview-figure { font-size: clamp(40px,4.7vw,84px); line-height: 1.12 }
+  .overview-case .overview-measure { font-size: clamp(18px,1.6vw,30px) }
+  .overview-case .case-caption { font-size: clamp(14px,1.22vw,21px) }
+  .case-jump h3 { font-size: clamp(22px,2.18vw,41px) }
+  .overview-case:focus-within { background: var(--measure-surface) }
+  .matrix-head { font-size: clamp(17px,1.62vw,30px) }
+  .matrix-name { padding-block: clamp(8px,1.4vh,19px) }
+  .matrix-name b { font-size: clamp(21px,1.95vw,36px) }
+  .matrix-name small { font-size: clamp(14px,1.14vw,21px) }
+  .matrix-cell.selected b { font-size: clamp(18px,1.65vw,31px); padding-block: .55em }
+  .evidence-matrix[data-filtered] .matrix-name { padding-block: clamp(12px,2.3vh,30px) }
+  .evidence-matrix[data-filtered] .matrix-cell.selected b { font-size: clamp(21px,2vw,37px) }
+  .detail-layout { grid-template-columns: minmax(0,.69fr) minmax(0,1.31fr) }
+  .year-picker span { min-width: 4em; padding: .36em .65em; font-size: clamp(17px,1.37vw,25px); text-align: center }
+  .rate-group { gap: .3em }
+  .rate-group figcaption { font-size: clamp(20px,1.75vw,32px) }
+  .rate-row { grid-template-columns: 2.7em minmax(0,1fr) 5.75em; font-size: clamp(18px,1.55vw,28px) }
+  .rate-row b { font-size: 1.47em; line-height: 1.15; letter-spacing: -.035em }
+  .rate-track { height: .78em }
+  .rate-row small { font-size: .92em; color: var(--deep); font-weight: 620 }
+  .rate-row small span { color: var(--muted); font-weight: 470 }
+  .year-picker input:checked + span { box-shadow: inset 0 -2px #82b8a9 }
+  .week-rail :is(time,span) { font-size: clamp(16px,1.45vw,27px) }
+  .week-rail b { font-size: clamp(19px,1.96vw,34px) }
+  .ward-stat strong,.case-number strong { font-size: clamp(55px,6.3vw,110px) }
+  .ward-stat b,.case-number b { font-size: clamp(19px,1.58vw,29px) }
+  .ward-stat small,.case-number small { font-size: clamp(14px,1.24vw,22px) }
+  .ward-stat .region-label { color: var(--muted) }
+  .case-spread { grid-template-columns: minmax(0,.52fr) minmax(0,1.58fr); gap: 0 var(--gap); padding: clamp(16px,2.1vw,36px); background: linear-gradient(90deg,#e4f0e9 0 25%,#f8fbf9 25%) }
+  .case-spread .practice-heading h3 { font-size: clamp(24px,2.3vw,40px) }
+  .case-number .service-name { font-size: clamp(32px,3.65vw,61px) }
+  .case-spread .case-number { align-self: center }
+  .path-top > b { font-size: clamp(21px,1.9vw,33px) }
+  .path-top button { min-height: 38px; padding: .3em .72em; font-size: clamp(16px,1.3vw,23px) }
+  .material-scene { height: clamp(119px,19vh,220px); font-size: clamp(17px,1.66vw,30px); margin: .58em 0; border-radius: 7px }
+  .guidance-sheet,.review-sheet { gap: .35em }
+  .diary-lines i,.guidance-sheet i,.plan-sheet i,.review-sheet i { height: max(3px,.19em) }
+  .path-stop { padding: .48em .15em .58em; gap: .2em; border-bottom: 3px solid transparent }
+  .path-stop[aria-pressed="true"] { border-color: var(--accent) }
+  .path-stop small { font-size: clamp(15px,1.3vw,23px) }
+  .path-stop b { font-size: clamp(19px,1.72vw,31px) }
+  .path-detail { font-size: clamp(18px,1.48vw,27px); min-height: 2.25em; margin-top: .55em; padding-top: .5em }
+  .overview-stage:has(:focus-visible) { box-shadow: inset 0 -5px var(--stage-ink) }
+}
+@media (max-width:760px) {
+  .matrix-cell.selected b { font-size: clamp(15px,3.6vw,20px) }
+  .path-top button,.year-picker span { min-height: 36px; display: grid; place-items: center }
+  .matrix-filter { min-height: 44px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .evidence-row:hover .matrix-cell.selected b,.evidence-row:focus-visible .matrix-cell.selected b { box-shadow: inset 0 -3px var(--accent) }
+}
+
+/* A stage selection opens the evidence for that subset of hospitals. */
+.matrix-proof { display: none }
+.evidence-matrix[data-filtered] .evidence-row {
+  grid-template-columns: minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);align-items: center;gap: 1rem;
+}
+.evidence-matrix[data-filtered] .matrix-cell:not(.selected) { display: none }
+.evidence-matrix[data-filtered] .matrix-cell.selected { border: 0 }
+.evidence-matrix[data-filtered] .matrix-cell.selected small { display: none }
+.evidence-matrix[data-filtered] .matrix-proof { display: grid; justify-items: start; gap: .15rem; padding: .65rem 0 .65rem 1rem; border-left: 1px solid var(--line) }
+.matrix-proof strong { font-size: clamp(22px,2.7vw,48px); line-height: 1.25; color: var(--deep); font-weight: 680 }
+.matrix-proof small { font-size: clamp(13px,1.25vw,22px); line-height: 1.45; color: var(--muted) }
+@media(max-width:600px) {
+  .evidence-matrix[data-filtered] .evidence-row { grid-template-columns: minmax(0,1.13fr) minmax(0,1fr); gap: .15rem .5rem; padding: .75rem 0 }
+  .evidence-matrix[data-filtered] .matrix-name { grid-column: 1; padding: 0 }
+  .evidence-matrix[data-filtered] .matrix-cell.selected { grid-column: 1; justify-items: start; padding: 0 }
+  .evidence-matrix[data-filtered] .matrix-proof { grid-area: 1 / 2 / span 2; justify-self: stretch; align-self: stretch; align-content: center; padding: .35rem .25rem .35rem .65rem }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .evidence-matrix[data-filtered] .matrix-proof { animation: evidence-open .3s ease-out both }
+  @keyframes evidence-open { from { opacity: .2; transform: translateY(5px) } to { opacity: 1; transform: none } }
 }

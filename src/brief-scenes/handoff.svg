@@ -1,0 +1,113 @@
+<svg class="clinical-scene handoff-illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="lanxi-art-title">
+  <title id="lanxi-art-title">兰溪病房将患者资料和营养处方交给社区卫生服务站</title>
+  <defs>
+    <pattern id="lanxi-ward-floor" width="29" height="13" patternUnits="userSpaceOnUse"><path d="M0 13h29m-10 0 8-13" fill="none" stroke="#d4e6db" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="640" height="275" rx="12" fill="#f1f6ee"/>
+  <path d="M0 166Q77 156 145 166t122 0q98-19 177-7t196-6v100H0" fill="#e0ede3"/>
+  <path d="M0 211h640v64H0" fill="#e6ecdf"/>
+  <path d="m0 250 188-44h266l186 44v25H0Z" fill="#f9f7e9"/>
+  <g fill="none" stroke="#d6dac8" stroke-width="1.5" stroke-linecap="round">
+    <path d="m255 225 24-5 15 1m81 14 19 1 12 3m-131 15 24-3 23 1m23-31 19 1m-119 15 13-4"/>
+  </g>
+  <!-- The building on the left is a ward cutaway: a bed, a rail and its nursing station. -->
+  <g stroke="#30585a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M17 220V43h220v177" fill="#eff7f1" stroke-width="2"/>
+    <path d="M17 43h220v9H17Z" fill="#b7d7c4" stroke-width="1.4"/>
+    <path d="M20 54h214v10H20Z" fill="#e1eee5" stroke="none"/>
+    <path d="M17 200h220v20H17Z" fill="#d9e8d9" stroke-width="1.5"/>
+    <path d="M17 220h220l-12 10H8Z" fill="#dde9d9" stroke-width="1.5"/>
+    <path d="M9 229h216l12-9H17Z" fill="url(#lanxi-ward-floor)" stroke="none"/>
+    <rect x="32" y="72" width="95" height="46" rx="2.5" fill="#cce2de" stroke-width="1.8"/>
+    <path d="M37 77h85v35H37Z" fill="#ecf7ed" stroke="none"/>
+    <path d="m37 105 19-20 18 16 12-11 17 12 19-8v18H37Z" fill="#d0e5d9" stroke="none"/>
+    <path d="M80 74v41m-46 0h91" fill="none" stroke-width="1.4"/>
+    <rect x="145" y="62" width="70" height="19" rx="3" fill="#d2e9da" stroke="none"/>
+    <text x="180" y="75.7" text-anchor="middle" fill="#30585a" stroke="none" font-size="12" font-weight="650">住院病房</text>
+    <path d="M27 179h69v14H27Z" fill="#94bbac" stroke-width="1.5"/>
+    <path d="M29 157v33m66-20v21" fill="none" stroke-width="3"/>
+    <path d="M31 176v-9q1-6 9-5l21 3 13 2q12 0 18 7v5H31Z" fill="#eeeedd" stroke-width="1.5"/>
+    <path d="m62 165 14 2q13 0 17 7v6H57Z" fill="#92c8b6" stroke-width="1.2"/>
+    <path d="M30 193v10m60-10v10M107 130v58m-7 4 7-4 8 4m-14-61h11" fill="none" stroke-width="1.8"/>
+    <rect x="100" y="134" width="9" height="13" rx="2" fill="#c8dfca" stroke-width="1.2"/>
+    <path d="M105 147v7q-1 6-5 8" fill="none" stroke-width="1"/>
+  </g>
+  <!-- The receiving institution has a street entrance, canopy, clinic sign and a window. -->
+  <g stroke="#30585a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M409 219V69h209v150Z" fill="#fbf7e8" stroke-width="2"/>
+    <path d="m397 76 28-27h172l31 27Z" fill="#91beac" stroke-width="2"/>
+    <path d="M397 76h231v7H397Z" fill="#528c7d" stroke-width="1.6"/>
+    <rect x="493" y="89" width="114" height="24" rx="3" fill="#d5e9d9" stroke-width="1.5"/>
+    <text x="550" y="106.2" text-anchor="middle" fill="#2c5154" stroke="none" font-size="15" font-weight="650">社区卫生服务站</text>
+    <path d="M478 218v-95h49v95Z" fill="#bad8ca" stroke-width="1.6"/>
+    <path d="M484 129h37v86h-37Z" fill="#eaf2e6" stroke-width="1.4"/>
+    <path d="M487 132h31v46h-31Z" fill="#ccdfd3" stroke="none"/>
+    <path d="m518 135-28 38m11-7 15-20" stroke="#e3ede0" stroke-width="2"/>
+    <path d="M514 186v7" stroke-width="2"/>
+    <rect x="539" y="129" width="62" height="43" rx="2" fill="#bad4c6" stroke-width="1.5"/>
+    <path d="M543 133h54v33h-54Z" fill="#d9e8df" stroke="none"/>
+    <path d="M569 131v37m-29-18h59" fill="none" stroke-width="1.2"/>
+    <path d="M410 211h64m55 0h88" fill="none" stroke="#b1cbb9" stroke-width="2"/>
+    <path d="M404 220h218l5 7H398Z" fill="#c7dac8" stroke-width="1.5"/>
+  </g>
+  <!-- Low landscaping anchors the outdoor space without competing with the transfer. -->
+  <g stroke="#6c9783" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M267 196v-52m0 24-7-8m7 0 7-8" fill="none" stroke="#729381" stroke-width="2.3"/>
+    <path d="M268 119c-9 1-17 20-14 30-7 10-2 19 11 19 16 1 23-9 15-23 0-12-6-27-12-26Z" fill="#bbd8bf"/>
+    <path d="M267 190v-44m0 20-7-6m7-4 7-5" fill="none"/>
+    <path d="M246 204h43" fill="none" stroke="#b2c9b0"/>
+    <path d="M587 215q-5-13-1-18 4-5 8 2-1-16 6-20 6 0 5 15 5-7 8-3 5 6-4 24" fill="#9dc7a9"/>
+    <path d="M584 214h29l-4 14h-20Z" fill="#d4bd97"/>
+  </g>
+  <!-- Neutral workstation, showing entries rather than recreating a hospital software screen. -->
+  <g stroke="#30585a" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M50 194h90v27H50Z" fill="#accdba" stroke-width="1.8"/>
+    <path d="M46 190h98v7H46Z" fill="#e5ddc0" stroke-width="1.6"/>
+    <rect x="68" y="143" width="54" height="37" rx="3" fill="#5a8983" stroke-width="1.8"/>
+    <rect x="72" y="147" width="46" height="26" rx="1" fill="#eaf4e5" stroke-width="1"/>
+    <path d="M79 153h21m-21 6h32m-32 6h25" stroke="#70a494" stroke-width="2"/>
+    <path d="M92 180v7m-10 2h27" stroke-width="2"/>
+  </g>
+  <!-- Ward nurse, facing the recipient. -->
+  <g stroke="#234d52" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m152 178 28-1-2 28 4 20-8 2-8-28-3-6-1 34h-10l-3-26Z" fill="#426e71"/>
+    <path d="m152 224 10 0 3 7h-18q-1-4 5-7Zm22 0 8-2 7 6q2 3-2 4l-12-1Z" fill="#335759"/>
+    <path d="M157 126q-11 3-15 13l-7 35 12 3 1 13q14 5 36-2l-4-27 1-24q-1-9-13-12Z" fill="#fcf9e9"/>
+    <path d="m157 126 5 12 5-7 5 8 4-10" fill="#bfdcd0" stroke-width="1.4"/>
+    <path d="M165 136v48m-12-23h9v8h-9Z" fill="none" stroke="#8daea1" stroke-width="1.4"/>
+    <path d="M164 117v11q4 6 9 0l-3-10" fill="#eab18e"/>
+    <path d="M151 110q-3-13 10-16 12-3 16 9l2 9 3 3-3 3q0 8-9 8-9-2-13-9Z" fill="#edb994"/>
+    <path d="M151 114q-10-3-8-12 0-5 5-7-1-7 11-10 14-2 18 12-1 6-8 6l-6-5q-1 10-9 15v4l-4-3Z" fill="#356163"/>
+    <path d="M151 91q4-10 16-8l8 7-5 5q-8-6-18 2Z" fill="#fff9e9" stroke-width="1.5"/>
+    <path d="M173 109h2m-1 8 3-1" fill="none" stroke-width="1.1"/>
+    <path d="m141 154-3 17 12 5 3-6-6-4 2-9" fill="#f5bc99" stroke-width="1.6"/>
+    <path d="m174 138 10 17 22-8 4 6-25 14q-6 2-11-4l-8-14" fill="#c8e2d2"/>
+    <path d="m204 148 9-3 5 2-2 2 6 0q1 4-5 6l-8 1Z" fill="#edb994" stroke-width="1.5"/>
+  </g>
+  <!-- Community health worker extends one hand to receive the same packet. -->
+  <g stroke="#234d52" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m466 181 27 1 4 42-9 2-7-31-7 32h-10l1-24Z" fill="#527677"/>
+    <path d="m464 224 10 1 1 7h-18q-2-4 7-8Zm23 0 10-1 6 7q1 2-4 3l-12-2Z" fill="#335759"/>
+    <path d="m470 127-10 8-6 12 6 18-1 23q22 7 40-1l-6-42q-3-14-14-18Z" fill="#83b9a5"/>
+    <path d="m467 129 5 9 7-7 7 4-4-8" fill="#edf0dc" stroke-width="1.4"/>
+    <path d="m481 141 2 33m4-23h7l1 6h-8Z" fill="none" stroke="#477d71" stroke-width="1.4"/>
+    <path d="m471 119-2 9q7 7 11 0l-2-9" fill="#dc9e7c"/>
+    <path d="M482 111q5-12-4-18-11-5-18 5l-2 9-4 5 3 2q-1 9 8 12 7 1 12-7Z" fill="#e5ad85"/>
+    <path d="M459 102q-4-3-2-8 3-10 16-10 12 0 14 11l-1 14-5 8-3-11q-6-1-9-7-3 4-10 3Z" fill="#365c59"/>
+    <path d="M460 108h2m-3 8 3 1" fill="none" stroke-width="1.1"/>
+    <path d="m462 139-8 15-16-8-4 8 21 13q4 2 8-2l11-14" fill="#c5decd"/>
+    <path d="m438 146-10-3-4 1 2 2-6-1q-2 4 4 7l12 3Z" fill="#e5ad85" stroke-width="1.5"/>
+    <path d="m486 141 7 16-9 15 4 5q4 1 7-3l8-14-6-20" fill="#82b69e" stroke-width="1.6"/>
+    <path d="m484 171-4 5 1 6 5-1 4-6" fill="#e5ad85" stroke-width="1.4"/>
+  </g>
+  <!-- Only the record travels. Buildings, people and the street remain stable reference points. -->
+  <path class="lanxi-route" d="M225 152Q268 125 314 150t105-1" fill="none" stroke="#79aa96" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
+  <g class="lanxi-packet" stroke="#295558" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+    <g class="lanxi-paper-back"><path d="m-28-20 40-4 4 41-40 3Z" fill="#c7decb"/><path d="m-22-14 20-2" fill="none" stroke="#85a995" stroke-width="1.4"/></g>
+    <path d="M-24-17h35l10 9v29h-45Z" fill="#fffbed"/>
+    <path d="M11-17v9h10" fill="#e4ead4" stroke-width="1.3"/>
+    <path d="M-17-9h18m-18 5h23" fill="none" stroke="#93b4a1" stroke-width="1.7"/>
+    <path d="M-29 0h16l5 4h34l-4 19h-47Z" fill="#9cc9ac"/>
+    <path d="M-20 10h28m-28 5h17" fill="none" stroke="#497e70" stroke-width="1.6"/>
+  </g>
+</svg>

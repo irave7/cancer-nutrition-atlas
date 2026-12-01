@@ -4,20 +4,64 @@
   const stage = document.getElementById('slides');
   const audio = document.getElementById('voice-track');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cueTimes = {
-    'slide-home': [0, 9.2, 12.5],
-    'slide-followup': [0, 12.6, 14.4],
-    'slide-handoff': [0, 5.9, 8.6]
-  };
+  const matrix = stage.querySelector('.evidence-matrix');
+  const chart = stage.querySelector('.rate-chart');
   let diagram = null;
   let steps = [];
   let cues = [];
   let timer = 0;
+  let sequencePaused = false;
   let manual = false;
   let arrivedSlide = null;
   let week = null;
   let weekStops = [];
   let weekStep = -1;
+  let viewedYear = 'both';
+
+  function filterCases(value) {
+    for (const button of matrix.querySelectorAll('[data-stage-filter]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.stageFilter === value));
+    }
+    matrix.toggleAttribute('data-filtered', value !== '-1');
+    for (const row of matrix.querySelectorAll('.evidence-row')) {
+      row.hidden = value !== '-1' && row.dataset.stage !== value;
+      if (value === '-1') row.removeAttribute('aria-describedby');
+      else row.setAttribute('aria-describedby', row.querySelector('.matrix-proof').id);
+    }
+  }
+
+  function showFullComparison() {
+    if (arrivedSlide?.contains(matrix)) filterCases('-1');
+    if (arrivedSlide?.contains(chart)) {
+      chart.querySelector('[value="both"]').checked = true;
+      viewedYear = 'both';
+    }
+  }
+
+  matrix.addEventListener('click', event => {
+    const filter = event.target.closest('[data-stage-filter]');
+    if (!filter || filter.getAttribute('aria-pressed') === 'true') return;
+    document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+    filterCases(filter.dataset.stageFilter);
+  });
+
+  chart.addEventListener('change', event => {
+    const input = event.target.closest('[name="chart-period"]');
+    if (!input) return;
+    const nextYear = input.value;
+    document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+    if (!motion.matches && nextYear !== 'both') {
+      for (const group of chart.querySelectorAll('.rate-group')) {
+        const bar = group.querySelector('[data-year="' + nextYear + '"] .rate-track i');
+        const previous = group.querySelector('[data-year="' + viewedYear + '"] .rate-track i');
+        const start = previous?.style.getPropertyValue('--value') || '0%';
+        const end = bar.style.getPropertyValue('--value');
+        bar.getAnimations().forEach(animation => animation.cancel());
+        bar.animate([{width:start}, {width:end}], {duration:580, easing:'cubic-bezier(.22,.68,.28,1)'});
+      }
+    }
+    viewedYear = nextYear;
+  });
 
   function select(index) {
     diagram.dataset.current = String(index);
@@ -28,15 +72,17 @@
   function stopSequence() {
     clearTimeout(timer);
     timer = 0;
+    sequencePaused = false;
     if (diagram) {
       const button = diagram.querySelector('[data-path-play]');
       button.textContent = diagram.dataset.current === '0' ? '演示流程' : '重播流程';
     }
   }
 
-  function runSequence() {
+  function runSequence(resume = false) {
+    const start = resume ? Number(diagram.dataset.current) : 0;
     stopSequence();
-    select(0);
+    select(start);
     function next() {
       const index = Number(diagram.dataset.current) + 1;
       select(index);
@@ -75,6 +121,7 @@
     if (current === arrivedSlide) return;
     stopSequence();
     arrivedSlide = current;
+    showFullComparison();
     manual = false;
     week = current?.querySelector('.week-rail') || null;
     weekStep = -1;
@@ -83,14 +130,16 @@
     diagram = current?.querySelector('.path-demo') || null;
     if (!diagram) return;
     steps = Array.from(diagram.querySelectorAll('[data-path-step]'));
-    cues = Object.entries(cueTimes).find(([name]) => current.classList.contains(name))[1];
+    cues = steps.map(button => Number(button.dataset.cue));
     diagram.querySelector('.path-detail').setAttribute('aria-live', 'off');
-    select(0);
+    const entry = Number(current.dataset.entryStep || 0);
+    select(entry);
     stopSequence();
-    if (!document.documentElement.classList.contains('voice-enabled') && !motion.matches && !document.hidden) runSequence();
+    if (!current.hasAttribute('data-entry-step') && !document.documentElement.classList.contains('voice-enabled') && !motion.matches && !document.hidden) runSequence();
   }
 
   function resumeAudio() {
+    showFullComparison();
     if (!diagram) return;
     manual = false;
     stopSequence();
@@ -104,17 +153,29 @@
     inspect();
     if (button.hasAttribute('data-path-step')) {
       stopSequence();
-      select(Number(button.dataset.pathStep));
+      const step = Number(button.dataset.pathStep);
+      select(step);
+      try {
+        history.replaceState(null, '', '#' + Number(document.getElementById('current-page').textContent) + '/' + (step + 1));
+      } catch { /* Some local file viewers disallow history updates. */ }
       stopSequence();
     } else if (timer) {
       stopSequence();
+      sequencePaused = true;
+      diagram.querySelector('[data-path-play]').textContent = '继续演示';
     } else {
-      runSequence();
+      runSequence(sequencePaused);
     }
   });
 
   // The player owns navigation and the voice preference, including mobile swipe
   // and deep links. Observe its visible slide instead of maintaining a second index.
+  document.addEventListener('brief:case-entry', () => {
+    if (!arrivedSlide || arrivedSlide.hidden || !diagram) return;
+    stopSequence();
+    manual = false;
+    select(Number(arrivedSlide.dataset.entryStep || 0));
+  });
   const slides = new MutationObserver(enterSlide);
   for (const slide of stage.querySelectorAll(':scope > .slide')) {
     slides.observe(slide, {attributes: true, attributeFilter: ['hidden']});
