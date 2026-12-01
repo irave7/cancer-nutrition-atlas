@@ -38,7 +38,9 @@
       const mobile = compact.matches;
       const x1 = (mobile ? tab.left + tab.width / 2 : tab.right) - bounds.left;
       const y1 = (mobile ? tab.bottom : tab.top + tab.height / 2) - bounds.top;
-      const destinations = Array.from(panels[current].querySelectorAll('.bridge-practice'), card => {
+      const visibleCards = [...panels[current].querySelectorAll('.bridge-practice')].filter(card =>
+        !tabs[current].closest('[data-build-state="pending"]') && !card.closest('[data-build-state="pending"]'));
+      const destinations = visibleCards.map(card => {
         const rect = card.getBoundingClientRect();
         return {x:rect.left - bounds.left, y:rect.top + rect.height / 2 - bounds.top};
       });
@@ -98,19 +100,10 @@
     }
     function inspect(index) {
       manual = true;
-      document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+      const targets = [tabs[index], ...panels[index].querySelectorAll('.bridge-practice, [data-build]')];
+      document.dispatchEvent(new CustomEvent('brief:inspect-diagram', {detail:{targets,time:cues[bridge.dataset.bridge][index]}}));
       select(index, true);
-      if (document.documentElement.classList.contains('voice-enabled')) seekSelectedPolicy();
     }
-    document.addEventListener('click', event => {
-      const link = event.target.closest('[data-bridge-entry]');
-      if (!link) return;
-      const index = tabs.findIndex(tab => tab.id === 'bridge-tab-' + link.dataset.bridgeEntry);
-      if (index < 0) return;
-      // The main player handles data-slide and the visibility observer resets
-      // normal navigation before we activate the policy requested on the cover.
-      setTimeout(() => { if (!slide.hidden) inspect(index); }, 0);
-    });
     tablist.addEventListener('keydown', event => {
       const index = tabs.indexOf(event.target);
       if (index === -1) return;
@@ -130,18 +123,41 @@
     for (const [index,tab] of tabs.entries()) tab.addEventListener('click', () => inspect(index));
     bridge.querySelector('[data-bridge-replay]').addEventListener('click', () => inspect(current));
 
-    function followVoice() {
-      if (slide.hidden || !audio || audio.paused || manual || document.hidden) return;
+    function showTime(time) {
       const times = cues[bridge.dataset.bridge];
       let index = 0;
-      for (let i=1; i<times.length; i++) if (audio.currentTime >= times[i]) index=i;
+      for (let i=1; i<times.length; i++) if (time + .015 >= times[i]) index=i;
       select(index);
       if (bridge.dataset.bridge === 'home' && index === 0) {
         const examples = panels[0].querySelectorAll('.bridge-practice');
-        examples[0].toggleAttribute('data-speaking', audio.currentTime>=4.66 && audio.currentTime<7.68);
-        examples[1].toggleAttribute('data-speaking', audio.currentTime>=7.68);
+        examples[0].toggleAttribute('data-speaking', time>=4.66 && time<7.68);
+        examples[1].toggleAttribute('data-speaking', time>=7.68);
       }
     }
+    function followVoice() {
+      if (!slide.hidden && audio && !audio.paused && !manual && !document.hidden) showTime(audio.currentTime);
+    }
+    function enterPolicy() {
+      if (slide.hidden) return;
+      manual = false;
+      showTime(Number(slide.dataset.revealTime || 0));
+      const selected = tabs.findIndex(tab => tab.id === 'bridge-tab-' + slide.dataset.entryPolicy);
+      if (selected >= 0) {
+        // The user followed a policy link and expects its associated examples straight away.
+        inspect(selected);
+      } else {
+        animateConnection();
+      }
+    }
+    document.addEventListener('brief:case-entry', enterPolicy);
+    document.addEventListener('brief:reveal-sync', ({detail}) => {
+      if (detail.slide !== slide) return;
+      if (['manual','silent','entry','resume','voice'].includes(detail.reason)) {
+        manual = detail.reason === 'manual';
+        showTime(detail.time);
+      }
+      queueDraw();
+    });
     audio.addEventListener('playing', () => {
       if (!slide.hidden) {
         if (manual) seekSelectedPolicy();
@@ -155,11 +171,7 @@
     resize.observe(graph);
     resize.observe(tablist);
     for (const panel of panels) resize.observe(panel);
-    const visibility = new MutationObserver(() => {
-      if (!slide.hidden) {manual=false;select(0,true);followVoice()}
-    });
-    visibility.observe(slide, {attributes:true,attributeFilter:['hidden']});
     document.fonts.ready.then(queueDraw);
-    if (!slide.hidden) animateConnection();
+    if (!slide.hidden) enterPolicy();
   }
 })();

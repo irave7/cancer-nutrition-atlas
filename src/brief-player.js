@@ -18,7 +18,7 @@
   let voiceEnabled = true;
   let voiceState = 'ready';
   let loadedPage = -1;
-  let pendingNarrationTime = 0;
+  let pendingNarrationTime = null;
   const trackUrls = new Map();
   let playRequest = 0;
   const dialogs = [byId('index-dialog'), byId('source-dialog')];
@@ -35,6 +35,8 @@
   let current = -1;
   let playing = false;
   let timer = 0;
+  let silentClock = null;
+  const reveal = createBriefReveal();
   let immersiveFallback = false;
   let touchStart = null;
 
@@ -90,6 +92,14 @@
     const slide = slides[current];
     const button = slide?.querySelector('.diagram-zoom');
     if (!button) return;
+    if (enabled) {
+      // A direct request to inspect an illustration should expose its controls,
+      // including when the narrator is still introducing the page.
+      const targets = [...slide.querySelectorAll('.path-stop, .rate-group, [data-ward-step], .bridge-panel:not([hidden]) .bridge-practice')];
+      if (targets.some(el => el.closest('[data-build-state="pending"]'))) {
+        document.dispatchEvent(new CustomEvent('brief:inspect-diagram', {detail:{targets}}));
+      }
+    }
     slide.classList.toggle('diagram-focused', enabled);
     button.setAttribute('aria-pressed', String(enabled));
     button.textContent = enabled ? '返回全页' : '放大图解';
@@ -127,6 +137,14 @@
     syncSpokenCue();
   }
 
+  function seekNarration(seconds) {
+    pendingNarrationTime = Math.max(0, seconds);
+    if (loadedPage === current && audio.readyState >= 1) {
+      audio.currentTime = Math.min(pendingNarrationTime, Number.isFinite(audio.duration) ? audio.duration : Infinity);
+      pendingNarrationTime = null;
+    }
+  }
+
   function playbackFailed(blocked) {
     voiceState = blocked ? 'blocked' : 'failed';
     if (!blocked) {
@@ -157,6 +175,7 @@
     } else if (audio.ended) {
       if (!restartEnded) return;
       audio.currentTime = 0;
+      reveal.follow(0, 'entry', true);
     } else if (!audio.paused) {
       return;
     }
@@ -168,14 +187,40 @@
     });
   }
 
-  function updateTimer() {
+  function silentTime() {
+    return Math.min(silentClock.duration, silentClock.offset +
+      (performance.now() - silentClock.started) * silentClock.duration / durationMs);
+  }
+  function stopSilentClock() {
     clearTimeout(timer);
+    if (!silentClock) return;
+    const time = silentTime();
+    silentClock = null;
+    reveal.follow(time, 'silent');
+  }
+  function tickSilent() {
+    if (!silentClock) return;
+    const time = silentTime(), duration = silentClock.duration;
+    reveal.follow(time, 'silent');
+    if (time >= duration - .012) {
+      silentClock = null;
+      if (current < slides.length - 1) showPage(current + 1);
+      else {playing = false;updateTimer();}
+      return;
+    }
+    const next = Math.min(reveal.nextCue, duration);
+    timer = setTimeout(tickSilent, Math.max(16, (next - time) * durationMs / duration));
+  }
+  function updateTimer() {
+    stopSilentClock();
     root.classList.remove('is-playing');
     if (playing) {
       // Silent playback has a reading timer; narrated playback advances on ended.
       if (!voiceEnabled) {
         if (progress) void progress.offsetWidth;
-        timer = setTimeout(() => showPage(current + 1), durationMs);
+        const duration = Number(slides[current].querySelector('.narration').dataset.duration);
+        silentClock = {started:performance.now(), offset:reveal.time, duration};
+        tickSilent();
       }
       root.classList.add('is-playing');
     }
@@ -192,20 +237,46 @@
     updateTimer();
   }
 
-  document.addEventListener('brief:inspect-diagram', () => {
+  document.addEventListener('brief:inspect-diagram', event => {
     if (voiceEnabled) voiceState = 'paused';
     interruptPlayback();
+    const {targets = [], time} = event.detail || {};
+    reveal.inspect(targets, time);
+    seekNarration(reveal.time);
     renderVoice();
   });
 
+  function stepBuild(delta) {
+    if (voiceEnabled) voiceState = 'paused';
+    interruptPlayback();
+    reveal.move(delta);
+    seekNarration(reveal.time);
+    renderVoice();
+  }
+
+  function toggleBuildAll() {
+    if (reveal.isAll) {
+      reveal.follow(reveal.time, 'entry', true);
+      seekNarration(reveal.time);
+      if (voiceEnabled) {voiceState = 'ready';playVoice({restartEnded:true});}
+    } else {
+      if (voiceEnabled) voiceState = 'paused';
+      interruptPlayback();
+      reveal.showAll();
+    }
+    renderVoice();
+  }
+
   function toggleVoice() {
+    stopSilentClock();
     voiceEnabled = !voiceEnabled;
     if (voiceEnabled) {
+      reveal.follow(reveal.time, 'entry', true);
+      seekNarration(reveal.time);
       if (voiceState === 'paused') voiceState = 'ready';
       playVoice({restartEnded:true});
     } else {
       stopVoice();
-      if (current === slides.length - 1) playing = false;
     }
     renderVoice();
     updateTimer();
@@ -216,10 +287,15 @@
   }
 
   audio.addEventListener('loadedmetadata', () => {
-    if (loadedPage !== current || !pendingNarrationTime) return;
-    audio.currentTime = pendingNarrationTime;
-    pendingNarrationTime = 0;
+    if (loadedPage !== current || pendingNarrationTime === null) return;
+    seekNarration(pendingNarrationTime);
   });
+  function syncRevealToAudio() {
+    if (voiceEnabled && loadedPage === current && pendingNarrationTime === null && audio.readyState >= 1) {
+      reveal.follow(audio.currentTime, 'voice');
+    }
+  }
+  for (const type of ['playing', 'timeupdate', 'seeked', 'ended']) audio.addEventListener(type, syncRevealToAudio);
   audio.addEventListener('timeupdate', updateProgress);
   for (const type of ['playing','timeupdate','seeked','pause']) audio.addEventListener(type, syncSpokenCue);
   audio.addEventListener('error', () => {
@@ -237,7 +313,7 @@
     }
   });
 
-  function showPage(index, focusHeading = false, requestedStep = null) {
+  function showPage(index, focusHeading = false, requestedStep = null, requestedPolicy = '') {
     if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
     if (openDialog()) {
       dialogOpener = null;
@@ -247,6 +323,7 @@
     if (slides[current]?.classList.contains('diagram-focused')) setDiagramZoom(false);
     const previousReturn = slides[current]?.querySelector('.case-return');
     if (previousReturn) previousReturn.hidden = true;
+    stopSilentClock();
     stopVoice();
     loadedPage = -1;
     voiceState = 'ready';
@@ -260,7 +337,14 @@
     const step = Number.isInteger(requestedStep) && active.querySelector('[data-path-step="' + requestedStep + '"]');
     if (step) active.dataset.entryStep = String(requestedStep);
     else delete active.dataset.entryStep;
-    pendingNarrationTime = step ? Number(step.dataset.cue) : 0;
+    reveal.enter(active);
+    const policy = requestedPolicy && active.querySelector('#bridge-tab-' + CSS.escape(requestedPolicy));
+    if (policy) active.dataset.entryPolicy = requestedPolicy;
+    else delete active.dataset.entryPolicy;
+    const entryTime = step ? Math.max(Number(step.dataset.cue), reveal.cueFor(step))
+      : policy ? reveal.cueFor(policy) : 0;
+    pendingNarrationTime = entryTime;
+    if (step || policy) reveal.follow(entryTime, 'entry', true);
     active.scrollTop = 0;
     stage.scrollTop = 0;
     window.scrollTo(0, 0);
@@ -277,8 +361,8 @@
       try { history.replaceState(null, '', hash); }
       catch { location.hash = hash; }
     }
-    if (current === slides.length - 1 && !voiceEnabled) playing = false;
     document.dispatchEvent(new CustomEvent('brief:case-entry'));
+    if (step || policy) reveal.keepBeatVisible();
     updateTimer();
     renderVoice();
     playVoice();
@@ -295,6 +379,8 @@
     if (openDialog() || document.hidden) return;
     if (current === slides.length - 1) showPage(0);
     playing = true;
+    reveal.follow(reveal.time, 'resume', true);
+    if (voiceEnabled && audio.paused && !audio.ended) seekNarration(reveal.time);
     if (voiceState === 'paused') voiceState = 'ready';
     updateTimer();
     playVoice({restartEnded:true});
@@ -385,7 +471,7 @@
       const mapPage = current + 1;
       const policy = control.closest('.policy-bridge')?.querySelector('[role="tabpanel"]:not([hidden]) [data-source-id]')?.dataset.sourceId;
       const entryStep = control.hasAttribute('data-entry-step') ? Number(control.dataset.entryStep) : null;
-      showPage(Number(control.dataset.slide) - 1, true, entryStep);
+      showPage(Number(control.dataset.slide) - 1, true, entryStep, control.dataset.bridgeEntry);
       if (policy) {
         const back = slides[current].querySelector('.case-return');
         if (back) {
@@ -396,6 +482,9 @@
       }
       return;
     }
+    if (control.hasAttribute('data-build-prev')) {stepBuild(-1);return;}
+    if (control.hasAttribute('data-build-next')) {stepBuild(1);return;}
+    if (control.hasAttribute('data-build-all')) {toggleBuildAll();return;}
     switch (control.dataset.cmd) {
       case 'prev': showPage(current - 1); break;
       case 'next': showPage(current + 1); break;
@@ -405,6 +494,8 @@
         setDiagramZoom(!slides[current].classList.contains('diagram-focused'));
         break;
       case 'start-voice':
+        reveal.follow(audio.ended ? 0 : reveal.time, 'resume', true);
+        if (!audio.ended) seekNarration(reveal.time);
         if (voiceState === 'paused') voiceState = 'ready';
         playVoice({restartEnded:true});
         break;
@@ -424,6 +515,10 @@
     }
     if (event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
     switch (event.key) {
+      case '[': case ']':
+        event.preventDefault();
+        if (!event.repeat) stepBuild(event.key === '[' ? -1 : 1);
+        break;
       case 'z': case 'Z':
         if (!event.repeat && slides[current].querySelector('.diagram-zoom')) {
           event.preventDefault();

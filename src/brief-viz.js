@@ -17,7 +17,7 @@
   let weekStops = [];
   let weekStep = -1;
   let viewedYear = 'both';
-  const wardCues = [7.7, 9, 12];
+  const wardCues = [7.68, 9.02, 10.32];
 
   function filterCases(value) {
     for (const button of matrix.querySelectorAll('[data-stage-filter]')) {
@@ -41,8 +41,11 @@
 
   matrix.addEventListener('click', event => {
     const filter = event.target.closest('[data-stage-filter]');
-    if (!filter || filter.getAttribute('aria-pressed') === 'true') return;
-    document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+    if (!filter) return;
+    const rows = [...matrix.querySelectorAll('.evidence-row')].filter(row =>
+      filter.dataset.stageFilter === '-1' || row.dataset.stage === filter.dataset.stageFilter);
+    if (filter.getAttribute('aria-pressed') === 'true' && rows.every(row => !row.closest('[inert]'))) return;
+    document.dispatchEvent(new CustomEvent('brief:inspect-diagram', {detail:{targets:rows}}));
     filterCases(filter.dataset.stageFilter);
   });
 
@@ -50,7 +53,7 @@
     const input = event.target.closest('[name="chart-period"]');
     if (!input) return;
     const nextYear = input.value;
-    document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+    document.dispatchEvent(new CustomEvent('brief:inspect-diagram', {detail:{targets:[...chart.querySelectorAll('.rate-group')]}}));
     animateYears(viewedYear, nextYear);
     viewedYear = nextYear;
   });
@@ -73,16 +76,18 @@
     }
   }
 
-  function selectWard(index) {
-    if (!week || index === weekStep) return;
-    weekStep = index;
-    for (const [i, stop] of weekStops.entries()) {
-      stop.classList.toggle('week-active', i === index);
-      stop.querySelector('[data-ward-step]')?.setAttribute('aria-pressed', String(i === index));
+  function selectWard(index, conditionOnly = false) {
+    if (!week) return;
+    if (index !== weekStep) {
+      weekStep = index;
+      for (const [i, stop] of weekStops.entries()) {
+        stop.classList.toggle('week-active', i === index);
+        stop.querySelector('[data-ward-step]')?.setAttribute('aria-pressed', String(i === index));
+      }
     }
     const detail = arrivedSlide.querySelector('.week-detail');
-    const text = weekStops[index].querySelector('[data-ward-step]')?.dataset.detail;
-    if (detail && text) detail.textContent = text;
+    const text = conditionOnly ? '风险持续，或原有营养干预效果仍需改善。' : weekStops[index].querySelector('[data-ward-step]')?.dataset.detail;
+    if (detail && text && detail.textContent !== text) detail.textContent = text;
   }
 
   function select(index) {
@@ -107,6 +112,7 @@
     select(start);
     function next() {
       const index = Number(diagram.dataset.current) + 1;
+      inspect([steps[index]], cues[index]);
       select(index);
       if (index < steps.length - 1) timer = setTimeout(next, 2200);
       else stopSequence();
@@ -115,28 +121,33 @@
     timer = setTimeout(next, 2200);
   }
 
-  function syncAudio() {
-    if (!audio || audio.paused || manual || document.hidden) return;
+  function showTime(time) {
     if (week) {
-      selectWard(Math.max(0, wardCues.filter(cue => audio.currentTime >= cue).length - 1));
+      const index = Math.max(0, wardCues.filter(cue => time + .015 >= cue).length - 1);
+      const actionTime = Number(weekStops[index].querySelector('[data-ward-step]').dataset.cue);
+      selectWard(index, index === 2 && time + .015 < actionTime);
     }
     if (!diagram) return;
     let next = 0;
     for (let i = 1; i < cues.length; i++) {
-      if (audio.currentTime >= cues[i]) next = i;
+      if (time + .015 >= cues[i]) next = i;
     }
     if (Number(diagram.dataset.current) !== next) select(next);
   }
 
-  function inspect() {
+  function syncAudio() {
+    if (audio && !audio.paused && !manual && !document.hidden) showTime(audio.currentTime);
+  }
+
+  function inspect(targets, time) {
     manual = true;
-    document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+    document.dispatchEvent(new CustomEvent('brief:inspect-diagram', {detail:{targets,time}}));
     diagram.querySelector('.path-detail').setAttribute('aria-live', 'polite');
   }
 
-  function enterSlide() {
+  function enterSlide(force = false) {
     const current = stage.querySelector('.slide.is-current:not([hidden])');
-    if (current === arrivedSlide) return;
+    if (!force && current === arrivedSlide) return;
     stopSequence();
     arrivedSlide = current;
     showFullComparison();
@@ -153,10 +164,8 @@
     steps = Array.from(diagram.querySelectorAll('[data-path-step]'));
     cues = steps.map(button => Number(button.dataset.cue));
     diagram.querySelector('.path-detail').setAttribute('aria-live', 'off');
-    const entry = Number(current.dataset.entryStep || 0);
-    select(entry);
+    showTime(Number(current.dataset.revealTime || 0));
     stopSequence();
-    if (!current.hasAttribute('data-entry-step') && !document.documentElement.classList.contains('voice-enabled') && !motion.matches && !document.hidden) runSequence();
   }
 
   function resumeAudio() {
@@ -177,41 +186,44 @@
     if (week && wardStep && week.contains(wardStep)) {
       const index = Number(wardStep.dataset.wardStep);
       manual = true;
-      document.dispatchEvent(new CustomEvent('brief:inspect-diagram'));
+      document.dispatchEvent(new CustomEvent('brief:inspect-diagram', {detail:{targets:[wardStep, ...wardStep.children],time:Number(wardStep.dataset.cue)}}));
       arrivedSlide.querySelector('.week-detail')?.setAttribute('aria-live', 'polite');
       selectWard(index);
-      if (audio.readyState && document.documentElement.classList.contains('voice-enabled')) audio.currentTime = wardCues[index];
       return;
     }
     const button = event.target.closest('[data-path-step],[data-path-play]');
     if (!diagram || !button || !diagram.contains(button)) return;
-    inspect();
     if (button.hasAttribute('data-path-step')) {
       stopSequence();
       const step = Number(button.dataset.pathStep);
+      inspect([button], cues[step]);
       select(step);
       try {
         history.replaceState(null, '', '#' + Number(document.getElementById('current-page').textContent) + '/' + (step + 1));
       } catch { /* Some local file viewers disallow history updates. */ }
       stopSequence();
     } else if (timer) {
+      inspect([button], cues[Number(diagram.dataset.current)]);
       stopSequence();
       sequencePaused = true;
       diagram.querySelector('[data-path-play]').textContent = '继续演示';
     } else {
+      const start = sequencePaused ? Number(diagram.dataset.current) : 0;
+      inspect([steps[start]], cues[start]);
       runSequence(sequencePaused);
     }
   });
 
   // The player owns navigation and the voice preference, including mobile swipe
   // and deep links. Observe its visible slide instead of maintaining a second index.
-  document.addEventListener('brief:case-entry', () => {
-    if (!arrivedSlide || arrivedSlide.hidden || !diagram) return;
+  document.addEventListener('brief:case-entry', () => enterSlide(true));
+  document.addEventListener('brief:reveal-sync', ({detail}) => {
+    if (detail.slide !== arrivedSlide || !['manual','silent','entry','resume'].includes(detail.reason)) return;
     stopSequence();
-    manual = false;
-    select(Number(arrivedSlide.dataset.entryStep || 0));
+    manual = detail.reason === 'manual';
+    showTime(detail.time);
   });
-  const slides = new MutationObserver(enterSlide);
+  const slides = new MutationObserver(() => enterSlide());
   for (const slide of stage.querySelectorAll(':scope > .slide')) {
     slides.observe(slide, {attributes: true, attributeFilter: ['hidden']});
   }

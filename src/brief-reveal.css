@@ -1,0 +1,300 @@
+/* Leave the projected layout in place as its evidence arrives. No child of a
+   pending group can paint, including absolutely positioned controls and labels. */
+.slide [data-build-state="pending"],
+.slide [data-build-state="pending"] *,
+.slide [data-build-state="pending"]::before,
+.slide [data-build-state="pending"]::after {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.slide > .reveal-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 100%;
+  gap: 2px;
+  margin: 0 0 clamp(13px, 2.1vh, 25px);
+  padding: 1px 0;
+  color: var(--deep);
+  font-size: clamp(14px, 1.16vw, 20px);
+  line-height: 1.3;
+}
+.slide:has(> .reveal-controls) > .slide-head {
+  margin-bottom: clamp(5px, 1.1vh, 14px);
+}
+.reveal-controls button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .36em;
+  min-height: 32px;
+  padding: .24em .65em;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: inherit;
+  line-height: 1.3;
+  font-weight: 590;
+  white-space: nowrap;
+}
+.reveal-controls [data-build-status] {
+  display: inline-block;
+  margin-inline-end: .34em;
+  font-size: 1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.reveal-controls [data-build-prev],
+.reveal-controls [data-build-next] {color: var(--deep)}
+.reveal-controls [data-build-next] {background: #e1eee7}
+.reveal-controls [data-build-all] {
+  position: relative;
+  margin-inline-start: .55em;
+  padding-inline: .85em;
+  color: var(--muted);
+}
+.reveal-controls [data-build-all]::before {
+  position: absolute;
+  left: -.28em;
+  height: 1em;
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+.reveal-controls [data-build-all][aria-pressed="true"] {color: var(--deep);background: #e1eee7}
+.reveal-controls button:focus-visible {outline: 2px solid var(--accent);outline-offset: 2px}
+.reveal-controls button:disabled {opacity: .42}
+@media (hover: hover) {
+  .reveal-controls button:hover:not(:disabled) {background: #d9eae2;color: var(--deep)}
+}
+
+/* The single opening path occupies the whole of the three future columns. */
+.slide-overview:has(> [data-build-intro]) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+}
+.slide-overview:has(> [data-build-intro]) > .slide-head {grid-area: 1 / 1 / 2 / -1}
+.slide-overview:has(> [data-build-intro]) > .reveal-controls {grid-area: 2 / 1 / 3 / -1}
+.slide-overview:has(> [data-build-intro]) > .overview-band {grid-area: 3 / 1 / 4 / -1}
+.slide-overview:has(> [data-build-intro]) > .overview-cases {grid-area: 4 / 1 / 5 / -1}
+.reveal-opening {
+  position: relative;
+  grid-area: 3 / 1 / 5 / -1;
+  align-self: stretch;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: max-content minmax(24px,1fr) max-content minmax(24px,1fr) max-content;
+  align-items: center;
+  gap: clamp(14px,2.25vw,40px);
+  min-height: clamp(150px,22vw,350px);
+  padding: clamp(30px,5.6vw,100px);
+  border-radius: 12px;
+  color: #f2faf5;
+  background: linear-gradient(108deg,#104853 4%,#13565a 54%,#1c6968);
+  pointer-events: none;
+}
+.reveal-opening span {
+  font-size: clamp(37px,5.1vw,91px);
+  font-weight: 610;
+  letter-spacing: -.035em;
+  line-height: 1.24;
+}
+.reveal-opening i,.prelude-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+}
+.reveal-opening i {color:#a3d9cb}
+.reveal-opening i::after,.prelude-link::after {
+  content: "";
+  position: absolute;
+  width: .5em;
+  height: .5em;
+  right: 1px;
+  top: 50%;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.reveal-opening[data-build-state="pending"] {display:none}
+@media (min-width: 601px) {
+  .slide-overview[data-reveal]:not([data-reveal="0"]) .overview-band:has(.overview-stage[data-build-state="pending"]) {
+    position: relative;
+  }
+  .slide-overview[data-reveal]:not([data-reveal="0"]) .overview-band:has(.overview-stage[data-build-state="pending"])::before {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 12px;
+    transform: translateY(-50%);
+    background:
+      radial-gradient(circle at 50% 50%, #f6faf8 0 3px, #83ad9f 3.5px 4.5px, transparent 5px),
+      radial-gradient(circle at 83.333% 50%, #f6faf8 0 3px, #83ad9f 3.5px 4.5px, transparent 5px),
+      linear-gradient(#b5cec2,#b5cec2) left center / 83.333% 1px no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+}
+.evidence-matrix:has(.evidence-row[data-build-state="pending"]) {border-bottom-color: transparent}
+.evidence-matrix:has(> .matrix-opening[data-build-state="shown"]) {
+  position:relative;
+  min-height:clamp(180px,32vh,360px);
+  border-color:transparent;
+}
+.matrix-opening {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:grid;
+  grid-template-columns:max-content minmax(30px,.65fr) max-content;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(18px,4vw,72px);
+  padding:clamp(18px,3.4vw,60px);
+  border-radius:10px;
+  color:var(--deep);
+  background:#e1eee7;
+}
+.matrix-opening strong {display:grid;gap:.12em;font-size:clamp(64px,7.6vw,130px);line-height:1;font-weight:620;letter-spacing:-.045em}
+.matrix-opening small {font-size:clamp(17px,1.8vw,32px);line-height:1.3;letter-spacing:0;font-weight:540;white-space:nowrap}
+.matrix-opening i {position:relative;display:block;height:1px;background:#73a698}
+.matrix-opening i::before,.matrix-opening i::after {content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#397d6c}
+.matrix-opening i::before {left:0}
+.matrix-opening i::after {right:0}
+.matrix-opening[data-build-state="pending"],.screening-intro[data-build-state="pending"],.screening-intro + h3[data-build-state="pending"] {display:none}
+.slide-recap[data-reveal="0"] .opportunity-panel {border-top-color:transparent}
+.practice-panel:has(.practice-heading[data-build-state="pending"]):has(.rate-chart),
+.practice-panel:has(.practice-heading[data-build-state="pending"]):has(.week-rail) {background:transparent;border-color:transparent}
+.week-panel .week-rail li:has(+ li[data-build-state="pending"])::after {visibility:hidden}
+
+/* Case plates share the photograph's footprint. The same frame turns from the
+   study design or service pathway into a close view of the intervention. */
+.story-stage .story-prelude {
+  grid-area: art;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px,2vh,28px);
+  width: 100%;
+  align-self: center;
+  aspect-ratio: 640/275;
+  min-width: 0;
+  padding: clamp(17px,3.3vw,66px);
+  overflow: hidden;
+  border-radius: 9px;
+  color: #154c49;
+  background: #e4eee6;
+}
+.slide-followup .story-prelude {background: #124d55;color: #f0f9f6}
+.slide-handoff .story-prelude {background: #deebe5;color:#204c45}
+.story-prelude[data-build-state="pending"] {display: none}
+.prelude-title {
+  display: block;
+  font-size: clamp(25px,min(3.3vw,5.7vh),61px);
+  line-height: 1.2;
+  font-weight: 660;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.prelude-flow,.prelude-cohort {display:flex;align-items:center;gap:clamp(8px,1.1vw,21px);max-width:100%}
+.prelude-token,.prelude-half {font-size:clamp(16px,1.6vw,32px);font-weight:570;line-height:1.24}
+.prelude-link {width:clamp(24px,3.8vw,74px);flex:none;color:#659589}
+.prelude-cohort {align-items:stretch;gap:0;min-height:6px}
+.prelude-half {
+  flex:1;
+  min-width:0;
+  background:#c0e1d5;
+}
+.prelude-half+.prelude-half {background:#5b8b8a}
+.story-prelude:has(.prelude-token[data-build-state="pending"]) .prelude-half {background:#78a7a1}
+.slide-followup .prelude-flow .prelude-token {font-size:clamp(25px,3.25vw,56px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.slide-followup .prelude-token small {font-size:.51em;letter-spacing:0;font-weight:520;white-space:nowrap}
+.slide-followup .prelude-link {color:#a0c5b9}
+
+/* Each cue has one leading movement: the route traverses space, an evidence
+   row settles onto a baseline, and a rate grows outward from its zero. */
+@media (prefers-reduced-motion: no-preference) {
+  .slide.is-current [data-build-incoming] {animation:brief-build-place .32s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .overview-stage[data-build-incoming] {animation:brief-build-route .48s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .reveal-opening[data-build-state="shown"] i {transform-origin:left;animation:brief-build-line .48s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .reveal-opening[data-build-state="shown"] i:nth-of-type(2) {animation-delay:.09s}
+  .slide.is-current .prelude-cohort[data-build-incoming] {transform-origin:left;animation:brief-build-line .42s cubic-bezier(.23,1,.32,1) backwards}
+  .prelude-half {transition:background-color .26s ease-out}
+  .slide.is-current .overview-case[data-build-incoming] {animation:none}
+  .slide.is-current .overview-case[data-build-incoming]::before {animation:brief-build-anchor .33s ease-out backwards}
+  .slide.is-current .overview-case[data-build-incoming]>.case-jump {animation:brief-build-place .34s 80ms cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .evidence-row[data-build-incoming] {animation:brief-build-row .36s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .evidence-row[data-build-incoming] .matrix-cell.selected b {animation:none}
+  .slide.is-current :is(.rate-group,.rate-row)[data-build-incoming] {animation:none}
+  .slide.is-current :is(.rate-group,.rate-row)[data-build-incoming] .rate-track i {animation:brief-build-rate .52s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .story-art[data-build-incoming] {animation:brief-build-shot .50s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .story-art[data-build-incoming] > svg {animation:none}
+  .slide.is-current .week-rail li[data-build-incoming] {animation:brief-build-place .32s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current .week-rail li:has(+ li[data-build-incoming])::after {transform-origin:left;animation:brief-build-line .34s ease-out backwards}
+  .slide.is-current .bridge-practice[data-build-incoming] {animation:brief-build-row .38s cubic-bezier(.23,1,.32,1) backwards}
+  .slide.is-current :is(.opportunity-count,.opportunity-bar)[data-build-incoming] .opportunity-bar i,
+  .slide.is-current .opportunity-bar[data-build-incoming] i {animation:brief-build-line .44s ease-out backwards;transform-origin:left}
+  .slide.is-current [data-build-incoming] [data-build-incoming] {animation:none}
+  @keyframes brief-build-place {from {opacity:0;translate:0 7px}}
+  @keyframes brief-build-row {from {opacity:0;translate:-9px 0}}
+  @keyframes brief-build-route {from {clip-path:inset(-4px 100% -4px -4px)} to {clip-path:inset(-4px -20px -4px -4px)}}
+  @keyframes brief-build-shot {from {opacity:0;clip-path:inset(3% 1% round 9px)} to {opacity:1;clip-path:inset(0 round 9px)}}
+  @keyframes brief-build-rate {from {transform:scaleX(0)}}
+  @keyframes brief-build-anchor {from {transform:scaleY(0)}}
+  @keyframes brief-build-line {from {transform:scaleX(0)}}
+}
+
+@media (max-width:760px) {
+  .slide > .reveal-controls {margin-bottom:12px}
+  .reveal-controls button {min-height:34px}
+  .story-stage .story-prelude {padding:clamp(15px,4.9vw,28px);gap:clamp(8px,3vw,18px)}
+  .prelude-title {font-size:clamp(21px,5.8vw,35px)}
+  .prelude-token,.prelude-half {font-size:clamp(15px,3.9vw,22px)}
+  .slide-followup .prelude-flow .prelude-token {font-size:clamp(22px,5.4vw,34px)}
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .diagram-focused .story-stage .story-prelude {aspect-ratio:1.72}
+}
+@media (max-width:600px) {
+  .slide-overview:has(> [data-build-intro]) {grid-template-columns:minmax(95px,.75fr) minmax(0,1.25fr)}
+  .slide-overview:has(> [data-build-intro]) .overview-stage:nth-child(1) {grid-area:3 / 1}
+  .slide-overview:has(> [data-build-intro]) .overview-stage:nth-child(2) {grid-area:4 / 1}
+  .slide-overview:has(> [data-build-intro]) .overview-stage:nth-child(3) {grid-area:5 / 1}
+  .slide-overview:has(> [data-build-intro]) .overview-case:nth-child(1) {grid-area:3 / 2}
+  .slide-overview:has(> [data-build-intro]) .overview-case:nth-child(2) {grid-area:4 / 2}
+  .slide-overview:has(> [data-build-intro]) .overview-case:nth-child(3) {grid-area:5 / 2}
+  .slide-overview:has(> [data-build-intro]) .reveal-opening {grid-area:3 / 1 / 6 / -1}
+  .reveal-opening {min-height:clamp(130px,39vw,208px);padding:20px;gap:9px;border-radius:8px}
+  .reveal-opening span {font-size:clamp(25px,7.2vw,39px)}
+  .reveal-opening i {height:1px}
+  .slide-overview :is(.overview-stage,.overview-case)[data-build-state="pending"],
+  .slide-gallery .evidence-row[data-build-state="pending"] {display:none}
+}
+@media (max-height:600px) and (min-width:761px) {
+  .slide > .reveal-controls {margin-bottom:6px}
+  .reveal-controls button {min-height:28px}
+}
+@media (min-width:761px) and (max-height:800px) {
+  .slide-gallery .evidence-matrix:not([data-filtered]) .matrix-name {padding-block:clamp(5px,1vh,8px)}
+}
+@media (max-width:760px) and (max-height:740px) {
+  #slides {scroll-padding-top:44px}
+  .slide > .reveal-controls {
+    position:sticky;
+    top:0;
+    z-index:5;
+    align-self:start;
+    width:100%;
+    margin-bottom:8px;
+    padding:3px 0;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+}
