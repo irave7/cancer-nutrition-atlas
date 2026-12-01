@@ -4,6 +4,7 @@ from base64 import b64encode
 from html import escape
 import json
 from pathlib import Path
+from brief_closing import outlook_evidence, outlook_spread, policy_evidence, policy_spread
 from brief_reading import reading_views
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +28,7 @@ CASE_META = {
     LANXI: ('兰溪市人民医院', '营养处方交给社区', '县域医共体研究', 7),
 }
 
-# Phrase onsets in the ten recorded chapters. Index 0 is the opening frame.
+# Phrase onsets in the recorded chapters. Index 0 is the opening frame.
 REVEAL_CUES = {
     'overview': (0, 6.48, 8.58, 10.96),
     'gallery': (0, 3.48, 6.22, 9.98, 11.64, 13.48),
@@ -39,6 +40,8 @@ REVEAL_CUES = {
     'clinical-map': (0, 1.20, 3.74, 6.48, 9.40, 12.52, 16.10),
     'home-map': (0, 4.66, 7.68, 11.68, 15.96),
     'recap': (0, 1.18, 5.14, 7.22, 9.60, 12.16, 13.86, 17.20),
+    'policy-synthesis': (0, 4.67, 8.22, 13.83),
+    'national-outlook': (0, 2.02, 10.17, 13.06, 17.27),
 }
 
 
@@ -64,12 +67,13 @@ def link(url, text):
     return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{escape(text)}</a>'
 
 
-def source_records(policies, cases, policy_ids, case_ids, note, opinion=False):
+def source_records(policies, cases, policy_ids, case_ids, note, opinion=False, extra_records=''):
     title = '我的商业判断与验证条件' if opinion else '本页材料范围'
     parts = [f'<section class="source-record interpretation"><h3>{title}</h3><p>{escape(note)}</p></section>']
     if not opinion and case_ids:
         parts.append('<p class="source-illustration-note">案例数据与流程来自下列公开材料，播放控件图标取自 '
                      + link('https://lucide.dev/', 'Lucide 图标库') + '。</p>')
+    parts.append(extra_records)
     for key in policy_ids:
         item = policies[key]
         doc_type = item.get('kind', '')
@@ -227,11 +231,13 @@ def case_heading(key, scope=None):
     return f'<div class="practice-heading"><span class="region-label">{scope}</span><h3>{name}</h3></div>'
 
 
-def pages(policies, cases):
+def pages(policies, cases, closing_records):
     data = []
 
     def add(kind, name, title, content, policy_ids, case_ids, note):
-        data.append((kind, name, title, content, source_records(policies, cases, policy_ids, case_ids, note, opinion=kind == "recap")))
+        sources = source_records(policies, cases, policy_ids, case_ids, note,
+                                 opinion=kind == "recap", extra_records=closing_records.get(kind, ''))
+        data.append((kind, name, title, content, sources))
 
     stages = [
         ('住院时', '筛查', '识别营养风险', SCREEN, 8),
@@ -459,14 +465,24 @@ def pages(policies, cases):
     add('recap', '我的看法', '我的看法：先从院内待评患者做起', decision,
         [SCREEN,QUALITY,CANCER,NUTRITION,NETWORK], list(CASE_META),
         '第一优先是入院待评名单。2024 年邵逸夫医院样本中，5,995 名风险患者有 2,987 人得到进一步评估，根据已报告数字，约 50.18% 未计入已评估。其原因和拟合作医院基线应先核对。湖南示范病房的异常处置及时率、四川服务中持续记录率和异常响应率、北京医院常规服务按期随访率，以及兰溪社区签收和首访率均待核实。以上属于公司的判断和试点假设。需先验证院方需求、数据接入条件和付费意愿。评估完成率分母为有营养风险的患者；异常按时处理率分母为应跟进的异常任务；签收率分母为已发交接单；首访率分母为应首次联系的患者。试点前由双方约定时限和记录方式。')
+    add('policy-synthesis', '国家政策总体解读', '国家政策，合起来怎么看？', policy_spread(beat),
+        [CANCER, QUALITY, SCREEN, NUTRITION, NETWORK], [],
+        '本页综合解读癌症防治行动、住院患者年度质控目标及长期管理规划。连续五年指 2022—2026 年的五份国家年度文件。')
+    add('national-outlook', '全国医院展望', '全国医院，下一步看什么？', outlook_spread(beat),
+        [NETWORK], [ZHEJIANG, SICHUAN, LANXI],
+        '示范病房数量来自所标日期的项目统计。多科室推广和随访异常反馈是基于公开实践提出的展望。全国全流程覆盖率需按统一定义，另外调查医院和患者。')
     return data
 
 
 def build(destination=ROOT / 'docs' / 'national-brief.html'):
     policies = records('brief-policies.json')
     cases = records('brief-cases.json')
-    content_pages = pages(policies, cases)
     readings = reading_views(policies, cases, CASE_META)
+    policy_body, policy_records = policy_evidence(policies, link)
+    outlook_body, outlook_records = outlook_evidence(link)
+    readings['policy-synthesis'] = ('看政策与条款', '三层政策依据与五年质控目标', policy_body)
+    readings['national-outlook'] = ('看展望依据', '全国医院展望的证据与核验方式', outlook_body)
+    content_pages = pages(policies, cases, {'policy-synthesis':policy_records, 'national-outlook':outlook_records})
     audio_dir = SRC / 'brief-audio'
     narration = json.loads((audio_dir / 'script.json').read_text(encoding='utf-8'))
     if [item['page'] for item in narration] != list(range(1, len(content_pages) + 1)):
@@ -514,7 +530,7 @@ def build(destination=ROOT / 'docs' / 'national-brief.html'):
     result = (SRC / 'brief-template.html').read_text(encoding='utf-8')
     css_files = ('brief.css', 'brief-viz.css', 'brief-summary.css', 'brief-crosswalk.css', 'brief-zoom.css',
                  'brief-story.css', 'brief-scenes/home.css', 'brief-scenes/video.css', 'brief-scenes/handoff.css',
-                 'brief-reading.css', 'brief-reveal.css')
+                 'brief-reading.css', 'brief-reveal.css', 'brief-closing.css')
     css = '\n'.join((SRC / file).read_text(encoding='utf-8') for file in css_files)
     if css.count('BRIEF_FONT_DATA') != 1:
         raise ValueError('Missing or duplicated embedded briefing font')

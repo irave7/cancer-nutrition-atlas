@@ -1,4 +1,4 @@
-"""Optional evidence views available from the ten-page national briefing."""
+"""Optional evidence views for the national briefing."""
 from html import escape
 
 
