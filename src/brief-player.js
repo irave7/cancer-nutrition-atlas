@@ -139,6 +139,12 @@
     updateTimer();
   }
 
+  document.addEventListener('brief:inspect-diagram', () => {
+    if (voiceEnabled) voiceState = 'paused';
+    interruptPlayback();
+    renderVoice();
+  });
+
   function toggleVoice() {
     voiceEnabled = !voiceEnabled;
     if (voiceEnabled) {

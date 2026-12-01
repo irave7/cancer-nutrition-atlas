@@ -13,10 +13,13 @@
     "stages": ["筛查后进一步评估", "干预后复评与调整", null],
     "steps": ["筛查营养风险", "评估有风险者", "复盘质控数据"],
     "metrics": [
-      {"label": "肿瘤患者营养筛查率", "start": 64.31, "end": 100},
-      {"label": "有营养风险者进一步评估率", "start": 18.94, "end": 49.82}
+      {"label": "肿瘤患者营养筛查率", "start": 64.31, "startCount": [21367, 33223], "end": 100, "endCount": [33159, 33159]},
+      {"label": "有营养风险者进一步评估率", "start": 18.94, "startCount": [816, 4306], "end": 49.82, "endCount": [2987, 5995]}
     ],
-    "period": "2021—2024年"
+    "period": "2021—2024年",
+    "supplementalSources": [
+      {"title": "期刊当期目录 · 附原始百分比与样本数", "url": "https://cs.medjournals.cn/cn/zhyyglzz/toc/71379"}
+    ]
   },
   {
     "id": "hunan-radiotherapy",
