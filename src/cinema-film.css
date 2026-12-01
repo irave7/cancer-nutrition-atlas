@@ -1,0 +1,81 @@
+/* Set the paper, ink, and optical hierarchy once, then let the diagrams supply the colour. */
+.kin-stage[data-stock=clinical] {background:linear-gradient(104deg,#f4f6ef,#f7f8f3 46%,#edf2e9)}
+.kin-stage[data-stock=paper] {background:linear-gradient(105deg,#f2efe5,#f9f7ef 55%,#eeeee2)}
+.kin-stage[data-stock=ink] {background:linear-gradient(108deg,#0c282a,#133331 63%,#0b292b)}
+.kin-on:not(.kin-reference) .kin-title {font-weight:650;letter-spacing:-.028em}
+.kin-on:not(.kin-reference) .kin-caption {font-weight:455}
+.kin-stage[data-stock=paper] .kin-title {font-family:'Brief Serif SC','Songti SC','STSong',var(--brief-font);font-weight:660;letter-spacing:-.024em}
+.kin-on:not(.kin-reference) :is(.mast,.playbar){background:transparent}
+.kin-film {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kin-film[hidden],.kin-film-credit[hidden],.kin-film-route[hidden]{display:none}
+.kin-film-credit {position:absolute;z-index:2;right:var(--kin-gutter);bottom:calc(var(--kin-bottom) + 2.4%);font:490 clamp(11px,.88vw,16px)/1.2 var(--brief-font);letter-spacing:.08em;color:#adc0b3;pointer-events:none}
+.kin-stage[data-film=meal] .kin-film-credit{bottom:calc(var(--kin-bottom) + 16.5%);color:#d2dccf;text-shadow:0 1px 4px #11322d}
+.kin-stage[data-film]:where(:not([data-film=""])) .kin-space {inset:0;display:block;z-index:1;pointer-events:none}
+.kin-stage[data-film]:where(:not([data-film=""])) .kin-copy {position:absolute;left:var(--kin-gutter);top:25%;width:35%;padding:0;
+ display:flex;align-items:flex-start;gap:clamp(10px,1.65vh,21px);pointer-events:auto}
+.kin-stage[data-film]:where(:not([data-film=""])) .kin-art {position:absolute;inset:var(--kin-top) var(--kin-gutter) var(--kin-bottom) 43%;pointer-events:none}
+.kin-stage[data-film-ready=true] .kin-art {opacity:0}
+.kin-stage[data-film]:where(:not([data-film=""])) .kin-meta {font:560 clamp(14px,1.15vw,23px)/1.45 var(--brief-font);letter-spacing:.055em;color:#add9c4}
+.kin-stage[data-film]:where(:not([data-film=""])) .kin-title {font-family:'Brief Sans SC','PingFang SC',var(--brief-font);font-size:clamp(42px,min(5.15vw,9vh),100px);
+ line-height:1.11;font-weight:650;white-space:pre-line;letter-spacing:-.04em;color:#f5f4e9}
+.kin-stage[data-film]:where(:not([data-film=""])) .kin-caption {color:#d8e3d7;max-width:19em;line-height:1.52;font-size:clamp(16px,min(1.45vw,2.8vh),26px)}
+.kin-stage[data-film]:where(:not([data-film=""])) .kin-action {color:#c0e9cd}
+html[data-kin-film]:not([data-kin-film=""]):not(.kin-reference) .mast {background:linear-gradient(180deg,rgba(8,30,30,.86),rgba(8,30,30,.70) 63%,rgba(8,30,30,.0))}
+html[data-kin-film]:not([data-kin-film=""]):not(.kin-reference) .mast :is(.brand,button){color:#f3f3e5}
+.kin-film-route {position:absolute;z-index:3;display:flex;justify-content:space-between;left:var(--kin-gutter);right:var(--kin-gutter);height:clamp(64px,12vh,136px);bottom:calc(var(--kin-bottom) + 1.35%)}
+.kin-film-route::before,.kin-film-route::after {content:'';height:1px;position:absolute;left:0;right:0;top:0;background:#6a8177;pointer-events:none}
+.kin-film-route::after {background:#b2d7af;transform:scaleX(var(--journey));transform-origin:left;transition:transform .6s cubic-bezier(.22,.67,.28,1)}
+.kin-film-route .kin-route-stop {position:relative;background:transparent;color:#d1ddd2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:clamp(10px,1.6vh,22px) 0 0;min-height:44px;border:0;text-align:left;border-radius:0;min-width:8.5em}
+.kin-film-route .kin-route-stop:nth-child(2){align-items:center}
+.kin-film-route .kin-route-stop:last-child{align-items:flex-end;text-align:right}
+.kin-route-stop::before {content:'';position:absolute;left:0;top:-4px;width:8px;height:8px;border:1px solid #afc6b7;border-radius:100%;background:#13312d;z-index:2}
+.kin-route-stop:nth-child(2)::before{left:calc(50% - 4px)}.kin-route-stop:last-child::before{left:auto;right:0}
+.kin-route-stop[aria-pressed=true]::before{background:#c8e5af;border-color:#c8e5af;box-shadow:0 0 0 4px #203d32}
+.kin-film-route .kin-route-stop b{font:615 clamp(20px,2.15vw,42px)/1.26 var(--brief-font);letter-spacing:-.02em}
+.kin-film-route .kin-route-stop span {font:460 clamp(13px,1.13vw,22px)/1.5 var(--brief-font);color:#b5c8ba}
+.kin-film-route .kin-route-stop:hover b,.kin-film-route .kin-route-stop[aria-pressed=true] b{color:#d6efba}
+.kin-stage[data-film=proofs] .kin-copy {top:12.7%;width:87%;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:6px 5%}
+.kin-stage[data-film=proofs] .kin-meta {grid-column:1/-1}
+.kin-stage[data-film=proofs] .kin-title {font-size:clamp(37px,4.1vw,76px);white-space:normal}
+.kin-stage[data-film=proofs] .kin-caption{align-self:end}
+.kin-stage[data-film=proofs] .kin-action{grid-column:2;justify-self:start}
+@media(max-width:700px) and (orientation:portrait) {
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-copy {top:calc(var(--kin-top) + 1.0vh);left:var(--kin-gutter);width:calc(100% - var(--kin-gutter) * 2);gap:4px}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-title {font-size:clamp(27px,min(8.05vw,5.3vh),40px);line-height:1.16;white-space:normal}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-meta {font-size:13px;line-height:1.35}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-caption {font-size:clamp(14px,3.7vw,19px);max-width:100%;line-height:1.43}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-action {font-size:12px;line-height:1.4}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-art {inset:32% var(--kin-gutter) 23%}
+ .kin-film-route{height:clamp(54px,8.4vh,80px);bottom:calc(var(--kin-bottom) + 1.2%)}
+ .kin-film-route .kin-route-stop {min-width:5em;padding-top:8px}
+ .kin-film-route .kin-route-stop b{font-size:clamp(18px,5.1vw,24px)}
+ .kin-film-route .kin-route-stop span{font-size:clamp(11px,3.2vw,15px)}
+ .kin-film-credit {font-size:10px;bottom:calc(var(--kin-bottom) + 3%)}
+ .kin-stage[data-film=meal] .kin-film-credit{bottom:calc(var(--kin-bottom) + 11.2%)}
+}
+@media(max-height:510px) and (orientation:landscape) {
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-copy{top:17.5%;gap:4px}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-title {font-size:clamp(27px,4.25vw,40px)}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-caption {font-size:14px}
+ .kin-stage[data-film]:where(:not([data-film=""])) .kin-meta {font-size:12px}
+ .kin-film-route{height:47px}.kin-film-route .kin-route-stop{padding-top:6px}
+ .kin-film-route .kin-route-stop b{font-size:19px}.kin-film-route .kin-route-stop span{font-size:12px}
+ .kin-stage[data-film=proofs] .kin-copy {top:10%}
+}
+@media(prefers-reduced-motion:reduce){.kin-film-route::after{transition:none}}
+/* The Union Hospital case is read from a physical folio. Bring it close enough
+   to see both the study population on the left and the treatment order on the right. */
+html[data-cinema-deck=fujian] .kin-stage[data-scene="4"] {
+ background:radial-gradient(ellipse at 76% 48%,#e3e5d5,#e5e8db 40%,#f3f3e9 78%);
+}
+@media(min-width:820px) and (min-height:520px){
+ html[data-cinema-deck=fujian] .kin-stage[data-scene="4"] .kin-space {grid-template-columns:minmax(0,.69fr) minmax(0,1.31fr);right:3.5vw;left:var(--kin-gutter);gap:1.8vw}
+ html[data-cinema-deck=fujian] .kin-stage[data-scene="4"] .kin-art {filter:drop-shadow(0 12px 16px #263e3029)}
+}
+.kin-proof-links {position:absolute;z-index:2;inset:36% 6.5% 12%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.566vw}
+.kin-proof-links[hidden]{display:none}
+.kin-proof-links button {appearance:none;display:block;border:0;background:none;border-radius:0;cursor:pointer}
+.kin-proof-links button:hover {box-shadow:inset 0 -2px #a9cbb3}
+@media(max-width:700px) and (orientation:portrait) {
+ .kin-proof-links {inset:35% 5.5% 19%;grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:0}
+}

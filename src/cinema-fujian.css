@@ -1,0 +1,25 @@
+/* Keep the source range and the research question together on a projector. */
+html[data-cinema-deck="fujian"] .kin-title {text-wrap:balance}
+html[data-cinema-deck="fujian"] .kin-caption {text-wrap:pretty}
+
+/* Fix the cohort, its denominator and the month scale in place as the
+   result and then the evidence link enter. The phone keeps the stacked plot. */
+@media (min-width:701px) and (min-height:511px) {
+  .kin-stage[data-scene="3"][data-layout="wide"] .kin-space {row-gap:clamp(3px,1.2vh,18px)}
+  .kin-stage[data-scene="3"] .kin-copy {
+    --cohort-caption:clamp(18px,min(1.55vw,3.05vh),30px);
+    grid-template-columns:minmax(0,1.55fr) minmax(0,.9fr);
+    grid-template-rows:auto minmax(calc(var(--cohort-caption)*3.32),auto) minmax(32px,auto);
+    align-content:start;
+    padding-top:clamp(15px,4.3vh,66px);
+  }
+  .kin-stage[data-scene="3"] .kin-meta {grid-column:1;grid-row:1}
+  .kin-stage[data-scene="3"] .kin-title {
+    grid-column:1;grid-row:2/4;align-self:start;
+    font-size:clamp(32px,min(4.25vw,7.6vh),84px);
+  }
+  .kin-stage[data-scene="3"] .kin-caption {grid-column:2;grid-row:2}
+  .kin-stage[data-scene="3"] .kin-action {grid-column:2;grid-row:3}
+  .kin-stage[data-scene="3"] .kin-art {position:relative;padding-bottom:clamp(35px,6.3vh,68px)}
+  .kin-stage[data-scene="3"] .kin-art-tools {position:absolute;inset:auto 0 0;padding:3px 0 8px}
+}

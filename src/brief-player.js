@@ -32,7 +32,14 @@
   readingBack.setAttribute('aria-controls','source-body');
   readingBack.hidden = true;
   byId('source-dialog').querySelector('[data-cmd="close"]').before(readingBack);
+  // Stable chapter IDs also identify recordings and existing shared links.
+  // The editorial sequence controls traversal and the displayed page number.
+  const chapterOrder = stage.dataset.chapterOrder
+    ? stage.dataset.chapterOrder.split(',').map(id => Number(id) - 1)
+    : slides.map((_, i) => i);
   let current = -1;
+  const position = () => chapterOrder.indexOf(current);
+  const adjacent = delta => chapterOrder[position() + delta];
   let playing = false;
   let timer = 0;
   let silentClock = null;
@@ -204,7 +211,7 @@
     reveal.follow(time, 'silent');
     if (time >= duration - .012) {
       silentClock = null;
-      if (current < slides.length - 1) showPage(current + 1);
+      if (position() < chapterOrder.length - 1) showPage(adjacent(1));
       else {playing = false;updateTimer();}
       return;
     }
@@ -227,7 +234,7 @@
     byId('auto-label').textContent = playing ? '暂停播放' : '自动播放';
     for (const button of commands('auto')) {
       button.setAttribute('aria-pressed', String(playing));
-      button.title = playing ? '暂停自动播放' : current === slides.length - 1 ? '从头自动播放' : '从当前页自动播放';
+      button.title = playing ? '暂停自动播放' : position() === chapterOrder.length - 1 ? '从头自动播放' : '从当前页自动播放';
     }
   }
 
@@ -304,7 +311,7 @@
   audio.addEventListener('ended', () => {
     if (!audio.ended || loadedPage !== current || !voiceEnabled || document.hidden || openDialog()) return;
     syncSpokenCue();
-    if (playing && current < slides.length - 1) showPage(current + 1);
+    if (playing && position() < chapterOrder.length - 1) showPage(adjacent(1));
     else {
       voiceState = 'ended';
       playing = false;
@@ -349,9 +356,9 @@
     stage.scrollTop = 0;
     window.scrollTo(0, 0);
     slideName.textContent = active.dataset.name || '';
-    byId('current-page').textContent = pageNumber(current + 1);
-    for (const button of commands('prev')) button.disabled = current === 0;
-    for (const button of commands('next')) button.disabled = current === slides.length - 1;
+    byId('current-page').textContent = pageNumber(position() + 1);
+    for (const button of commands('prev')) button.disabled = position() === 0;
+    for (const button of commands('next')) button.disabled = position() === chapterOrder.length - 1;
     for (const button of document.querySelectorAll('[data-slide]')) {
       if (Number(button.dataset.slide) === current + 1) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
@@ -377,7 +384,7 @@
       return;
     }
     if (openDialog() || document.hidden) return;
-    if (current === slides.length - 1) showPage(0);
+    if (position() === chapterOrder.length - 1) showPage(chapterOrder[0]);
     playing = true;
     reveal.follow(reveal.time, 'resume', true);
     if (voiceEnabled && audio.paused && !audio.ended) seekNarration(reveal.time);
@@ -489,8 +496,8 @@
     if (control.hasAttribute('data-build-next')) {stepBuild(1);return;}
     if (control.hasAttribute('data-build-all')) {toggleBuildAll();return;}
     switch (control.dataset.cmd) {
-      case 'prev': showPage(current - 1); break;
-      case 'next': showPage(current + 1); break;
+      case 'prev': showPage(adjacent(-1)); break;
+      case 'next': showPage(adjacent(1)); break;
       case 'auto': toggleAuto(); break;
       case 'voice': toggleVoice(); break;
       case 'zoom-diagram':
@@ -528,10 +535,10 @@
           setDiagramZoom(!slides[current].classList.contains('diagram-focused'), true);
         }
         break;
-      case 'ArrowLeft': case 'PageUp': event.preventDefault(); showPage(current - 1, true); break;
-      case 'ArrowRight': case 'PageDown': event.preventDefault(); showPage(current + 1, true); break;
-      case 'Home': event.preventDefault(); if (current !== 0) showPage(0, true); break;
-      case 'End': event.preventDefault(); if (current !== slides.length - 1) showPage(slides.length - 1, true); break;
+      case 'ArrowLeft': case 'PageUp': event.preventDefault(); showPage(adjacent(-1), true); break;
+      case 'ArrowRight': case 'PageDown': event.preventDefault(); showPage(adjacent(1), true); break;
+      case 'Home': event.preventDefault(); if (position() !== 0) showPage(chapterOrder[0], true); break;
+      case 'End': event.preventDefault(); if (position() !== chapterOrder.length - 1) showPage(chapterOrder.at(-1), true); break;
       case ' ':
         if (event.target.closest('button,a,summary,[role="button"]')) return;
         event.preventDefault();
@@ -566,7 +573,7 @@
     const point = event.changedTouches[0];
     const dx = point.clientX - x;
     if (Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(point.clientY-y) * 1.8) {
-      showPage(current + (dx < 0 ? 1 : -1));
+      showPage(adjacent(dx < 0 ? 1 : -1));
     }
   }, {passive:true});
   stage.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});

@@ -1,0 +1,5 @@
+/* Keep clinical phrases together at projection distance. The figures have no background layer. */
+html[data-cinema-deck="national"] .kin-title {white-space:pre-line;}
+@media(max-width:700px) and (orientation:portrait){
+  html[data-cinema-deck="national"] .kin-title {white-space:normal;}
+}

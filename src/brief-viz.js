@@ -199,7 +199,7 @@
       inspect([button], cues[step]);
       select(step);
       try {
-        history.replaceState(null, '', '#' + Number(document.getElementById('current-page').textContent) + '/' + (step + 1));
+        history.replaceState(null, '', '#' + Number(location.hash.slice(1).split('/')[0]) + '/' + (step + 1));
       } catch { /* Some local file viewers disallow history updates. */ }
       stopSequence();
     } else if (timer) {
