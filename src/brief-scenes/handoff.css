@@ -1,36 +1,50 @@
 .handoff-illustration {
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:100%;
-  color:#234d52;
-  font-family:inherit;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
 }
-.handoff-illustration .lanxi-packet {
-  transform:translate(101px,168px) rotate(-5deg);
-  transition:transform 640ms cubic-bezier(.27,.14,.16,1);
+
+.handoff-illustration .lanxi-shot,
+.handoff-illustration .lanxi-transit { opacity: 0; }
+.handoff-illustration .lanxi-lens {
+  transform-origin: 349px 77px;
+  transform: scale(1.06);
 }
-.handoff-illustration .lanxi-paper-back {
-  transition:transform 300ms ease-out;
+.handoff-illustration .lanxi-sheet { opacity: 1; }
+.path-demo[data-current="1"] .handoff-illustration .lanxi-sheet,
+.path-demo[data-current="2"] .handoff-illustration .lanxi-sheet { opacity: 0; }
+.path-demo[data-current="1"] .handoff-illustration .lanxi-clip,
+.path-demo[data-current="2"] .handoff-illustration .lanxi-tray { opacity: 1; }
+.path-demo[data-current="1"] .handoff-illustration .lanxi-lens { transform: scale(1.11); }
+.path-demo[data-current="2"] .handoff-illustration .lanxi-lens { transform: translateY(15px) scale(1.24); }
+.handoff-illustration .lanxi-parcel {
+  offset-path: path("M378 130C326 124 293 107 290 88S315 60 352 48");
+  offset-distance: 100%;
 }
-.handoff-illustration .lanxi-route {
-  opacity:.14;
-  transition:opacity 230ms ease;
-}
-.path-demo[data-current="1"] .handoff-illustration .lanxi-packet {
-  transform:translate(214px,138px) rotate(4deg);
-}
-.path-demo[data-current="2"] .handoff-illustration .lanxi-packet {
-  transform:translate(423px,133px) rotate(-3deg);
-}
-.path-demo[data-current="1"] .handoff-illustration .lanxi-paper-back,
-.path-demo[data-current="2"] .handoff-illustration .lanxi-paper-back {
-  transform:translate(3px,3px);
-}
-.path-demo[data-current="1"] .handoff-illustration .lanxi-route {opacity:.82}
-.path-demo[data-current="2"] .handoff-illustration .lanxi-route {opacity:.36}
-@media(prefers-reduced-motion:reduce) {
-  .handoff-illustration .lanxi-packet,
-  .handoff-illustration .lanxi-paper-back,
-  .handoff-illustration .lanxi-route {transition:none}
+.handoff-illustration .lanxi-leader,
+.handoff-illustration .lanxi-trail { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* A still and a reduced-motion view both show the full selected step immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .handoff-illustration .lanxi-shot { transition: opacity 170ms ease-out; }
+  .handoff-illustration .lanxi-lens { transition: transform 630ms cubic-bezier(.25, 0, .2, 1); }
+  .path-demo[data-current="0"] .handoff-illustration .lanxi-sheet .lanxi-leader,
+  .path-demo[data-current="1"] .handoff-illustration .lanxi-clip .lanxi-leader,
+  .path-demo[data-current="2"] .handoff-illustration .lanxi-tray .lanxi-leader {
+    animation: lanxi-trace 500ms cubic-bezier(0, 0, .3, 1) both;
+  }
+  .path-demo[data-current="1"] .handoff-illustration .lanxi-join-left { animation: lanxi-file-in 380ms ease-out both; }
+  .path-demo[data-current="1"] .handoff-illustration .lanxi-join-right { animation: lanxi-rx-in 420ms ease-out both; }
+  .path-demo[data-current="1"] .handoff-illustration .lanxi-plus { animation: lanxi-merge 200ms 180ms ease-out both; }
+  .path-demo[data-current="2"] .handoff-illustration .lanxi-transit { animation: lanxi-transfer 1000ms both; }
+  .path-demo[data-current="2"] .handoff-illustration .lanxi-parcel { animation: lanxi-arrive 740ms cubic-bezier(.3, 0, .7, 1) both; }
+  .path-demo[data-current="2"] .handoff-illustration .lanxi-trail { animation: lanxi-trace 740ms cubic-bezier(.3, 0, .7, 1) both; }
+  .path-demo[data-current="2"] .handoff-illustration .lanxi-tray .lanxi-leader { animation-delay: 400ms; }
+  @keyframes lanxi-trace { from { stroke-dashoffset: 1; } }
+  @keyframes lanxi-file-in { from { opacity: 0; transform: translateX(-9px); } }
+  @keyframes lanxi-rx-in { from { opacity: 0; transform: translateX(15px); } }
+  @keyframes lanxi-merge { from { opacity: 0; } }
+  @keyframes lanxi-transfer { 0%, 100% { opacity: 0; } 12%, 71% { opacity: 1; } }
+  @keyframes lanxi-arrive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 }

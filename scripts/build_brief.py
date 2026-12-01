@@ -142,15 +142,21 @@ SCENE_FOLDER = SRC / 'brief-scenes'
 
 
 def scene_svg(name):
-    return (SCENE_FOLDER / f'{name}.svg').read_text(encoding='utf-8').strip()
+    artwork = (SCENE_FOLDER / f'{name}.svg').read_text(encoding='utf-8').strip()
+    photo = (SCENE_FOLDER / f'{name}.webp').read_bytes()
+    reference = f'asset:{name}.webp'
+    if reference not in artwork or not photo.startswith(b'RIFF') or photo[8:12] != b'WEBP':
+        raise ValueError(f'Invalid photographic scene: {name}')
+    return artwork.replace(reference, 'data:image/webp;base64,' + b64encode(photo).decode('ascii'))
 
 
 def case_preview(name, step):
-    # Use the same illustration and pose as the case it opens. A separate SVG
-    # document keeps its paint and clip-path identifiers local to the thumbnail.
+    # Render the exact scene state the button opens. SVG image documents keep
+    # clip-paths, masks and marks local to each policy thumbnail.
     css = (SCENE_FOLDER / f'{name}.css').read_text(encoding='utf-8')
     preview = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" class="slide is-current">'
-               f'<style><![CDATA[{css} *{{animation:none!important;transition:none!important}}'
+               f'<style><![CDATA[svg{{font-family:"PingFang SC","Microsoft YaHei",sans-serif}}'
+               f'{css} *{{animation:none!important;transition:none!important}}'
                f']]></style><g class="path-demo" data-current="{step}">{scene_svg(name)}</g></svg>')
     encoded = b64encode(preview.encode('utf-8')).decode('ascii')
     return f'<img class="bridge-case-preview" alt="" src="data:image/svg+xml;base64,{encoded}">'
@@ -241,7 +247,7 @@ def pages(policies, cases):
     platform = '<div class="case-number"><strong class="service-name">营养百家</strong><small>患者使用的线上平台</small></div>'
     sichuan = f'<section class="case-spread story-stage">{case_heading(SICHUAN)}{platform}{diary}</section>'
     add('home', '居家日志', '回家后，谁来跟进营养日志？', home_policy + sichuan,
-        [NUTRITION],[SICHUAN], '四川省肿瘤医院公开了营养工作室的服务流程。人物、居家环境与手机日志栏目为流程示意，院方材料未披露日志持续提交比例。')
+        [NUTRITION],[SICHUAN], '四川省肿瘤医院公开了营养工作室的服务流程。居家静物为生成图，日志界面为流程示意。院方材料未披露日志持续提交比例。')
 
     followup = path_demo('家庭膳食计划怎样随访', 'video', [
         ('出院前', '制定膳食计划', '干预组在出院前收到个体化家庭膳食计划。'),
@@ -252,7 +258,7 @@ def pages(policies, cases):
               '<span class="cohort-bar" aria-hidden="true"><i></i></span><small>研究共纳入 152 人</small></div>')
     beijing = (f'<section class="case-spread story-stage">{case_heading(BEIJING)}{cohort}{followup}</section>')
     add('followup', '术后视频随访', '术后回到家，每周视频跟进什么？', home_policy + beijing,
-        [NUTRITION],[BEIJING], '北京世纪坛医院的研究纳入 152 名老年胃肠道肿瘤手术患者，76 人接受包括家庭膳食计划和每周视频回访的干预。这是研究分组人数。动画演示出院指导和视频回访，人物与通话界面为示意。')
+        [NUTRITION],[BEIJING], '北京世纪坛医院的研究纳入 152 名老年胃肠道肿瘤手术患者，76 人接受包括家庭膳食计划和每周视频回访的干预。这是研究分组人数。诊室静物为生成图，通话界面为流程示意。')
 
     net_policy = policy_panel(policies, NETWORK, '临床营养纳入医联体建设', '提高下级医院接续治疗能力', css='policy-banner')
     handoff = path_demo('一张处方怎样交给社区', 'handoff', [
@@ -264,7 +270,7 @@ def pages(policies, cases):
              '<span class="network-dots" aria-hidden="true">' + '<i></i>' * 16 + '</span></div>')
     lanxi = f'<section class="case-spread story-stage">{case_heading(LANXI)}{sites}{handoff}</section>'
     add('handoff', '基层交接', '出了医院，社区怎么接得住？', net_policy + lanxi,
-        [NETWORK],[LANXI], '医院与 16 家社区卫生服务机构组建团队。研究回顾 2022 年的 100 例晚期胃肠道肿瘤术后营养不良患者，50 例接受医共体管理。病例早于 2024 年国家通知。')
+        [NETWORK],[LANXI], '医院与 16 家社区卫生服务机构组建团队。研究回顾 2022 年的 100 例晚期胃肠道肿瘤术后营养不良患者，50 例接受医共体管理。病例早于 2024 年国家通知。交接静物为生成图，资料传递动作为流程示意。')
 
     screening, assessment = cases[ZHEJIANG]['metrics']
     screened, screened_total = screening['endCount']

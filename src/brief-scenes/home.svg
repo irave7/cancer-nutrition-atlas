@@ -1,195 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="home-story" viewBox="0 0 640 275" role="img" aria-labelledby="hlog-title hlog-desc">
-  <title id="hlog-title">从餐桌上的手机日志，到营养工作室的反馈</title>
-  <desc id="hlog-desc">三个场景依次呈现患者在家记录进食与体重、医生在工作站查看日志、营养指导回到患者家中。画面中的记录为示意。</desc>
+  <title id="hlog-title">一份居家康复日志怎样得到回应</title>
+  <desc id="hlog-desc">真实质感的餐桌场景旁，示意日志依次显示患者提交、医生回阅、营养顾问反馈。</desc>
   <defs>
-    <clipPath id="hlog-frame"><rect width="640" height="275" rx="12"/></clipPath>
-    <clipPath id="hlog-window"><rect x="28" y="16" width="151" height="111" rx="3"/></clipPath>
-    <g id="hlog-plant">
-      <path d="M-1 3C-1-16 5-31 12-47M0-4C-7-20-11-27-17-34M4-19L-3-43" fill="none" stroke="#397872" stroke-width="2.1"/>
-      <path d="M9-37C6-48 11-60 21-62C24-53 19-41 9-37Z" fill="#387a70"/>
-      <path d="M3-21C9-29 18-31 26-29C22-18 13-15 3-17Z" fill="#579584"/>
-      <path d="M-8-21C-20-20-29-27-29-36C-18-37-11-32-8-21Z" fill="#528e7d"/>
-      <path d="M-2-37C-9-39-14-47-12-57C-2-55 3-47-2-37Z" fill="#6fa190"/>
-      <path d="M-12 1H14L10 24H-8Z" fill="#cf9a69" stroke="#886e50" stroke-width="1.5"/>
-      <path d="M-14 0H16V5H-14Z" fill="#e1b482" stroke="#886e50" stroke-width="1.5"/>
-    </g>
-    <g id="hlog-phone">
-      <rect width="20" height="32" rx="3.8" fill="#264f50" stroke="#173d41" stroke-width="1.3"/>
-      <rect x="2.3" y="3" width="15.4" height="24.5" rx="1.4" fill="#ecf5ed"/>
-      <path d="M5 9h10M5 14h7M5 18h9" stroke="#719e8e" stroke-width="1.8"/>
-      <path d="M8 29h4" stroke="#98b5a8" stroke-width="1.2"/>
-    </g>
-    <g id="hlog-patient">
-      <!-- The seated reader faces the phone; the head also recurs when guidance arrives. -->
-      <path d="M-41 63Q-42 56-33 55L-28 55L-14 105L39 110L36 119L-19 115Q-25 115-27 108Z" fill="#a77951" stroke="#705e48" stroke-width="2"/>
-      <path d="M-17 114L-26 151M27 115L38 149" stroke="#755d45" stroke-width="5"/>
-      <path d="M-13 92C7 93 43 99 55 105C61 112 51 134 46 147L31 146L35 119L-9 116Q-21 110-13 92Z" fill="#527779" stroke="#355b60" stroke-width="2"/>
-      <path d="M8 101C27 104 36 110 38 118L27 148L13 147L18 120L-8 116" fill="#679191" stroke="#355b60" stroke-width="2"/>
-      <path d="M13 144L28 146L37 151Q42 155 36 158L9 157Q6 155 9 151ZM31 144L46 145L56 150Q60 155 54 156L29 154Z" fill="#e2d5bc" stroke="#536d69" stroke-width="2"/>
-      <path d="M-28 50Q-25 31-9 26L8 24Q28 29 36 46L45 70L32 77L22 64Q20 83 25 99C9 107-12 109-26 101Z" fill="#6c9e90" stroke="#315e5f" stroke-width="2"/>
-      <path d="M-18 76L-20 94M19 66L22 86M-5 30Q2 39 13 31" fill="none" stroke="#477c75" stroke-width="1.8"/>
-      <path d="M-4 20L-6 29Q1 37 10 30L12 20Z" fill="#e4ae82" stroke="#795f50" stroke-width="1.4"/>
-      <path d="M-16-11C-17-24 9-33 21-20C26-14 24-6 28 1L32 6L27 9L25 18Q23 25 11 25Q1 24-4 16L-12 15Z" fill="#efbc91" stroke="#765e4f" stroke-width="1.7"/>
-      <path d="M-18-9C-23-25-11-36 5-36C16-36 24-33 24-28Q27-27 26-22C19-23 15-20 11-15C7-11 0-13-4-7L-7 4L-13 7Q-19 0-18-9Z" fill="#597876" stroke="#3d5c5b" stroke-width="1.7"/>
-      <path d="M-17-19Q-10-31 6-31M-10-16Q-5-23 3-24" fill="none" stroke="#9fb4a8" stroke-width="2.5"/>
-      <path d="M-7-2Q-14-7-14 1Q-13 10-6 10" fill="#edb48a" stroke="#8c6952" stroke-width="1.5"/>
-      <path d="M14-8Q19-11 22-8M24 14Q20 16 17 14" fill="none" stroke="#614f47" stroke-width="1.5"/>
-      <circle cx="20" cy="-4" r="1.5" fill="#304d4b"/>
-      <path d="M4 5Q9 10 13 7" fill="none" stroke="#dc9c78" stroke-width="2.8"/>
-      <path d="M-9 38C1 35 8 42 14 52L29 64L45 61L49 70C38 79 25 78 18 76L-4 61" fill="#80aa99" stroke="#385f5f" stroke-width="2"/>
-      <path d="M43 61L54 54Q59 49 60 53L56 58L64 56Q68 57 65 61L58 66L49 70L43 70Z" fill="#edb68c" stroke="#83634f" stroke-width="1.5"/>
-      <g transform="translate(56 39) rotate(10)"><use href="#hlog-phone"/></g>
-      <g class="hs-write-hand">
-        <path d="M30 59L39 63L48 59L59 54Q62 53 63 55L60 59L54 63L47 68L35 71L29 68" fill="#f3c19a" stroke="#83634f" stroke-width="1.5"/>
-      </g>
-    </g>
-    <g id="hlog-clinician">
-      <!-- The practitioner's profile and pointing hand both face the shared record. -->
-      <path d="M30 70Q49 64 50 83L44 123H-12L-10 114L29 111Z" fill="#6a9690" stroke="#3e6a68" stroke-width="2"/>
-      <path d="M29 121L38 152M-2 121L-10 151" stroke="#577770" stroke-width="5"/>
-      <path d="M-13 96Q-34 99-37 111L-31 144H-17L-18 119L25 117L29 101Z" fill="#497779" stroke="#365e61" stroke-width="2"/>
-      <path d="M2 103Q-18 111-17 119L-10 146H5L0 121L26 115" fill="#61908c" stroke="#365e61" stroke-width="2"/>
-      <path d="M-31 142L-17 142L-16 151H-44Q-46 146-31 142ZM-10 143L4 143L8 152H-17Q-22 147-10 143Z" fill="#d7dfd2" stroke="#55736b" stroke-width="1.8"/>
-      <path d="M-19 33Q-10 23 5 24Q27 24 33 39L39 96Q18 108-18 101L-22 67L-33 74L-40 62Z" fill="#f0f1e6" stroke="#487472" stroke-width="2"/>
-      <path d="M-5 27L0 58L16 30L10 24Z" fill="#538d86"/>
-      <path d="M-10 27L-16 43L-8 46L-10 54L1 73L0 58M15 30L21 40L15 46L18 49L2 70" fill="none" stroke="#81a39a" stroke-width="1.6"/>
-      <path d="M18 60H29V71H18Z" fill="#c7ddd0" stroke="#75968d" stroke-width="1.3"/>
-      <path d="M5 13L10 25Q7 32-2 33L-8 22L-8 12Z" fill="#e4a47a" stroke="#835f4c" stroke-width="1.4"/>
-      <circle cx="20" cy="-14" r="10" fill="#315755" stroke="#294c4c" stroke-width="2"/>
-      <path d="M-26-8Q-24-28-3-29Q21-27 19-8Q18 1 10 9L8 18Q1 24-13 18L-22 14L-23 7L-30 4L-25-3Z" fill="#e9af86" stroke="#795e4c" stroke-width="1.7"/>
-      <path d="M-25-10C-31-24-16-36-1-35C18-37 26-22 23-12Q21-1 13 4L8 6L5-3Q1-13-5-17Q-13-11-25-10Z" fill="#355b59" stroke="#284c4c" stroke-width="1.8"/>
-      <path d="M-17-23Q-7-29 4-25" fill="none" stroke="#638780" stroke-width="2"/>
-      <path d="M6 0Q12-6 14 1Q16 8 8 10" fill="#e6a47c" stroke="#87634f" stroke-width="1.3"/>
-      <circle cx="-20" cy="-5" r="1.5" fill="#344742"/>
-      <path d="M-24-9Q-20-11-16-10M-22 10Q-19 13-13 11" fill="none" stroke="#735341" stroke-width="1.5"/>
-      <path d="M-7 46Q-17 55-26 63L-52 52L-58 62L-28 78Q-21 81-14 76L1 62" fill="#e0e9de" stroke="#587a73" stroke-width="2"/>
-      <path d="M-52 52L-62 48L-74 42Q-78 41-78 44L-70 50L-81 49Q-85 51-79 54L-66 60L-58 62Z" fill="#edb68a" stroke="#875f49" stroke-width="1.4"/>
-    </g>
+    <linearGradient id="hlog-glass" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffefa"/><stop offset="1" stop-color="#f2f7ee"/>
+    </linearGradient>
+    <filter id="hlog-shadow" x="-.12" y="-.12" width="1.28" height="1.32">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#24382d" flood-opacity=".20"/>
+    </filter>
   </defs>
-  <g clip-path="url(#hlog-frame)" stroke-linecap="round" stroke-linejoin="round">
-    <rect width="640" height="275" fill="#f4eee0"/>
-    <g class="hs-pan">
-      <g class="hs-room">
-        <!-- Window, curtain, dining chair and food establish home before any label appears. -->
-        <rect width="640" height="275" fill="#f4eee0"/>
-        <path d="M0 205H640V275H0Z" fill="#d5cbb4"/>
-        <path d="M0 203H640M30 274L143 206M246 274L284 206M453 274L416 206M603 274L512 206" fill="none" stroke="#b5b299" stroke-width="1.3"/>
-        <g clip-path="url(#hlog-window)">
-          <rect x="24" y="10" width="160" height="122" fill="#c4dfdc"/>
-          <circle cx="123" cy="39" r="11" fill="#f9e3b4"/>
-          <path d="M26 78Q64 43 90 67Q126 81 181 54V133H23Z" fill="#adc8b1"/>
-          <path d="M27 96Q63 68 94 80T180 76V132H22Z" fill="#7ca796"/>
-        </g>
-        <rect x="26" y="14" width="155" height="115" rx="4" fill="none" stroke="#6b8980" stroke-width="3"/>
-        <path d="M102 17V125M30 73H177" stroke="#f6f2e5" stroke-width="3"/>
-        <path d="M20 10H188" stroke="#647d70" stroke-width="3"/>
-        <path d="M22 13H58Q54 51 40 71L42 89L29 119H19Z" fill="#c2c3a1" stroke="#8a9e87" stroke-width="1.4"/>
-        <path d="M31 22Q32 49 28 72M47 23Q44 48 34 65M30 81L23 108" fill="none" stroke="#a2af90" stroke-width="1.6"/>
-        <path d="M23 129H183L185 133H20Z" fill="#a9987c"/>
-        <path d="M268 20H342V25H268Z" fill="#a98a69"/>
-        <path d="M280 19V5H293V19M298 20L303 6L312 10L307 20" fill="#91afa1" stroke="#6a8c83" stroke-width="1.3"/>
-        <path d="M320 19L318 10Q318 6 324 6Q331 6 330 10L329 19Z" fill="#d2ad89"/>
-        <path d="M304 43H337V83H304Z" fill="#ddcfb4" stroke="#9b8c73" stroke-width="2"/>
-        <path d="M309 49H332V76H309Z" fill="#eff2df"/><path d="M311 72L318 61L324 69L329 61V74H311Z" fill="#7ca38c"/>
-        <use href="#hlog-plant" transform="translate(37 204) scale(1.18)"/>
-        <ellipse cx="205" cy="253" rx="73" ry="6" fill="#c6bba3"/>
-        <use href="#hlog-patient" transform="translate(174 91)"/>
-        <!-- When the message returns, a relative leans in to read it together. -->
-        <g class="hs-family" transform="translate(355 113)">
-          <path d="M-18 38Q-20 23-6 18L9 12Q23 15 28 29L38 81L31 109L4 111L-6 74L-21 60Z" fill="#cc9b70" stroke="#836e53" stroke-width="2"/>
-          <path d="M8 23L2 40M20 69L24 96" fill="none" stroke="#a27f5e" stroke-width="1.8"/>
-          <path d="M-5 100L22 104L17 128L5 149H-7L-6 136L-1 120L-10 116Z" fill="#42696a"/>
-          <path d="M14 103L32 99L36 124L29 147L17 148L17 138L20 125Z" fill="#537c79"/>
-          <path d="M-6 146L5 146L6 151Q-4 154-16 152Q-17 149-6 146ZM18 146L29 145L31 150Q21 153 11 152Q10 149 18 146Z" fill="#d7c6a7" stroke="#586d62" stroke-width="1.6"/>
-          <path d="M-4 15L-5 22L4 29L10 16L8 9Z" fill="#e5a780" stroke="#865f4c" stroke-width="1.4"/>
-          <path d="M-24-13Q-22-30 0-30Q17-28 18-11L14 4L8 15Q1 21-12 16L-18 12L-18 5L-25 1L-22-4Z" fill="#edb78b" stroke="#795e4e" stroke-width="1.6"/>
-          <path d="M-25-12Q-27-33-6-37Q11-41 20-28Q29-13 19 5L13 11L8 2L6-9L1-14Q-8-7-25-12Z" fill="#3b6360" stroke="#31524f" stroke-width="1.6"/>
-          <circle cx="19" cy="4" r="6" fill="#3c625a"/><path d="M18 8Q24 19 16 28Q10 21 13 12Z" fill="#3c625a"/>
-          <circle cx="-18" cy="-6" r="1.4" fill="#344742"/><path d="M-17 8Q-13 11-10 8" fill="none" stroke="#805f4d" stroke-width="1.2"/>
-          <path d="M6 32Q0 51-13 61L-33 69L-38 60L-23 50L-10 30" fill="#dbad80" stroke="#8b765a" stroke-width="1.8"/>
-          <path d="M-37 60L-48 58L-57 55Q-62 55-59 58L-52 62L-60 63Q-62 65-56 66L-43 70L-33 69Z" fill="#eab289" stroke="#856852" stroke-width="1.3"/>
-        </g>
-        <!-- The plate, water and chopsticks remain in both home views. -->
-        <path d="M92 183L338 179L367 196L95 201L81 196Z" fill="#d9b78e" stroke="#866f53" stroke-width="2"/>
-        <path d="M94 200L100 255H107L109 200M333 198L342 252H349L346 198" fill="#aa8863" stroke="#8d7354" stroke-width="1.7"/>
-        <ellipse cx="211" cy="184" rx="32" ry="6" fill="#f4eee1" stroke="#789287" stroke-width="1.5"/>
-        <path d="M187 184Q192 173 201 176Q205 170 212 177Q216 175 220 181Z" fill="#e3d5b3" stroke="#b2aa8d" stroke-width="1"/>
-        <path d="M216 182Q217 175 222 178Q221 171 227 171Q232 170 232 176Q239 174 239 181Z" fill="#67957a" stroke="#537c65" stroke-width="1"/>
-        <path d="M193 188Q211 191 229 187" fill="none" stroke="#9eb2a3" stroke-width="1"/>
-        <path d="M248 181L274 187M250 178L278 184" stroke="#96734c" stroke-width="1.8"/>
-        <path d="M127 163H141L140 182Q134 185 129 182Z" fill="#d7e7d9" stroke="#79978b" stroke-width="1.6"/>
-        <path d="M130 172Q134 174 140 172" stroke="#82aa9b" fill="none" stroke-width="1.2"/>
-        <g class="hs-callout0">
-          <path d="M243 145C310 119 331 68 391 70" fill="none" stroke="#739a8c" stroke-width="1.7" stroke-dasharray="3 5"/>
-          <circle cx="242" cy="145" r="3.5" fill="#227f75"/>
-          <g transform="rotate(3 483 134)">
-            <rect x="404" y="17" width="163" height="231" rx="22" fill="#b6c9b8" opacity=".45" transform="translate(5 5)"/>
-            <rect x="400" y="13" width="163" height="231" rx="22" fill="#335e5e" stroke="#244b4d" stroke-width="2.5"/>
-            <rect x="407" y="20" width="149" height="217" rx="16" fill="#f9f5e8"/>
-            <path d="M452 19H511Q510 29 502 29H462Q454 29 452 19Z" fill="#335e5e"/>
-            <g fill="#234f50" font-family="inherit">
-              <text x="422" y="59" font-size="18" font-weight="700">康复日志</text>
-              <path d="M423 68H538" stroke="#b5cabd" stroke-width="1.4"/>
-              <text x="423" y="90" font-size="13" font-weight="600">日期</text>
-              <text x="423" y="131" font-size="13" font-weight="600">进食量</text>
-              <text x="423" y="172" font-size="13" font-weight="600">体重</text>
-              <g fill="none" stroke="#a6b7a3" stroke-width="1.1"><path d="M423 109H536M423 150H536M423 193H536"/></g>
-              <g class="hs-pen" fill="none" stroke="#508978" stroke-width="2.2">
-                <path pathLength="1" d="M426 101q7-5 10-2t11-1q4 1 9-2l7 1"/>
-                <path pathLength="1" d="M426 143q10-8 14-5t11-1q3 1 6-2l11 1q5-3 10-1l8-2"/>
-                <path pathLength="1" d="M426 184q9-7 14-3t12-2q4 2 8-1l6 1"/>
-              </g>
-            </g>
-            <path d="M466 228H500" stroke="#8ea49b" stroke-width="2"/>
-          </g>
-        </g>
-        <g class="hs-guidance">
-          <path d="M241 144C314 135 362 29 432 51" fill="none" stroke="#4f9285" stroke-width="1.9" stroke-dasharray="4 5"/>
-          <g transform="rotate(-3 496 123)">
-            <path d="M410 47Q410 39 422 38L576 38Q585 38 586 46L586 156Q586 164 576 165H456L439 180V165H421Q411 165 410 155Z" fill="#bdcdbd" opacity=".42" transform="translate(6 6)"/>
-            <path d="M410 47Q410 39 422 38L576 38Q585 38 586 46L586 156Q586 164 576 165H456L439 180V165H421Q411 165 410 155Z" fill="#fff8e9" stroke="#658e82" stroke-width="2"/>
-            <rect x="422" y="51" width="6" height="29" rx="3" fill="#548879"/>
-            <text x="439" y="72" fill="#285957" font-family="inherit" font-weight="700" font-size="18">营养指导</text>
-            <path d="M433 90H561M433 105H549M433 118H558M433 131H509" fill="none" stroke="#9fb8a7" stroke-width="3"/>
-            <text x="506" y="148" fill="#52796e" font-size="12" font-weight="600" font-family="inherit">营养顾问</text>
-          </g>
-        </g>
+  <image href="asset:home.webp" width="640" height="275" preserveAspectRatio="xMidYMid slice"/>
+  <g class="hs-log">
+    <rect x="355" y="24" width="249" height="227" rx="12" fill="url(#hlog-glass)" stroke="#fff" stroke-opacity=".66" filter="url(#hlog-shadow)"/>
+    <g class="hs-diary" fill="#183f37">
+      <text x="376" y="72" font-size="30" font-weight="650">康复日志</text>
+      <path d="M376 88h207M376 184h207" stroke="#cad7cc"/>
+      <rect class="hs-focus" x="370" y="143" width="216" height="33" rx="4" fill="#dbece1"/>
+      <g font-size="21" font-weight="520"><text x="376" y="124">进食记录</text><text x="376" y="167">体重记录</text></g>
+      <g stroke="#258070" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="hs-check hs-first" pathLength="1" d="m560 117 5 5 13-14"/>
+        <path class="hs-check hs-second" pathLength="1" d="m560 159 5 5 13-14"/>
       </g>
-      <g transform="translate(640)">
-        <rect width="640" height="275" fill="#e7eee5"/>
-        <path d="M0 210H640V275H0Z" fill="#c6d4c5"/>
-        <path d="M0 209H640M0 237H640M44 275L81 210M291 275L270 210M539 275L499 210" fill="none" stroke="#aebfb1" stroke-width="1.2"/>
-        <path d="M483 28H607V34H483Z" fill="#adb69c" stroke="#829d8c" stroke-width="1"/>
-        <path d="M494 26V9H503V26ZM506 26V6H513V26ZM518 26L523 9L533 12L527 26Z" fill="#91b2a0" stroke="#6e9183" stroke-width="1.2"/>
-        <path d="M551 26V7H557V26ZM559 26V11H570V26Z" fill="#d3b696" stroke="#a78d70" stroke-width="1.2"/>
-        <path d="M527 53H573V87H527Z" fill="#f7f3e4" stroke="#8fa797" stroke-width="2"/>
-        <path d="M536 63H564M536 69H557M536 75H561" stroke="#b6c4ad" stroke-width="1.5"/>
-        <ellipse cx="432" cy="249" rx="73" ry="6" fill="#a8baab"/>
-        <use href="#hlog-clinician" transform="translate(443 100)"/>
-        <rect x="66" y="51" width="252" height="124" rx="6" fill="#315b5c" stroke="#264c4d" stroke-width="2.4"/>
-        <rect x="73" y="58" width="238" height="108" rx="2" fill="#f4f3e6"/>
-        <path d="M177 175H202L205 187H173Z" fill="#698e88" stroke="#486f6a" stroke-width="1.5"/>
-        <path d="M161 187H215L218 191H159Z" fill="#77958a"/>
-        <g class="hs-review">
-          <path d="M82 68H299V157H82Z" fill="#fbf7e8" stroke="#c2d3bf"/>
-          <text x="94" y="86" font-size="15" fill="#264f50" font-family="inherit" font-weight="700">康复日志</text>
-          <path d="M96 95H286" stroke="#aabdae" stroke-width="1.2"/>
-          <text x="96" y="110" font-size="11" font-family="inherit" fill="#3d6963">进食量</text>
-          <text x="96" y="136" font-size="11" font-family="inherit" fill="#3d6963">体重</text>
-          <path d="M141 107q6-5 9-2t10-2l7 1q4-3 8-1l8-1M141 132q7-4 12-2l8-2q4 2 11-1" fill="none" stroke="#72978a" stroke-width="2"/>
-          <g class="hs-mark">
-            <path pathLength="1" d="M139 114Q164 116 195 112M138 140L182 138M203 109L213 103H231" fill="none" stroke="#ce9062" stroke-width="2.3"/>
-            <rect x="231" y="95" width="58" height="19" rx="3" fill="#e5c8a2"/>
-            <text x="242" y="109" font-size="11" font-family="inherit" fill="#5b584a">已查看</text>
-          </g>
-        </g>
-        <path d="M40 191L453 188L480 198L57 206L32 199Z" fill="#b3c7b8" stroke="#64857a" stroke-width="2"/>
-        <path d="M57 206L60 255H69L73 206M445 199L452 252H460L459 199" fill="#879f91" stroke="#648477" stroke-width="1.7"/>
-        <path d="M251 187L320 185L331 190L261 193Z" fill="#dce6d8" stroke="#83a092" stroke-width="1.2"/>
-        <path d="M263 188L312 187M273 189L310 188" stroke="#9db3a8" stroke-width="1"/>
-        <path d="M340 187Q348 181 357 185L358 189L341 191Z" fill="#dce6d8" stroke="#83a092"/>
-        <use href="#hlog-plant" transform="translate(584 209) scale(.99)"/>
-      </g>
+      <text class="hs-submitted" x="376" y="223" font-size="16" fill="#4a655a">患者已提交</text>
+      <text class="hs-reviewed" x="376" y="223" font-size="16" fill="#286859">医生已回阅</text>
+    </g>
+    <g class="hs-guidance" fill="#183f37">
+      <text x="376" y="72" font-size="30" font-weight="650">指导反馈</text>
+      <path d="M376 88h207M376 184h207" stroke="#cad7cc"/>
+      <path d="M377 107v57" stroke="#3d8b79" stroke-width="3"/>
+      <g class="hs-response" font-size="21" font-weight="520"><text x="391" y="126">结合近期记录</text><text x="391" y="161">调整饮食指导</text></g>
+      <text x="376" y="223" font-size="16" fill="#4a655a">来自营养顾问</text>
     </g>
   </g>
 </svg>

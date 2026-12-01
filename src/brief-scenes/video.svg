@@ -1,163 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" class="bj-video-scene" role="img" aria-labelledby="bj-video-title bj-video-description" focusable="false">
-  <title id="bj-video-title">从床边膳食计划到居家视频随访</title>
-  <desc id="bj-video-description">出院前医护把膳食计划交给患者。回家后双方视频联系，再结合体重记录和饮食日志进行核查。</desc>
+  <title id="bj-video-title">诊室平板上的出院膳食计划与每周视频随访</title>
+  <desc id="bj-video-description">同一台诊室平板先显示个体化家庭膳食计划，再接通家中餐桌的视频。核查体重记录和饮食日志时，通话缩入右上角。摄影场景和屏幕为流程示意。</desc>
   <defs>
-    <!-- The same two people appear at the bedside and on the call. Coordinates are local to each portrait. -->
-    <g id="bj-patient-face" stroke="#254e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-10 18v20q8 7 19 0V17" fill="#e2a884"/>
-      <path d="M-20-13q-4-8 0-18 6-13 22-13 20-1 25 14 4 11-1 22l-8 6-34 1z" fill="#869d95"/>
-      <path d="M-20-12q-6-5-7 2 0 8 8 9m42-14q7-4 7 3-1 7-9 10" fill="#e9b794"/>
-      <path d="M-19-18q-2 14 1 26 4 14 17 17 15 1 21-12 4-12 3-30l-6-10q-10 8-28 6l-8 8z" fill="#f1c09c"/>
-      <path d="M-20-17q4-8 7-9 7 0 12-4 7 4 17-3 7 5 9 11l-2 7-4-11q-13 9-28 7l-8 9z" fill="#94aaa0"/>
-      <path d="M-13-6q4-3 8-1m13-2q4-2 8 0" fill="none"/>
-      <path d="M-12-2q3-2 6 0m14-1q3-2 6 0m-12 1q-2 6-2 8l3 1" fill="none" stroke-width="1.4"/>
-      <g fill="#294c47" stroke="none"><ellipse cx="-8" cy="-1.3" rx="1.35" ry="1.65"/><ellipse cx="11" cy="-2.4" rx="1.35" ry="1.65"/></g>
-      <path d="M-5 13q7 4 13-1m-21-8 3 1m16 3 3-1" fill="none" stroke-width="1.4"/>
-    </g>
-    <g id="bj-patient-body" stroke="#254e50" stroke-width="2" stroke-linejoin="round">
-      <path d="M-9 31q-19 1-37 16-7 12-10 49l2 25h105l-3-37q-2-27-11-40-15-11-29-12z" fill="#79b6a2"/>
-      <path d="M-10 31l10 9 9-9 9 6-12 13-6-9-6 9-11-14z" fill="#b8d8c8"/>
-      <path d="M0 43v50m-31-39q-4 10-5 20m56-8h13m-17 22h20" fill="none" stroke="#4b8075" stroke-width="1.6"/>
-      <circle cx="3" cy="56" r="1.4" fill="#345b56" stroke="none"/>
-    </g>
-    <g id="bj-clinician-face" stroke="#254e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-22-10q-7-11-2-25 6-14 22-16 13-2 23 7 7 7 8 21l-4 21z" fill="#294e4b"/>
-      <path d="M16-44q5-12 15-9 14 7 7 21-4 5-12 5z" fill="#2e5753"/>
-      <path d="M-8 16v18q8 6 16 0V14" fill="#dfa17e"/>
-      <path d="M-21-14q-6-5-6 2 0 8 7 9m42-12q7-4 6 3 0 6-7 9" fill="#edaf88"/>
-      <path d="M-20-18q0 15 4 26 6 13 17 14 14 0 19-15 3-12 1-27-10-1-15-15-8 13-25 16z" fill="#f0b58e"/>
-      <path d="M-17-12q4-3 8-2m13 1q5-3 10 0" fill="none" stroke-width="1.65"/>
-      <g fill="none" stroke-width="1.4"><rect x="-19" y="-10" width="15" height="9" rx="3"/><rect x="2" y="-10" width="15" height="9" rx="3"/><path d="M-4-7q3-2 6 0m-21-1-3-1m39 2 4-3"/></g>
-      <path d="M-13-6h3m17 0h3m-12 4-2 6 3 1m-6 6q6 3 12-1" fill="none" stroke-width="1.5"/>
-    </g>
-    <g id="bj-clinician-body" stroke="#254e50" stroke-width="2" stroke-linejoin="round">
-      <path d="M-12 28q-22 3-36 17-11 22-13 76H60q-2-54-15-77-14-12-33-16l-12 7z" fill="#fffdf6"/>
-      <path d="M-12 29l12 6 12-6 6 6-18 32-17-32z" fill="#428d84"/>
-      <path d="M-13 29l-13 10 8 7-7 4L0 73l20-24-7-6 9-5-10-10M0 74v44m19-54h21v15H21z" fill="none" stroke="#53817b" stroke-width="1.6"/>
-      <path d="M23 68h11" fill="none" stroke="#9bbfb2" stroke-width="2.6"/>
-    </g>
-    <g id="bj-plan">
-      <rect width="100" height="65" rx="4" fill="#fffdf6" stroke="#285950" stroke-width="2"/>
-      <path d="M7 8h4v48H7z" fill="#8cbd9c"/>
-      <text x="56" y="27" text-anchor="middle" fill="#214b49" font-size="17" font-weight="700">膳食计划</text>
-      <path d="M22 39h56m-56 8h42" stroke="#9ebcb0" stroke-width="3" stroke-linecap="round"/>
-    </g>
-    <clipPath id="bj-roomClip"><rect x="1" y="1" width="638" height="273" rx="11"/></clipPath>
-    <clipPath id="bj-callClipL"><rect x="80" y="39" width="236" height="158" rx="5"/></clipPath>
-    <clipPath id="bj-callClipR"><rect x="323" y="39" width="236" height="158" rx="5"/></clipPath>
+    <image id="bj-photo" href="asset:video.webp" width="640" height="275" preserveAspectRatio="xMidYMid slice"/>
+    <clipPath id="bj-frame"><rect width="640" height="275" rx="6"/></clipPath>
+    <!-- Match the edges of the photographed tablet's glass in the 640 × 275 frame. -->
+    <clipPath id="bj-screen"><path d="M308 48.5 568.5 42.7Q572 42.7 572 46l-3.3 170q-.2 4-4.8 4l-266.3-5.5q-4 0-3.7-4.4l10.8-157q.3-4.2 3.3-4.6Z"/></clipPath>
+    <clipPath id="bj-call-crop"><rect x="294" y="43" width="279" height="177" rx="5"/></clipPath>
+    <linearGradient id="bj-call-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061c1b" stop-opacity="0"/><stop offset="1" stop-color="#061c1b" stop-opacity=".89"/></linearGradient>
+    <linearGradient id="bj-display" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf4ed"/><stop offset=".65" stop-color="#f8f8ed"/><stop offset="1" stop-color="#e1e9df"/></linearGradient>
+    <linearGradient id="bj-glare" x2="1" y2="1"><stop stop-color="white" stop-opacity=".12"/><stop offset=".46" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#46655e" stop-opacity=".07"/></linearGradient>
   </defs>
-
-  <rect x="1" y="1" width="638" height="273" rx="11" fill="#e9f3ed"/>
-  <g clip-path="url(#bj-roomClip)">
-    <g class="bj-layer bj-scene-ward">
-      <path d="M0 205h640v70H0" fill="#cedfd2"/>
-      <path d="M0 205h640" stroke="#a4bcae" stroke-width="2"/>
-      <!-- High-level headwall, privacy curtain and a bedside bedstead establish the ward. -->
-      <rect x="30" y="46" width="193" height="27" rx="5" fill="#f9faf1" stroke="#adc5b8" stroke-width="2"/>
-      <path d="M44 59h86" stroke="#a5beb0" stroke-width="3" stroke-linecap="round"/>
-      <g fill="#b7cbbf"><circle cx="164" cy="59" r="4"/><circle cx="180" cy="59" r="4"/></g>
-      <path d="M520 10v135q16 6 33 0 14 5 31 0 15 5 29-1V10" fill="#c2dcd0" stroke="#a3c3b3" stroke-width="1.8"/>
-      <path d="M539 11v120m22-120v126m26-126v121" fill="none" stroke="#a8c8b7" stroke-width="1.7"/>
-      <g stroke="#335e5a" stroke-width="2.4" stroke-linejoin="round">
-        <path d="M39 135q3-7 13-8l100-2q21-2 29 15l18 53-139 18z" fill="#fafbf2"/>
-        <path d="M24 151h11l32 62h235q9 0 9 7t-11 8H57L24 166z" fill="#aec9b9"/>
-        <path d="M65 224v26m208-26v26" fill="none" stroke-width="5"/>
-        <circle cx="65" cy="251" r="6" fill="#708c80"/><circle cx="273" cy="251" r="6" fill="#708c80"/>
-      </g>
-      <g transform="translate(164 94) scale(.91)">
-        <use href="#bj-patient-body"/><use href="#bj-patient-face"/>
-      </g>
-      <path d="M49 182q52-9 107-7 60 0 150 15 11 3 13 12l1 12H59z" fill="#b4d6c0" stroke="#365e52" stroke-width="2.5"/>
-      <path d="M63 195q66-8 112-5m16 1 39 5" fill="none" stroke="#8eb49e" stroke-width="2.3" stroke-linecap="round"/>
-      <ellipse cx="427" cy="251" rx="64" ry="4" fill="#b8ccbd"/>
-      <g stroke="#315951" stroke-width="2.1" stroke-linejoin="round">
-        <path d="M381 199h87l-6 45h-19l-13-37h-7l-14 37h-20z" fill="#7fa59b"/>
-        <path d="M389 241h21v9h-34q-2-3 2-5zM441 241h23l11 5q3 1 1 4h-35z" fill="#3c615b"/>
-      </g>
-      <g transform="translate(425 88) scale(1.04)">
-        <use href="#bj-clinician-body"/><use href="#bj-clinician-face" transform="rotate(-5 0 23)"/>
-        <path d="M-45 48q-9 4-20 20l-39 14 6 15 48-10q8-2 15-12l11-17" fill="#fffdf6" stroke="#27524f" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M-104 82q-9-2-17 4l-10 3 1 6 14-1 14 3 4-5" fill="#efb48c" stroke="#27524f" stroke-width="1.7" stroke-linecap="round"/>
-      </g>
-      <path d="M188 144q12 12 19 20 17-2 36-7l7 10q-26 13-45 13-14-2-29-22" fill="#78b49f" stroke="#2d5953" stroke-width="2.1" stroke-linejoin="round"/>
-      <g class="bj-paper-pass" transform="translate(249 114)">
-        <g transform="rotate(-7 50 32)"><use href="#bj-plan"/></g>
-      </g>
-      <path d="M238 158q4-4 10-4l8-4q3 0 3 2l-6 6 9-1q3 0 3 2l-7 5-11 5-7-2" fill="#efb997" stroke="#2d5953" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M321 170q6-2 11-6 3 0 2 3l-7 9-7 2" fill="#edb18b" stroke="#2d5953" stroke-width="1.6" stroke-linejoin="round"/>
-    </g>
-
-    <g class="bj-layer bj-scene-review" opacity="0" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M81 177v27q0 13 14 13h103" fill="none" stroke="#92afa4" stroke-width="2" stroke-dasharray="4 5"/>
-      <text x="93" y="168" text-anchor="middle" fill="#416761" font-size="17" font-weight="600">视频随访中</text>
-      <!-- Analogue bathroom scale; the dial deliberately has no numerical readings. -->
-      <g class="bj-scale">
-        <ellipse cx="283" cy="226" rx="81" ry="7" fill="#d4e3d9"/>
-        <rect x="204" y="59" width="152" height="153" rx="28" fill="#82afa3" stroke="#2a5550" stroke-width="2.6"/>
-        <rect x="209" y="55" width="142" height="151" rx="25" fill="#c1dcd0" stroke="#2a5550" stroke-width="2.4"/>
-        <path d="M243 100q0-31 37-31 36 0 36 31l-7 9h-59z" fill="#fff9e9" stroke="#3a6660" stroke-width="2.1"/>
-        <path d="m254 91 4 2m3-12 3 4m12-9 1 5m14-4-2 5m13 4-4 2" fill="none" stroke="#50746b" stroke-width="2.1"/>
-        <path class="bj-scale-pointer" d="m280 99 6-15" fill="none" stroke="#ab6c49" stroke-width="3"/>
-        <circle cx="280" cy="99" r="3.7" fill="#49736b"/>
-        <g fill="#e3eee4" stroke="#83a89a" stroke-width="1.4">
-          <rect x="229" y="119" width="38" height="62" rx="14"/><rect x="293" y="119" width="38" height="62" rx="14"/>
+  <g clip-path="url(#bj-frame)">
+    <use href="#bj-photo"/>
+    <g clip-path="url(#bj-screen)">
+      <rect x="293" y="42" width="282" height="180" fill="url(#bj-display)"/>
+      <g class="bj-layer bj-scene-ward">
+        <g transform="matrix(1,-.016,-.045,1,307,48)">
+          <path d="M-6 0h279v28H-6z" fill="#1e514b"/>
+          <text x="12" y="20" fill="#e1eee6" font-size="13" font-weight="600">临床营养</text>
+          <g class="bj-plan-sheet">
+            <rect x="13" y="40" width="239" height="117" rx="4" fill="#fffef6" stroke="#c7d6ca"/>
+            <path d="M14 43v111" stroke="#5d937f" stroke-width="3"/>
+            <text x="28" y="72" fill="#234b44" font-size="24" font-weight="750">家庭膳食计划</text>
+            <path d="M29 85h207" stroke="#c7d5c7"/>
+            <text x="29" y="107" fill="#51746b" font-size="13">适用阶段</text>
+            <text x="105" y="107" fill="#274e45" font-size="15" font-weight="650">术后居家</text>
+            <text x="29" y="137" fill="#51746b" font-size="13">制定时间</text>
+            <text x="105" y="137" fill="#274e45" font-size="15" font-weight="650">出院前</text>
+          </g>
         </g>
-        <g stroke="#abc5b6" stroke-width="1.8"><path d="M241 127v43m8-45v47m8-43v39m48-41v43m8-45v47m8-43v39"/></g>
-        <text x="281" y="249" text-anchor="middle" fill="#2c5751" font-size="19" font-weight="650">体重记录</text>
       </g>
-      <g class="bj-meal-notes">
-        <ellipse cx="493" cy="222" rx="104" ry="7" fill="#d4e3d9"/>
-        <path d="M385 74q49-11 103 4 55-16 108-5l2 135q-55-8-109 7-51-17-104-9z" fill="#83ad99" stroke="#305951" stroke-width="2.5"/>
-        <path d="M391 68q46-10 97 6v133q-48-16-97-8zm98 6q47-14 99-5v131q-49-9-99 7z" fill="#fff9e8" stroke="#456d5f" stroke-width="1.9"/>
-        <path d="M489 77v125" fill="none" stroke="#c2ab80" stroke-width="2"/>
-        <path d="M408 89h61m-61 7h41" stroke="#86a38c" stroke-width="3"/>
-        <path d="M403 106h69m31-11h71m-70 13h59m-59 25h71m-71 13h55m-55 24h71" stroke="#b5c4a5" fill="none" stroke-width="2"/>
-        <g class="bj-bowl"><path d="M404 142q17-22 34-10 14-8 28 9" fill="#b7c99b" stroke="#5a8067" stroke-width="1.7"/>
-          <path d="M403 144h66q-5 23-27 27h-12q-23-5-27-27z" fill="#a4c9b6" stroke="#3d6559" stroke-width="2"/>
-          <path d="M426 173h19m9-34 13-22m-8 23 14-22" stroke="#597459" stroke-width="2.2"/></g>
-        <path class="bj-underline" d="M504 153h50" stroke="#81ab84" stroke-width="4"/>
-        <text x="489" y="249" text-anchor="middle" fill="#2c5751" font-size="19" font-weight="650">饮食日志</text>
+      <g class="bj-layer bj-scene-review" opacity="0">
+        <g transform="matrix(1,-.014,-.043,1,309,48)">
+          <text x="12" y="30" fill="#52736a" font-size="13" font-weight="600">随访记录</text>
+          <text x="12" y="64" fill="#204a42" font-size="24" font-weight="750">本次核查</text>
+          <path d="M12 78h235m-235 41h235m-235 40h235" stroke="#b8cabd" stroke-width="1.2"/>
+          <g class="bj-check-row bj-scale"><circle cx="25" cy="99" r="10" fill="#d6e9dc"/><path class="bj-check-mark" d="m20 99 3 3 6-7" fill="none" stroke="#24715e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="105" fill="#214f45" font-size="19" font-weight="650">体重记录</text></g>
+          <g class="bj-check-row bj-meal-notes"><circle cx="25" cy="139" r="10" fill="#d6e9dc"/><path class="bj-check-mark" d="m20 139 3 3 6-7" fill="none" stroke="#24715e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="145" fill="#214f45" font-size="19" font-weight="650">饮食日志</text></g>
+        </g>
       </g>
-    </g>
-
-    <!-- The full call shrinks into the same live preview when records are checked. -->
-    <g class="bj-layer bj-live-call" opacity="0">
-      <ellipse cx="320" cy="247" rx="267" ry="7" fill="#c5d9ce"/>
-      <rect x="66" y="18" width="507" height="209" rx="14" fill="#315853" stroke="#244b47" stroke-width="2.7"/>
-      <circle cx="320" cy="28" r="3.3" fill="#779d90"/><circle cx="320" cy="28" r="1.3" fill="#bad0c2"/>
-      <g clip-path="url(#bj-callClipL)">
-        <rect x="80" y="39" width="236" height="158" fill="#e2e5cb"/>
-        <rect x="89" y="46" width="65" height="70" rx="1" fill="#f7f7e6" stroke="#90a89a" stroke-width="1.8"/>
-        <path d="M95 51h54v58H95z" fill="#bbd5ca"/><path d="M119 50v60m-24-29h53" stroke="#f8f9e9" stroke-width="3"/>
-        <path d="M80 41h25q4 25-8 43 7 13 6 35H80" fill="#9bb8a2" stroke="#739885" stroke-width="1.5"/>
-        <path d="M256 163v-29q0-14 17-15h46v74h-63" fill="#a3bca4" stroke="#7b9d88" stroke-width="2"/>
-        <path d="M283 96q-14-34 3-43 7 18-3 43m0-1q9-29 24-29 1 17-24 29" fill="#8fab83" stroke="#77977b" stroke-width="1.5"/>
-        <path d="m272 96 23 0-4 16h-15z" fill="#cba381" stroke="#967959" stroke-width="1.5"/>
-        <path d="M80 170q50-19 112-12l50 35H80" fill="#79a78d"/>
-        <g transform="translate(204 109) scale(1.10)"><use href="#bj-patient-body"/><use href="#bj-patient-face"/></g>
-        <g transform="translate(234 154) rotate(-7) scale(.62)"><use href="#bj-plan"/></g>
-        <path d="M230 184q3-5 8-7 5-3 6-1l-5 5 8-2q4 1 1 4l-9 5-7 1" fill="#efb997" stroke="#365e54" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- The camera feed stays mounted as the same DOM element throughout the check. -->
+      <g class="bj-layer bj-live-call" opacity="0">
+        <g clip-path="url(#bj-call-crop)">
+          <use href="#bj-photo"/>
+          <rect x="294" y="161" width="279" height="59" fill="url(#bj-call-shade)"/>
+          <g class="bj-call-tags" transform="rotate(-.7 400 66)">
+            <rect x="317" y="57" width="68" height="22" rx="11" fill="#122c2a" fill-opacity=".84"/>
+            <circle class="bj-online" cx="328" cy="68" r="3" fill="#a9e6b6"/><text x="336" y="72.7" fill="#f7fcf5" font-size="12" font-weight="600">家庭端</text>
+          </g>
+          <g class="bj-call-status">
+            <text x="310" y="200" fill="#f7faf3" font-size="17" font-weight="650">视频已接通</text>
+            <g fill="none" stroke="#c6ead1" stroke-width="2.5" stroke-linecap="round">
+              <path class="bj-wave-a" d="M510 190v5m5-9v13"/><path class="bj-wave-b" d="M521 188v9m5-15v21m5-17v13"/><path class="bj-wave-c" d="M537 188v9m5-7v5"/>
+            </g>
+          </g>
+        </g>
       </g>
-      <g clip-path="url(#bj-callClipR)">
-        <rect x="323" y="39" width="236" height="158" fill="#d4e7df"/>
-        <path d="M330 55h69v64h-69z" fill="#eef4ea" stroke="#9ab2a8" stroke-width="1.7"/>
-        <path d="M343 71h45m-45 9h32m-32 10h36" stroke="#abc2b4" stroke-width="2.5"/>
-        <path d="M485 47h76v42h-76zm0 50h76v42h-76z" fill="#c3dbce" stroke="#a1bcae" stroke-width="1.7"/>
-        <path d="M503 54v28m39 23v24" stroke="#8aa79a" stroke-width="2.4"/>
-        <g transform="translate(439 111) scale(1.08)"><use href="#bj-clinician-body"/><use href="#bj-clinician-face"/></g>
-      </g>
-      <g class="bj-call-tags" font-size="13" font-weight="600">
-        <rect x="86" y="171" width="62" height="21" rx="4" fill="#244e49" fill-opacity=".92"/>
-        <text x="117" y="186" text-anchor="middle" fill="#fffaf1">患者家中</text>
-        <rect x="329" y="171" width="62" height="21" rx="4" fill="#244e49" fill-opacity=".92"/>
-        <text x="360" y="186" text-anchor="middle" fill="#fffaf1">随访团队</text>
-      </g>
-      <g class="bj-call-status">
-        <g fill="#9dd2b7"><circle cx="276" cy="211" r="3.4"/><rect x="337" y="208" width="3" height="6" rx="1"/><rect class="bj-wave-a" x="343" y="205" width="3" height="12" rx="1"/><rect class="bj-wave-b" x="349" y="202" width="3" height="18" rx="1"/><rect class="bj-wave-c" x="355" y="206" width="3" height="10" rx="1"/></g>
-        <text x="284" y="215" fill="#f8f7e9" font-size="12" font-weight="550">通话中</text>
-      </g>
-      <path d="M67 226h506l28 11q5 3-1 5H41q-7-1-2-5z" fill="#95afa4" stroke="#335953" stroke-width="2.2"/>
-      <path d="M285 228h70l6 6h-82z" fill="#c1d2c3" stroke="#65857a" stroke-width="1.2"/>
+      <rect x="294" y="43" width="279" height="178" fill="url(#bj-glare)" pointer-events="none"/>
     </g>
   </g>
 </svg>
